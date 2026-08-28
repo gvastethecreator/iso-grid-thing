@@ -1,20 +1,22 @@
 {
-  "source_commit": "29c3397460eccb6d659db8bd0be185a47726cb79",
+  "source_commit": "c446d577e55b0fe683683826733caeb54a237ad1",
   "working_tree_dirty": true,
-  "generated_at": "2026-08-15T09:31:34Z",
+  "generated_at": "2026-08-28T04:35:48Z",
   "scanned_scope": [
     "."
   ],
   "excluded_directories": [
+    ".agents",
     ".cache",
     ".git",
     ".hg",
     ".next",
     ".nuxt",
-    ".scratch",
+    ".obsidian",
     ".svn",
     ".turbo",
     ".venv",
+    ".vscode",
     "__pycache__",
     "build",
     "coverage",
@@ -27,61 +29,55 @@
     "vendor",
     "venv"
   ],
-  "fingerprint_algorithm": "sha256-path-content-v1",
+  "fingerprint_algorithm": "sha256-path-content-v2",
   "modules": [
     {
       "id": ".",
       "path": ".",
       "file_count": 17,
-      "fingerprint": "4626a17f1a07429d647fe69bd904ad23651f48f30535d6ef2573e62ac2cdb4f1"
+      "fingerprint": "fc18f06c19a17b752ee4261aa624d843870187dc354915e5f98c3a3674a525f5"
     },
     {
       "id": ".github",
       "path": ".github",
-      "file_count": 2,
-      "fingerprint": "3a689abffa3c48a070fd2685cba66be02ebaf16652f69a42d28ea392e9139aa1"
-    },
-    {
-      "id": ".vscode",
-      "path": ".vscode",
-      "file_count": 1,
-      "fingerprint": "79ff5edd332a77315218bf86531e2fb260c5810ad4aed3b863b7eb8f8b522353"
+      "file_count": 3,
+      "fingerprint": "4ca9996ed76eab2fb36dde8c06695a0ce15cae432bcedac405fa836f8f1056c1"
     },
     {
       "id": "components",
       "path": "components",
       "file_count": 9,
-      "fingerprint": "d99fdec8000d3422c66a9fdc5cea62ef5b1783093bda06fd3b957878d831b8ae"
+      "fingerprint": "7ddba56829b92d75e21bebac817d78186d10fa1f660495d17ca83c31160ec66c"
     },
     {
       "id": "docs",
       "path": "docs",
-      "file_count": 12,
-      "fingerprint": "f14ccf43b72fea7845f045dffd9bf7af69a375ed8316b2bdc37234079613fd0d"
+      "file_count": 16,
+      "fingerprint": "2a03b0f36df51ca18e99ae61598d3d4d0c008c5eb296cccf4672aad9c9cc6815"
     },
     {
       "id": "hooks",
       "path": "hooks",
       "file_count": 1,
-      "fingerprint": "de7fc34388f9ee7000da709200ecc91648606e3d401f16cb125e41b0f8a9398d"
+      "fingerprint": "f8591413f44b038d9a8b395e9a93e3bac1777b5b5440c3283af0d14728e880c2"
     },
     {
       "id": "lib",
       "path": "lib",
       "file_count": 10,
-      "fingerprint": "86bdd7afea0966fd70fd59265bc1d2f9f7efb1384921bdffc1b33c8ca5d568a2"
+      "fingerprint": "f33b81300bef4870156269b63e15ce4da3e4a7a8a550d734173bcc3b08993513"
     },
     {
       "id": "public",
       "path": "public",
       "file_count": 1,
-      "fingerprint": "b2b3b8c1dd11c2c59363851e803a49499b786a5647caa4038f97effaa6ee102d"
+      "fingerprint": "9bb660b952cd00f08ed78404cc7adb9ae103bb7cd9eded5f108809faae68d453"
     },
     {
       "id": "tests",
       "path": "tests",
       "file_count": 1,
-      "fingerprint": "613da84b74d7720b0d2c2f9aa00a8495a66f22a242f4a7bf098b293eb56a9abd"
+      "fingerprint": "c2afea26b11dd1225695596d0dbd99e57da51bd039b859b18ad0832bc2d80dc2"
     }
   ]
 }

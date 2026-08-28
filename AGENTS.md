@@ -8,9 +8,14 @@ This is a pnpm + Vite + React browser app for building isometric grids and arran
 
 - Install: `pnpm install`
 - Dev server: `pnpm run dev`
+- Format check: `pnpm run format:check`
+- Lint: `pnpm run lint`
 - Typecheck: `pnpm run typecheck`
-- Build: `pnpm run build`
+- Unit tests: `pnpm run test`
 - Full local check: `pnpm run check`
+- Build: `pnpm run build`
+- End-to-end tests: `pnpm run test:e2e`
+- Full CI gate: `pnpm run ci`
 - Audit: `pnpm run deps:audit`
 
 ## Guardrails
@@ -20,6 +25,10 @@ This is a pnpm + Vite + React browser app for building isometric grids and arran
 - Treat imported images and videos as local browser-session assets.
 - Keep docs synchronized with package scripts and Vite config.
 - Do not commit `.local/`, `node_modules/`, `dist/`, logs, or local environment files.
+
+## Code map
+
+Read `docs/codemap/codemap.md` before you change a module. When module boundaries, routes, or major data flows change, regenerate `codemap.json`, `codemap.md`, `codemap.html`, and `codemap.lock` together.
 
 ## Agent skills
 

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-08-15T09:31:34Z",
-  "generated_from_commit": "29c3397460eccb6d659db8bd0be185a47726cb79",
+  "generated_at": "2026-08-28T04:35:48Z",
+  "generated_from_commit": "c446d577e55b0fe683683826733caeb54a237ad1",
   "scope": [
     "."
   ],
@@ -8,15 +8,39 @@
     {
       "id": "app",
       "path": "App.tsx",
-      "role": "Owns the tracked files for the App module.",
       "type": "module",
       "boundary": "App",
       "entrypoints": [
         "App.tsx:DEFAULT_GRID_PARAMS"
       ],
       "tests": [],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
+      "callers": [
+        {
+          "id": "index",
+          "type": "imports"
+        }
+      ],
+      "callees": [
+        {
+          "id": "components",
+          "type": "imports"
+        },
+        {
+          "id": "external-dependencies",
+          "type": "imports"
+        },
+        {
+          "id": "hooks",
+          "type": "imports"
+        },
+        {
+          "id": "lib",
+          "type": "imports"
+        },
+        {
+          "id": "types",
+          "type": "imports"
+        }
       ],
       "evidence": {
         "status": "verified",
@@ -31,15 +55,31 @@
     {
       "id": "components",
       "path": "components",
-      "role": "Owns the tracked files for the components module.",
       "type": "interface",
       "boundary": "Components",
       "entrypoints": [
         "components/Controls.tsx:ControlProps"
       ],
       "tests": [],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
+      "callers": [
+        {
+          "id": "app",
+          "type": "imports"
+        }
+      ],
+      "callees": [
+        {
+          "id": "external-dependencies",
+          "type": "imports"
+        },
+        {
+          "id": "lib",
+          "type": "imports"
+        },
+        {
+          "id": "types",
+          "type": "imports"
+        }
       ],
       "evidence": {
         "status": "verified",
@@ -54,16 +94,47 @@
     {
       "id": "external-dependencies",
       "path": "App.tsx",
-      "role": "Represents external packages referenced by tracked source files.",
       "type": "external",
       "boundary": "External",
       "entrypoints": [
         "App.tsx:react"
       ],
       "tests": [],
-      "constraints": [
-        "Only dependencies with literal tracked-source references appear here."
+      "callers": [
+        {
+          "id": "app",
+          "type": "imports"
+        },
+        {
+          "id": "components",
+          "type": "imports"
+        },
+        {
+          "id": "hooks",
+          "type": "imports"
+        },
+        {
+          "id": "index",
+          "type": "imports"
+        },
+        {
+          "id": "lib",
+          "type": "imports"
+        },
+        {
+          "id": "playwright-config",
+          "type": "imports"
+        },
+        {
+          "id": "vite-config",
+          "type": "imports"
+        },
+        {
+          "id": "vitest-config",
+          "type": "imports"
+        }
       ],
+      "callees": [],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -77,15 +148,23 @@
     {
       "id": "hooks",
       "path": "hooks",
-      "role": "Owns the tracked files for the hooks module.",
       "type": "module",
       "boundary": "Hooks",
       "entrypoints": [
         "hooks/useHistory.ts:useHistory"
       ],
       "tests": [],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
+      "callers": [
+        {
+          "id": "app",
+          "type": "imports"
+        }
+      ],
+      "callees": [
+        {
+          "id": "external-dependencies",
+          "type": "imports"
+        }
       ],
       "evidence": {
         "status": "verified",
@@ -99,23 +178,30 @@
     },
     {
       "id": "index",
-      "path": "index.css",
-      "role": "Owns the tracked files for the index module.",
+      "path": "index.tsx",
       "type": "module",
       "boundary": "Index",
       "entrypoints": [
-        "index.css:@import \"tailwindcss\";"
+        "index.tsx:rootElement"
       ],
       "tests": [],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
+      "callers": [],
+      "callees": [
+        {
+          "id": "app",
+          "type": "imports"
+        },
+        {
+          "id": "external-dependencies",
+          "type": "imports"
+        }
       ],
       "evidence": {
         "status": "verified",
         "locations": [
           {
-            "path": "index.css",
-            "symbol": "@import \"tailwindcss\";"
+            "path": "index.tsx",
+            "symbol": "rootElement"
           }
         ]
       }
@@ -123,7 +209,6 @@
     {
       "id": "lib",
       "path": "lib",
-      "role": "Owns the tracked files for the lib module.",
       "type": "module",
       "boundary": "Lib",
       "entrypoints": [
@@ -135,8 +220,25 @@
         "lib/projection.test.ts",
         "lib/workspaceFile.test.ts"
       ],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
+      "callers": [
+        {
+          "id": "app",
+          "type": "imports"
+        },
+        {
+          "id": "components",
+          "type": "imports"
+        }
+      ],
+      "callees": [
+        {
+          "id": "external-dependencies",
+          "type": "imports"
+        },
+        {
+          "id": "types",
+          "type": "imports"
+        }
       ],
       "evidence": {
         "status": "verified",
@@ -151,15 +253,18 @@
     {
       "id": "playwright-config",
       "path": "playwright.config.ts",
-      "role": "Owns the tracked files for the playwright.config module.",
       "type": "module",
       "boundary": "Playwright.Config",
       "entrypoints": [
         "playwright.config.ts:import { defineConfig, devices } from \"@playwright/test\";"
       ],
       "tests": [],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
+      "callers": [],
+      "callees": [
+        {
+          "id": "external-dependencies",
+          "type": "imports"
+        }
       ],
       "evidence": {
         "status": "verified",
@@ -173,23 +278,21 @@
     },
     {
       "id": "repository",
-      "path": "README.md",
-      "role": "Owns the tracked files for the repository module.",
+      "path": "package.json",
       "type": "module",
       "boundary": "Repository",
       "entrypoints": [
-        "README.md:Product tour"
+        "package.json:{"
       ],
       "tests": [],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
-      ],
+      "callers": [],
+      "callees": [],
       "evidence": {
         "status": "verified",
         "locations": [
           {
-            "path": "README.md",
-            "symbol": "Product tour"
+            "path": "package.json",
+            "symbol": "{"
           }
         ]
       }
@@ -197,7 +300,6 @@
     {
       "id": "types",
       "path": "types.ts",
-      "role": "Owns the tracked files for the types module.",
       "type": "module",
       "boundary": "Types",
       "entrypoints": [
@@ -207,9 +309,21 @@
         "lib/assetLayout.test.ts",
         "lib/workspaceFile.test.ts"
       ],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
+      "callers": [
+        {
+          "id": "app",
+          "type": "imports"
+        },
+        {
+          "id": "components",
+          "type": "imports"
+        },
+        {
+          "id": "lib",
+          "type": "imports"
+        }
       ],
+      "callees": [],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -223,15 +337,18 @@
     {
       "id": "vite-config",
       "path": "vite.config.ts",
-      "role": "Owns the tracked files for the vite.config module.",
       "type": "module",
       "boundary": "Vite.Config",
       "entrypoints": [
         "vite.config.ts:normalizeBasePath"
       ],
       "tests": [],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
+      "callers": [],
+      "callees": [
+        {
+          "id": "external-dependencies",
+          "type": "imports"
+        }
       ],
       "evidence": {
         "status": "verified",
@@ -246,15 +363,18 @@
     {
       "id": "vitest-config",
       "path": "vitest.config.ts",
-      "role": "Owns the tracked files for the vitest.config module.",
       "type": "module",
       "boundary": "Vitest.Config",
       "entrypoints": [
         "vitest.config.ts:import { defineConfig } from \"vitest/config\";"
       ],
       "tests": [],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
+      "callers": [],
+      "callees": [
+        {
+          "id": "external-dependencies",
+          "type": "imports"
+        }
       ],
       "evidence": {
         "status": "verified",
@@ -286,22 +406,6 @@
           {
             "path": "App.tsx",
             "symbol": "./components/ZoomControls"
-          },
-          {
-            "path": "App.tsx",
-            "symbol": "./components/panels/GridSettingsPanel"
-          },
-          {
-            "path": "App.tsx",
-            "symbol": "./components/panels/StylingPanel"
-          },
-          {
-            "path": "App.tsx",
-            "symbol": "./components/panels/AssetsPanel"
-          },
-          {
-            "path": "App.tsx",
-            "symbol": "./components/panels/AssetTimeline"
           }
         ]
       }
@@ -388,26 +492,6 @@
           {
             "path": "components/Header.tsx",
             "symbol": "react"
-          },
-          {
-            "path": "components/Header.tsx",
-            "symbol": "lucide-react"
-          },
-          {
-            "path": "components/IsometricGrid.tsx",
-            "symbol": "react"
-          },
-          {
-            "path": "components/IsometricGrid.tsx",
-            "symbol": "gsap"
-          },
-          {
-            "path": "components/ZoomControls.tsx",
-            "symbol": "react"
-          },
-          {
-            "path": "components/ZoomControls.tsx",
-            "symbol": "lucide-react"
           }
         ]
       }
@@ -430,14 +514,6 @@
           {
             "path": "components/panels/AssetTimeline.tsx",
             "symbol": "../../lib/assetLayout"
-          },
-          {
-            "path": "components/panels/AssetsPanel.tsx",
-            "symbol": "../../lib/assetLayout"
-          },
-          {
-            "path": "components/panels/AssetsPanel.tsx",
-            "symbol": "../../lib/assetUrls"
           }
         ]
       }
@@ -459,14 +535,6 @@
           },
           {
             "path": "components/panels/AssetsPanel.tsx",
-            "symbol": "../../types"
-          },
-          {
-            "path": "components/panels/GridSettingsPanel.tsx",
-            "symbol": "../../types"
-          },
-          {
-            "path": "components/panels/StylingPanel.tsx",
             "symbol": "../../types"
           }
         ]
@@ -536,10 +604,6 @@
           {
             "path": "lib/projection.test.ts",
             "symbol": "vitest"
-          },
-          {
-            "path": "lib/workspaceFile.test.ts",
-            "symbol": "vitest"
           }
         ]
       }
@@ -561,18 +625,6 @@
           },
           {
             "path": "lib/assetUrls.ts",
-            "symbol": "../types"
-          },
-          {
-            "path": "lib/projection.ts",
-            "symbol": "../types"
-          },
-          {
-            "path": "lib/workspaceFile.test.ts",
-            "symbol": "../types"
-          },
-          {
-            "path": "lib/workspaceFile.ts",
             "symbol": "../types"
           }
         ]
@@ -629,58 +681,5 @@
       }
     }
   ],
-  "flows": [
-    {
-      "trigger": "Tracked reference index.tsx:./App",
-      "steps": [
-        "index",
-        "app",
-        "components",
-        "lib",
-        "external-dependencies"
-      ],
-      "outcome": "The verified dependency path reaches external-dependencies through 4 step(s)."
-    },
-    {
-      "trigger": "Tracked reference index.tsx:./App to types",
-      "steps": [
-        "index",
-        "app",
-        "components",
-        "lib",
-        "types"
-      ],
-      "outcome": "The verified dependency path reaches types through 4 step(s)."
-    },
-    {
-      "trigger": "Tracked reference App.tsx:./components/IsometricGrid",
-      "steps": [
-        "app",
-        "components",
-        "lib",
-        "external-dependencies"
-      ],
-      "outcome": "The verified dependency path reaches external-dependencies through 3 step(s)."
-    },
-    {
-      "trigger": "Tracked reference App.tsx:./components/IsometricGrid to types",
-      "steps": [
-        "app",
-        "components",
-        "lib",
-        "types"
-      ],
-      "outcome": "The verified dependency path reaches types through 3 step(s)."
-    },
-    {
-      "trigger": "Tracked reference index.tsx:./App to external-dependencies",
-      "steps": [
-        "index",
-        "app",
-        "components",
-        "external-dependencies"
-      ],
-      "outcome": "The verified dependency path reaches external-dependencies through 3 step(s)."
-    }
-  ]
+  "flows": []
 }

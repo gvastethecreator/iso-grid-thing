@@ -1,20 +1,20 @@
 # Setup
 
-## Prerequisites
-
-- Node.js 24 or newer.
-- pnpm 11.21 or newer. The repository pins `pnpm@11.21.0` in `package.json`.
+Install Node.js 24 or newer and pnpm 11.21 or newer. The repository pins `pnpm@11.21.0` in `package.json`.
 
 ## Local development
 
-```sh
-pnpm install
-pnpm run dev
-```
+1. Run `pnpm install`.
+2. Run `pnpm run dev`.
+3. Open `http://127.0.0.1:5173`.
 
-Open `http://127.0.0.1:5173`. No environment variables or backend services are required.
+The app does not need environment variables or a backend.
 
 ## Validation
+
+`pnpm run check` runs the format, lint, type, and unit-test gates. `pnpm run ci` also builds the production app and runs the Playwright Chromium suite.
+
+You can run each gate alone:
 
 ```sh
 pnpm run format:check
@@ -27,14 +27,10 @@ pnpm run deps:outdated
 pnpm run deps:audit
 ```
 
-`pnpm run check` runs the non-mutating format, lint, type, and unit-test gates. `pnpm run ci` also builds the production app and runs the Playwright Chromium suite.
-
 ## Production preview
 
-```sh
-pnpm run build
-pnpm run preview
-```
+1. Run `pnpm run build`.
+2. Run `pnpm run preview`.
 
 ## GitHub Pages
 
@@ -42,6 +38,10 @@ pnpm run preview
 
 Before the first deployment, set **Settings -> Pages -> Build and deployment -> Source** to **GitHub Actions**. If the repository name or hosting path changes, update `BASE_PATH` in the workflow.
 
-## Package-manager policy
+## Package manager
 
-Use pnpm for installs and scripts. Keep `pnpm-lock.yaml` committed. Do not add Bun, npm, or Yarn lockfiles. Bun is not required by the application.
+Use pnpm for installs and scripts. Keep `pnpm-lock.yaml` committed. Do not add Bun, npm, or Yarn lockfiles.
+
+`pnpm-workspace.yaml` lists `minimumReleaseAgeExclude` entries when a package is newer than the pnpm supply-chain cutoff. The current exception is `lucide-react@1.31.0`.
+
+TypeScript 7 strict mode needs the declared `@types/react` and `@types/react-dom` packages.

@@ -61,8 +61,7 @@ VS Code exposes the same common commands in `.vscode/tasks.json`.
 
 - [Setup and deployment](docs/setup.md)
 - [Architecture](docs/architecture.md)
-- [Dependency upgrade notes](docs/dependencies.md)
-- [Performance](docs/performance.md)
+- [Architecture decisions](docs/adr/README.md)
 - [Product requirements](docs/product-requirements.md)
 - [Project readiness](docs/project-readiness.md)
 - [Technical debt](docs/technical-debt.md)
