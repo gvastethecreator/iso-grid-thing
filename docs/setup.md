@@ -14,7 +14,7 @@ The app does not need environment variables or a backend.
 
 `pnpm run check` runs the format, lint, type, and unit-test gates. `pnpm run ci` also builds the production app and runs the Playwright Chromium suite.
 
-You can run each gate alone:
+Run a single gate:
 
 ```sh
 pnpm run format:check
