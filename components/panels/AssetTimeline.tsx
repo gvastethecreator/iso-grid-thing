@@ -83,9 +83,11 @@ export default function AssetTimeline({
         accept="image/*,video/*"
         multiple
         onChange={handleFileUpload}
+        aria-label="Import images or videos"
       />
 
       <button
+        type="button"
         onClick={() => fileInputRef.current?.click()}
         aria-label="Add media"
         className="flex-shrink-0 w-[72px] h-[72px] bg-zinc-900/50 hover:bg-zinc-800 rounded-lg border border-dashed border-zinc-600 flex items-center justify-center text-zinc-400 hover:text-white transition-all cursor-pointer shadow-inner"
@@ -99,6 +101,7 @@ export default function AssetTimeline({
       {(params.assets || []).map((asset) => (
         <button
           key={asset.id}
+          type="button"
           onClick={() => onAssetSelect(asset.id)}
           aria-label={`Select ${asset.type} asset ${asset.id}`}
           className={`flex-shrink-0 w-[72px] h-[72px] bg-black rounded-lg overflow-hidden border-2 transition-all relative group cursor-pointer ${selectedAssetId === asset.id ? "border-indigo-500 ring-4 ring-indigo-500/20 scale-105" : "border-zinc-800 hover:border-zinc-500"}`}

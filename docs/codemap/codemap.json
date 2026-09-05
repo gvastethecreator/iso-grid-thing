@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-08-28T04:35:48Z",
-  "generated_from_commit": "c446d577e55b0fe683683826733caeb54a237ad1",
+  "generated_at": "2026-09-05T05:10:00Z",
+  "generated_from_commit": "8956d410385c58c44002501fa40bf355094931e7",
   "scope": [
     "."
   ],
@@ -11,7 +11,7 @@
       "type": "module",
       "boundary": "App",
       "entrypoints": [
-        "App.tsx:DEFAULT_GRID_PARAMS"
+        "App.tsx:App"
       ],
       "tests": [],
       "callers": [
@@ -47,7 +47,7 @@
         "locations": [
           {
             "path": "App.tsx",
-            "symbol": "DEFAULT_GRID_PARAMS"
+            "symbol": "App"
           }
         ]
       }
@@ -306,8 +306,7 @@
         "types.ts:PlayableAsset"
       ],
       "tests": [
-        "lib/assetLayout.test.ts",
-        "lib/workspaceFile.test.ts"
+        "lib/assetLayout.test.ts"
       ],
       "callers": [
         {

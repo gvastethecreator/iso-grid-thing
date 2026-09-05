@@ -1,7 +1,7 @@
 # Code map · iso-grid-thing
 
-generated: 2026-08-28T04:35:48Z
-commit: c446d577e55b
+generated: 2026-09-05T05:10:00Z
+commit: 8956d410385c
 scope: .
 
 counts: 11 nodes · 16 edges · 0 flows · 0 unknown
@@ -12,7 +12,7 @@ counts: 11 nodes · 16 edges · 0 flows · 0 unknown
   callers: index (imports)
   callees: components (imports), external-dependencies (imports), hooks (imports), lib (imports), types (imports)
   tests: (none)
-  entry: App.tsx:DEFAULT_GRID_PARAMS
+  entry: App.tsx:App
 
 - `components` · `components` · interface · Components
   callers: app (imports)
@@ -59,7 +59,7 @@ counts: 11 nodes · 16 edges · 0 flows · 0 unknown
 - `types` · `types.ts` · module · Types
   callers: app (imports), components (imports), lib (imports)
   callees: (none)
-  tests: lib/assetLayout.test.ts, lib/workspaceFile.test.ts
+  tests: lib/assetLayout.test.ts
   entry: types.ts:PlayableAsset
 
 - `vite-config` · `vite.config.ts` · module · Vite.Config

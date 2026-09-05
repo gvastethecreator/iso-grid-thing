@@ -36,7 +36,7 @@
 
 ## Quick start
 
-Install Node.js 24 or newer and pnpm 11.21 or newer.
+Install Node.js 24 or newer and pnpm 12.0.0 or newer.
 
 ```sh
 pnpm install
@@ -64,6 +64,7 @@ VS Code exposes the same common commands in `.vscode/tasks.json`.
 ## Status
 
 - pnpm is the only supported package manager.
+- Unit tests run on Vitest 5 with `pnpm run test`.
 - The application does not require Bun, environment variables, or a backend.
 - GitHub Pages deploys the production build from the `main` branch.
 - No open-source license has been selected. All rights remain reserved.

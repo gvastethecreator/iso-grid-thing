@@ -53,31 +53,31 @@ export function buildBackgroundGridPaths(options: {
   const offsetY = -extension;
 
   if (gridGap > 0) {
-    let cellsPath = "";
+    const cells: string[] = [];
     for (let x = offsetX; x < width + extension; x++) {
       for (let y = offsetY; y < depth + extension; y++) {
         if (x >= 0 && x < width && y >= 0 && y < depth) continue;
-        cellsPath += `${polygonPath(projection.getCellPoints(x, y))} `;
+        cells.push(polygonPath(projection.getCellPoints(x, y)));
       }
     }
-    return { primary: cellsPath, secondary: "" };
+    return { primary: cells.join(" "), secondary: "" };
   }
 
-  let yLinesPath = "";
+  const yLines: string[] = [];
   for (let y = 0; y <= depth + 2 * extension; y++) {
     const p1 = projection.toIso(offsetX, y + offsetY);
     const p2 = projection.toIso(width + extension, y + offsetY);
-    yLinesPath += `M ${p1.x} ${p1.y} L ${p2.x} ${p2.y} `;
+    yLines.push(`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`);
   }
 
-  let xLinesPath = "";
+  const xLines: string[] = [];
   for (let x = 0; x <= width + 2 * extension; x++) {
     const p1 = projection.toIso(x + offsetX, offsetY);
     const p2 = projection.toIso(x + offsetX, depth + extension);
-    xLinesPath += `M ${p1.x} ${p1.y} L ${p2.x} ${p2.y} `;
+    xLines.push(`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`);
   }
 
-  return { primary: yLinesPath, secondary: xLinesPath };
+  return { primary: yLines.join(" "), secondary: xLines.join(" ") };
 }
 
 export function buildMainGridLinePaths(options: {
@@ -89,30 +89,30 @@ export function buildMainGridLinePaths(options: {
   const { width, depth, gridGap, projection } = options;
 
   if (gridGap > 0) {
-    let cellsPath = "";
+    const cells: string[] = [];
     for (let x = 0; x < width; x++) {
       for (let y = 0; y < depth; y++) {
-        cellsPath += `${polygonPath(projection.getCellPoints(x, y))} `;
+        cells.push(polygonPath(projection.getCellPoints(x, y)));
       }
     }
-    return { primary: cellsPath, secondary: "" };
+    return { primary: cells.join(" "), secondary: "" };
   }
 
-  let yLinesPath = "";
+  const yLines: string[] = [];
   for (let y = 0; y <= depth; y++) {
     const p1 = projection.toIso(0, y);
     const p2 = projection.toIso(width, y);
-    yLinesPath += `M ${p1.x} ${p1.y} L ${p2.x} ${p2.y} `;
+    yLines.push(`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`);
   }
 
-  let xLinesPath = "";
+  const xLines: string[] = [];
   for (let x = 0; x <= width; x++) {
     const p1 = projection.toIso(x, 0);
     const p2 = projection.toIso(x, depth);
-    xLinesPath += `M ${p1.x} ${p1.y} L ${p2.x} ${p2.y} `;
+    xLines.push(`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`);
   }
 
-  return { primary: yLinesPath, secondary: xLinesPath };
+  return { primary: yLines.join(" "), secondary: xLines.join(" ") };
 }
 
 export function buildFillPath(options: {
@@ -126,13 +126,13 @@ export function buildFillPath(options: {
   if (width <= 0 || depth <= 0) return "";
 
   if (gridGap > 0) {
-    let fillPath = "";
+    const cells: string[] = [];
     for (let x = 0; x < width; x++) {
       for (let y = 0; y < depth; y++) {
-        fillPath += `${polygonPath(projection.getCellPoints(x, y))} `;
+        cells.push(polygonPath(projection.getCellPoints(x, y)));
       }
     }
-    return fillPath;
+    return cells.join(" ");
   }
 
   return polygonPath(projection.getCellPoints(0, 0, width, depth));

@@ -102,6 +102,7 @@ export default function AssetsPanel({
     <SidebarPanel title="Asset Properties" icon={<Settings2 size={16} />}>
       <div className="space-y-4">
         <button
+          type="button"
           onClick={autoLayout}
           className="w-full flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 border border-white/5 text-white rounded-sm p-1.5 text-xs transition-colors"
         >
@@ -126,9 +127,11 @@ export default function AssetsPanel({
                 <span className="truncate">{asset.id}</span>
               </div>
               <button
+                type="button"
                 onClick={() => removeAsset(asset.id)}
                 className="text-zinc-500 hover:text-red-400 transition-colors p-1"
                 title="Delete Asset"
+                aria-label="Delete Asset"
               >
                 <Trash2 size={14} />
               </button>

@@ -4,6 +4,8 @@
 
 This is a pnpm + Vite + React browser app for building isometric grids and arranging media assets. Preserve the current product workflow and visual language unless the user explicitly asks for a redesign.
 
+Stack pins: Node >=24, pnpm 12, Vite 8, React 19, Vitest 5. `pnpm run test` is `vitest run` and discovers `lib/**/*.test.ts`, `hooks/**/*.test.ts`, and `components/**/*.test.{ts,tsx}`.
+
 ## Commands
 
 - Install: `pnpm install`

@@ -36,6 +36,14 @@
       "problemMatcher": []
     },
     {
+      "label": "✨ Format check",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "format:check"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
       "label": "🔷 Typecheck",
       "type": "shell",
       "command": "pnpm",

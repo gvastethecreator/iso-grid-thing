@@ -11,28 +11,12 @@ import StylingPanel from "./components/panels/StylingPanel";
 import AssetsPanel from "./components/panels/AssetsPanel";
 import AssetTimeline from "./components/panels/AssetTimeline";
 import { revokeAssetObjectUrls } from "./lib/assetUrls";
+import { DEFAULT_GRID_PARAMS, mergeGridParams } from "./lib/gridDefaults";
+import { gridParamsEqual } from "./lib/gridParamsEqual";
+import { shortcutFromKeyEvent } from "./lib/keyboardShortcuts";
 import { renderSvgToPngDataUrl, serializeSvgElement, triggerDownload } from "./lib/svgExport";
+import { zoomIn, zoomOut } from "./lib/viewZoom";
 import { parseWorkspaceJson, serializePortableWorkspace } from "./lib/workspaceFile";
-
-const DEFAULT_GRID_PARAMS: GridParams = {
-  viewMode: "iso",
-  width: 10,
-  depth: 10,
-  gridGap: 0,
-  projectionAngle: 50,
-  gridRotation: 0,
-  lineThickness: 1,
-  lineStyle: "solid",
-  padding: 40,
-  lineColor: "#52525b",
-  lineOpacity: 1,
-  fillColor: "#18181b",
-  fillOpacity: 1,
-  fillEnabled: true,
-  backgroundColor: "#000000",
-  assets: [],
-  backgroundGrid: { enabled: true, opacity: 0.1, extension: 5 },
-};
 
 const App: React.FC = () => {
   // --- State Management ---
@@ -45,24 +29,9 @@ const App: React.FC = () => {
     redo,
     canUndo,
     canRedo,
-  } = useHistory<GridParams>(DEFAULT_GRID_PARAMS);
+  } = useHistory<GridParams>(DEFAULT_GRID_PARAMS, gridParamsEqual);
 
-  // Defensive Sanitation: Ensure the gridParams object always has complete shape
-  // This prevents crashes if partial updates previously corrupted the state
-  const gridParams = useMemo(() => {
-    return {
-      ...DEFAULT_GRID_PARAMS,
-      ...rawGridParams,
-      // Ensure nested objects/arrays are safe and defined
-      assets: rawGridParams?.assets || [],
-      gridGap: rawGridParams?.gridGap || 0,
-      gridRotation: rawGridParams?.gridRotation || 0,
-      backgroundGrid: {
-        ...DEFAULT_GRID_PARAMS.backgroundGrid,
-        ...rawGridParams?.backgroundGrid,
-      },
-    };
-  }, [rawGridParams]);
+  const gridParams = useMemo(() => mergeGridParams(rawGridParams), [rawGridParams]);
 
   // --- Safe Update Handlers ---
   // These wrappers ensure that Partial updates from children are merged correctly
@@ -116,65 +85,71 @@ const App: React.FC = () => {
     return () => window.clearTimeout(timer);
   }, [notice]);
 
-  useEffect(() => {
-    const closeSidebar = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenSidebar(null);
-    };
-    window.addEventListener("keydown", closeSidebar);
-    return () => window.removeEventListener("keydown", closeSidebar);
-  }, []);
-
-  // --- Keyboard Shortcuts ---
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.matches("input, textarea, select") || target.isContentEditable) return;
-
-      const isMeta = e.ctrlKey || e.metaKey;
-
-      if (isMeta && e.key.toLowerCase() === "z") {
-        e.preventDefault();
-        if (e.shiftKey) {
-          redo();
-        } else {
-          undo();
-        }
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [undo, redo]);
-
-  // --- Handlers ---
-
   const handleViewChange = useCallback((view: ViewState) => {
     setCurrentZoom(view.zoom);
   }, []);
 
-  // Handle View Mode Change Effect to trigger reposition logic
-  useEffect(() => {
-    // Also reset pan and zoom when transitioning between 3D and 2D so that it recalcs center
-    viewStateRef.current = { offset: { x: 0, y: 0 }, zoom: 1 };
+  const handleZoomIn = useCallback(() => {
+    viewStateRef.current.zoom = zoomIn(viewStateRef.current.zoom);
     handleViewChange({ ...viewStateRef.current });
-  }, [gridParams.viewMode, handleViewChange]);
+  }, [handleViewChange]);
 
-  const handleZoomIn = () => {
-    if (!viewStateRef.current) return;
-    viewStateRef.current.zoom = Math.min(viewStateRef.current.zoom * 1.2, 10);
+  const handleZoomOut = useCallback(() => {
+    viewStateRef.current.zoom = zoomOut(viewStateRef.current.zoom);
     handleViewChange({ ...viewStateRef.current });
-  };
-
-  const handleZoomOut = () => {
-    if (!viewStateRef.current) return;
-    viewStateRef.current.zoom = Math.max(viewStateRef.current.zoom / 1.2, 0.1);
-    handleViewChange({ ...viewStateRef.current });
-  };
+  }, [handleViewChange]);
 
   const handleZoomReset = useCallback(() => {
     viewStateRef.current = { offset: { x: 0, y: 0 }, zoom: 1 };
     handleViewChange({ ...viewStateRef.current });
   }, [handleViewChange]);
+
+  const previousViewModeRef = useRef(gridParams.viewMode);
+  useEffect(() => {
+    if (previousViewModeRef.current === gridParams.viewMode) return;
+    previousViewModeRef.current = gridParams.viewMode;
+    handleZoomReset();
+  }, [gridParams.viewMode, handleZoomReset]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const action = shortcutFromKeyEvent(event);
+      if (!action) return;
+
+      if (action === "close-overlay") {
+        setOpenSidebar(null);
+        return;
+      }
+
+      event.preventDefault();
+      if (action === "undo") undo();
+      if (action === "redo") redo();
+      if (action === "zoom-in") handleZoomIn();
+      if (action === "zoom-out") handleZoomOut();
+      if (action === "zoom-reset") handleZoomReset();
+      if (action === "delete-asset") {
+        if (!selectedAssetId) return;
+        const removed = gridParams.assets.find((asset) => asset.id === selectedAssetId);
+        if (removed) revokeAssetObjectUrls([removed]);
+        handleParamChange((prev) => ({
+          assets: prev.assets.filter((asset) => asset.id !== selectedAssetId),
+        }));
+        setSelectedAssetId(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [
+    undo,
+    redo,
+    handleZoomIn,
+    handleZoomOut,
+    handleZoomReset,
+    selectedAssetId,
+    gridParams.assets,
+    handleParamChange,
+  ]);
 
   // --- Export/Import Logic ---
   const handleExport = useCallback(
@@ -242,8 +217,7 @@ const App: React.FC = () => {
         );
         if (parsed.ok && parsed.value) {
           revokeAssetObjectUrls(gridParams.assets);
-          saveSnapshot();
-          handleParamChange(parsed.value);
+          setGridParams(parsed.value);
           setNotice({ tone: "success", message: "Workspace loaded." });
         } else {
           setNotice({ tone: "error", message: parsed.error || "Invalid grid state file." });
@@ -254,23 +228,22 @@ const App: React.FC = () => {
         setNotice({ tone: "error", message: "The workspace file could not be read." });
       reader.readAsText(file);
     },
-    [gridParams.assets, handleParamChange, saveSnapshot],
+    [gridParams.assets, setGridParams],
   );
 
   const handleResetWorkspace = useCallback(() => {
     if (
       window.confirm(
-        "Are you sure you want to completely reset the workspace? All assets and settings will be lost.",
+        "Reset the workspace? This removes the current grid, assets, and settings. You can undo after reset.",
       )
     ) {
       revokeAssetObjectUrls(gridParams.assets);
-      saveSnapshot();
       setGridParams(DEFAULT_GRID_PARAMS);
       setSelectedAssetId(null);
       handleZoomReset();
       setNotice({ tone: "success", message: "Workspace reset." });
     }
-  }, [gridParams.assets, saveSnapshot, setGridParams, handleZoomReset]);
+  }, [gridParams.assets, setGridParams, handleZoomReset]);
 
   return (
     <div className="flex h-dvh w-screen bg-black text-zinc-300 font-sans overflow-hidden selection:bg-indigo-500/30 selection:text-indigo-200 relative flex-col">
@@ -401,9 +374,17 @@ const App: React.FC = () => {
       {notice && (
         <div
           role={notice.tone === "error" ? "alert" : "status"}
-          className={`pointer-events-none absolute bottom-3 left-1/2 z-50 -translate-x-1/2 rounded border px-3 py-2 text-xs font-semibold shadow-xl ${notice.tone === "error" ? "border-red-500/40 bg-red-950/95 text-red-200" : "border-emerald-500/40 bg-emerald-950/95 text-emerald-200"}`}
+          className={`absolute bottom-3 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded border px-3 py-2 text-xs font-semibold shadow-xl ${notice.tone === "error" ? "border-red-500/40 bg-red-950/95 text-red-200" : "border-emerald-500/40 bg-emerald-950/95 text-emerald-200"}`}
         >
-          {notice.message}
+          <span>{notice.message}</span>
+          <button
+            type="button"
+            className="rounded border border-white/10 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-200 hover:bg-white/10"
+            onClick={() => setNotice(null)}
+            aria-label="Dismiss notification"
+          >
+            Dismiss
+          </button>
         </div>
       )}
     </div>

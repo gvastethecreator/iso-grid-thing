@@ -1,6 +1,6 @@
 # Setup
 
-Install Node.js 24 or newer and pnpm 11.21 or newer. The repository pins `pnpm@11.21.0` in `package.json`.
+Install Node.js 24 or newer and pnpm 12.0.0 or newer. The repository pins `pnpm@12.0.0` in `package.json`.
 
 ## Local development
 
@@ -12,7 +12,7 @@ The app does not need environment variables or a backend.
 
 ## Validation
 
-`pnpm run check` runs the format, lint, type, and unit-test gates. `pnpm run ci` also builds the production app and runs the Playwright Chromium suite.
+`pnpm run check` runs the format, lint, type, and unit-test gates. Unit tests use Vitest 5 (`pnpm run test`). `pnpm run ci` also builds the production app and runs the Playwright Chromium suite.
 
 Run a single gate:
 

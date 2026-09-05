@@ -1,26 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { GridParams } from "../types";
+import { DEFAULT_GRID_PARAMS } from "./gridDefaults";
 import { parseWorkspaceJson, serializeWorkspace } from "./workspaceFile";
 
-const defaults: GridParams = {
-  viewMode: "iso",
-  width: 10,
-  depth: 10,
-  gridGap: 0,
-  projectionAngle: 50,
-  gridRotation: 0,
-  lineThickness: 1,
-  lineStyle: "solid",
-  padding: 40,
-  lineColor: "#52525b",
-  lineOpacity: 1,
-  fillColor: "#18181b",
-  fillOpacity: 1,
-  fillEnabled: true,
-  backgroundColor: "#000000",
-  assets: [],
-  backgroundGrid: { enabled: true, opacity: 0.1, extension: 5 },
-};
+const defaults = DEFAULT_GRID_PARAMS;
 
 describe("workspaceFile", () => {
   it("serializes workspace state as readable JSON", () => {
@@ -82,5 +64,69 @@ describe("workspaceFile", () => {
         .ok,
     ).toBe(false);
     expect(parseWorkspaceJson('{"width":10,"depth":10,"lineOpacity":2}', defaults).ok).toBe(false);
+  });
+
+  it("keeps known asset fields and drops unknown keys", () => {
+    const result = parseWorkspaceJson(
+      JSON.stringify({
+        width: 10,
+        depth: 10,
+        assets: [
+          {
+            id: "kept",
+            type: "image",
+            src: "data:image/png;base64,aa",
+            width: 1,
+            depth: 1,
+            x: 0,
+            y: 0,
+            aspectRatio: 1,
+            scale: 1,
+            objectFit: "contain",
+            rotation: 90,
+            borderRadius: 4,
+            evil: "drop-me",
+          },
+        ],
+      }),
+      defaults,
+    );
+
+    expect(result.ok).toBe(true);
+    expect(result.value?.assets).toEqual([
+      {
+        id: "kept",
+        type: "image",
+        src: "data:image/png;base64,aa",
+        width: 1,
+        depth: 1,
+        x: 0,
+        y: 0,
+        aspectRatio: 1,
+        scale: 1,
+        objectFit: "contain",
+        rotation: 90,
+        borderRadius: 4,
+      },
+    ]);
+    expect(result.value?.assets[0] && "evil" in result.value.assets[0]).toBe(false);
+  });
+
+  it("rejects duplicate asset ids", () => {
+    const asset = {
+      id: "dup",
+      type: "image",
+      src: "data:image/png;base64,aa",
+      width: 1,
+      depth: 1,
+      x: 0,
+      y: 0,
+      aspectRatio: 1,
+      scale: 1,
+    };
+    expect(
+      parseWorkspaceJson(JSON.stringify({ width: 10, depth: 10, assets: [asset, asset] }), defaults)
+        .ok,
+    ).toBe(false);
   });
 });

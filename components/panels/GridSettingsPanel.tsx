@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import FloatingPanel from "./FloatingPanel";
 import { CollapsibleSection, ControlSlider, SegmentedControl } from "../Controls";
+import { GRID_DIMENSION_MAX, GRID_DIMENSION_MIN, clampGridDimension } from "../../lib/gridLimits";
 import type { GridParams } from "../../types";
 
 const SIZES = { XS: 5, S: 10, M: 20, L: 30, XL: 40, XXL: 50 };
@@ -72,11 +73,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
   };
 
   const handleDimensionChange = (axis: "width" | "depth", val: number) => {
-    // Clamp logic for dimension reduction
-    const newDim = Math.round(val);
-    const newParams = { ...params, [axis]: newDim };
-
-    onParamChangeEphemeral({ ...newParams });
+    onParamChangeEphemeral({ [axis]: clampGridDimension(val) });
   };
 
   const baseButtonClass =
@@ -131,6 +128,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
             {(Object.keys(SIZES) as Array<keyof typeof SIZES>).map((sizeName) => (
               <button
                 key={sizeName}
+                type="button"
                 onClick={() => handleSizeChange(sizeName)}
                 className={`${baseButtonClass} ${currentSize === sizeName ? toolButtonActive : ""}`}
               >
@@ -145,7 +143,8 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
           value={params.width}
           onSlideStart={onInteractionStart}
           onChange={(val) => handleDimensionChange("width", val)}
-          max={128}
+          min={GRID_DIMENSION_MIN}
+          max={GRID_DIMENSION_MAX}
         />
         <ControlSlider
           icon={<MoveVertical size={12} className="text-zinc-500" />}
@@ -153,7 +152,8 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
           value={params.depth}
           onSlideStart={onInteractionStart}
           onChange={(val) => handleDimensionChange("depth", val)}
-          max={128}
+          min={GRID_DIMENSION_MIN}
+          max={GRID_DIMENSION_MAX}
         />
         <ControlSlider
           icon={<Grid3x3 size={12} className="text-zinc-500" />}
@@ -177,6 +177,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
             {Object.entries(PROJECTION_PRESETS).map(([name, value]) => (
               <button
                 key={name}
+                type="button"
                 onClick={() => handlePresetClick({ projectionAngle: value })}
                 className={`${baseButtonClass} ${params.projectionAngle === value ? toolButtonActive : ""}`}
               >

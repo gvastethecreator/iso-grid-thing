@@ -51,9 +51,11 @@ const Header: React.FC<HeaderProps> = ({
 
       <div className="flex items-center gap-1 sm:gap-2">
         <button
+          type="button"
           onClick={onToggleSettings}
           className={`${btnClass} lg:hidden ${openSidebar === "settings" ? "!text-indigo-300" : ""}`}
           title="Grid settings"
+          aria-label="Settings"
           aria-controls="settings-sidebar"
           aria-expanded={openSidebar === "settings"}
         >
@@ -61,23 +63,33 @@ const Header: React.FC<HeaderProps> = ({
           <span className="sr-only">Settings</span>
         </button>
         <button
+          type="button"
           onClick={onToggleAssets}
           className={`${btnClass} lg:hidden ${openSidebar === "assets" ? "!text-indigo-300" : ""}`}
           title="Assets"
+          aria-label="Assets"
           aria-controls="assets-sidebar"
           aria-expanded={openSidebar === "assets"}
         >
           <Images size={14} />
           <span className="sr-only">Assets</span>
         </button>
-        <button onClick={onReset} className={btnClass} title="Reset Workspace">
+        <button
+          type="button"
+          onClick={onReset}
+          className={btnClass}
+          title="Reset Workspace"
+          aria-label="Reset Workspace"
+        >
           <RotateCcw size={14} /> <span className="hidden xl:inline">Reset</span>
         </button>
         <div className="hidden w-px h-4 bg-white/10 mx-1 sm:block"></div>
         <button
+          type="button"
           onClick={() => fileInputRef.current?.click()}
           className={btnClass}
           title="Load JSON"
+          aria-label="Load JSON"
         >
           <Upload size={14} /> <span className="hidden xl:inline">Load</span>
         </button>
@@ -87,14 +99,23 @@ const Header: React.FC<HeaderProps> = ({
           onChange={onLoadJson}
           accept=".json"
           className="hidden"
+          aria-label="Load workspace JSON"
         />
-        <button onClick={onExportJson} className={btnClass} title="Export JSON">
+        <button
+          type="button"
+          onClick={onExportJson}
+          className={btnClass}
+          title="Export JSON"
+          aria-label="Export JSON"
+        >
           <Download size={14} /> <span className="hidden xl:inline">Save</span>
         </button>
         <button
+          type="button"
           onClick={onExportPng}
           className={`${btnClass} !text-indigo-400 !border-indigo-500/20 hover:!bg-indigo-500/10`}
           title="Export PNG"
+          aria-label="Export PNG"
         >
           <ImageIcon size={14} /> <span className="hidden sm:inline">PNG</span>
         </button>

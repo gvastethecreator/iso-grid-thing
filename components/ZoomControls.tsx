@@ -54,7 +54,12 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
     >
       {/* Zoom, Undo, Redo, Reset Row */}
       <div className="flex items-center">
-        <button onClick={onZoomOut} className={`${btnClass} rounded-l-md`} aria-label="Zoom Out">
+        <button
+          type="button"
+          onClick={onZoomOut}
+          className={`${btnClass} rounded-l-md`}
+          aria-label="Zoom Out"
+        >
           <Minus size={14} className="drop-shadow-sm" />
         </button>
 
@@ -74,7 +79,7 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
 
         {divider}
 
-        <button onClick={onZoomIn} className={btnClass} aria-label="Zoom In">
+        <button type="button" onClick={onZoomIn} className={btnClass} aria-label="Zoom In">
           <Plus size={14} className="drop-shadow-sm" />
         </button>
 
@@ -82,6 +87,7 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
 
         {onUndo && (
           <button
+            type="button"
             onClick={onUndo}
             disabled={!canUndo}
             className={`${btnClass} ${!canUndo ? "opacity-30" : ""}`}
@@ -92,6 +98,7 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
         )}
         {onRedo && (
           <button
+            type="button"
             onClick={onRedo}
             disabled={!canRedo}
             className={`${btnClass} ${!canRedo ? "opacity-30" : ""}`}
@@ -104,6 +111,7 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
         {divider}
 
         <button
+          type="button"
           onClick={onReset}
           className={`${btnClass} rounded-r-md text-indigo-400 hover:text-indigo-300`}
           aria-label="Reset View"
@@ -122,7 +130,10 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
             {[0, 90, 180, 270].map((angle) => (
               <button
                 key={angle}
+                type="button"
                 onClick={() => onRotateCamera(angle)}
+                aria-label={`Set camera rotation to ${angle} degrees`}
+                aria-pressed={cameraRotation === angle}
                 className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-colors ${cameraRotation === angle ? "text-white bg-indigo-500/30 ring-1 ring-indigo-500/50" : "text-zinc-500 hover:text-zinc-300 hover:bg-white/5"}`}
               >
                 {angle}°

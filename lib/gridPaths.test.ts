@@ -52,4 +52,26 @@ describe("gridPaths", () => {
 
     expect(fillPath.match(/ Z/g)).toHaveLength(4);
   });
+
+  it("builds 128 by 128 line paths with one segment per axis line", () => {
+    const largeProjection = createGridProjection({
+      width: 128,
+      depth: 128,
+      padding: 20,
+      viewMode: "iso",
+      gridGap: 0,
+      assets: [],
+      containerSize: { width: 800, height: 800 },
+      camera: { rot: 0, proj: 50 },
+    });
+    const paths = buildMainGridLinePaths({
+      width: 128,
+      depth: 128,
+      gridGap: 0,
+      projection: largeProjection,
+    });
+
+    expect(paths.primary.match(/M /g)).toHaveLength(129);
+    expect(paths.secondary.match(/M /g)).toHaveLength(129);
+  });
 });

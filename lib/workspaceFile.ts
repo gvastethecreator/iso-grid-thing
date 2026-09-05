@@ -1,4 +1,5 @@
-import type { GridParams } from "../types";
+import type { GridParams, PlayableAsset } from "../types";
+import { GRID_DIMENSION_MAX, GRID_DIMENSION_MIN } from "./gridLimits";
 
 export interface WorkspaceParseResult {
   ok: boolean;
@@ -36,7 +37,10 @@ export function parseWorkspaceJson(text: string, defaults: GridParams): Workspac
 
 export function sanitizeWorkspaceParams(value: unknown, defaults: GridParams): GridParams | null {
   if (!isRecord(value)) return null;
-  if (!isFiniteNumberInRange(value.width, 1, 128) || !isFiniteNumberInRange(value.depth, 1, 128)) {
+  if (
+    !isFiniteNumberInRange(value.width, GRID_DIMENSION_MIN, GRID_DIMENSION_MAX) ||
+    !isFiniteNumberInRange(value.depth, GRID_DIMENSION_MIN, GRID_DIMENSION_MAX)
+  ) {
     return null;
   }
 
@@ -106,7 +110,7 @@ export function sanitizeWorkspaceParams(value: unknown, defaults: GridParams): G
   };
 }
 
-function sanitizeAsset(value: unknown): GridParams["assets"][number] | null {
+function sanitizeAsset(value: unknown): PlayableAsset | null {
   if (!isRecord(value)) return null;
   if (value.type !== "image" && value.type !== "video") return null;
   if (typeof value.id !== "string" || value.id.length === 0 || value.id.length > 100) return null;
@@ -118,10 +122,10 @@ function sanitizeAsset(value: unknown): GridParams["assets"][number] | null {
   }
 
   if (
-    !isFiniteNumberInRange(value.width, 0.01, 128) ||
-    !isFiniteNumberInRange(value.depth, 0.01, 128) ||
-    !isFiniteNumberInRange(value.x, 0, 128) ||
-    !isFiniteNumberInRange(value.y, 0, 128) ||
+    !isFiniteNumberInRange(value.width, 0.01, GRID_DIMENSION_MAX) ||
+    !isFiniteNumberInRange(value.depth, 0.01, GRID_DIMENSION_MAX) ||
+    !isFiniteNumberInRange(value.x, 0, GRID_DIMENSION_MAX) ||
+    !isFiniteNumberInRange(value.y, 0, GRID_DIMENSION_MAX) ||
     !isFiniteNumberInRange(value.aspectRatio, 0.001, 1000) ||
     !isFiniteNumberInRange(value.scale, 0.1, 10)
   ) {
@@ -142,7 +146,32 @@ function sanitizeAsset(value: unknown): GridParams["assets"][number] | null {
     return null;
   }
 
-  return value as unknown as GridParams["assets"][number];
+  const asset: PlayableAsset = {
+    id: value.id,
+    type: value.type,
+    src: value.src,
+    width: value.width,
+    depth: value.depth,
+    x: value.x,
+    y: value.y,
+    aspectRatio: value.aspectRatio,
+    scale: value.scale,
+  };
+  if (value.objectFit === "cover" || value.objectFit === "contain") {
+    asset.objectFit = value.objectFit;
+  }
+  if (
+    value.rotation === 0 ||
+    value.rotation === 90 ||
+    value.rotation === 180 ||
+    value.rotation === 270
+  ) {
+    asset.rotation = value.rotation;
+  }
+  if (typeof value.borderRadius === "number") {
+    asset.borderRadius = value.borderRadius;
+  }
+  return asset;
 }
 
 function sanitizeBackgroundGrid(

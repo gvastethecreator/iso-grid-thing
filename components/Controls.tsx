@@ -1,5 +1,6 @@
-import React, { ReactNode, useEffect, useId, useState } from "react";
+import React, { ReactNode, useEffect, useId, useRef, useState } from "react";
 import { ChevronUp } from "lucide-react";
+import { hexToRgb, normalizeHex, rgbToHex } from "../lib/color";
 
 const COLOR_SWATCHES = [
   "#000000",
@@ -15,36 +16,6 @@ const COLOR_SWATCHES = [
   "#6366f1",
   "#ec4899",
 ];
-
-const normalizeHex = (value: string) => {
-  const raw = value.trim().replace(/^#/, "");
-  if (/^[0-9a-fA-F]{3}$/.test(raw)) {
-    return `#${raw
-      .split("")
-      .map((char) => `${char}${char}`)
-      .join("")}`.toLowerCase();
-  }
-  if (/^[0-9a-fA-F]{6}$/.test(raw)) {
-    return `#${raw}`.toLowerCase();
-  }
-  return null;
-};
-
-const hexToRgb = (value: string) => {
-  const hex = normalizeHex(value);
-  if (!hex) return { r: 0, g: 0, b: 0 };
-  return {
-    r: parseInt(hex.slice(1, 3), 16),
-    g: parseInt(hex.slice(3, 5), 16),
-    b: parseInt(hex.slice(5, 7), 16),
-  };
-};
-
-const rgbToHex = (r: number, g: number, b: number) => {
-  const toHex = (channel: number) =>
-    Math.max(0, Math.min(255, channel)).toString(16).padStart(2, "0");
-  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-};
 
 interface ControlProps {
   label: string;
@@ -128,6 +99,7 @@ export const ControlColor: React.FC<ColorProps> = ({
 }) => {
   const [displayPicker, setDisplayPicker] = useState(false);
   const [draftValue, setDraftValue] = useState(value);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const rgb = hexToRgb(value);
 
   useEffect(() => {
@@ -141,12 +113,15 @@ export const ControlColor: React.FC<ColorProps> = ({
 
   const handleClose = () => {
     setDisplayPicker(false);
+    triggerRef.current?.focus();
   };
 
   useEffect(() => {
     if (!displayPicker) return;
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDisplayPicker(false);
+      if (event.key !== "Escape") return;
+      event.stopImmediatePropagation();
+      handleClose();
     };
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
@@ -197,11 +172,14 @@ export const ControlColor: React.FC<ColorProps> = ({
           aria-label={`${label} hex value`}
         />
         <button
+          ref={triggerRef}
           type="button"
           onClick={handleOpen}
           className="w-6 h-6 rounded-sm border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_1px_2px_rgba(0,0,0,0.5)] hover:scale-105 transition-transform"
           style={{ background: value }}
           aria-label={`Change color for ${label}`}
+          aria-expanded={displayPicker}
+          aria-haspopup="dialog"
         />
       </div>
       {displayPicker && (
@@ -307,6 +285,8 @@ export const SegmentedControl = <T extends string>({
         return (
           <button
             key={opt.value}
+            type="button"
+            aria-pressed={isActive}
             onClick={() => onChange(opt.value)}
             className={`flex-1 flex items-center justify-center gap-1.5 py-1 px-2 text-[10px] font-semibold transition-all rounded-sm select-none ${
               isActive

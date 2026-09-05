@@ -16,18 +16,24 @@ export function serializeSvgElement(svgElement: SVGSVGElement, options: SvgSeria
   const clonedSvgElement = svgElement.cloneNode(true) as SVGSVGElement;
 
   options.removeSelectors?.forEach((selector) => {
-    clonedSvgElement.querySelector(selector)?.remove();
+    clonedSvgElement.querySelectorAll(selector).forEach((node) => node.remove());
   });
 
   clonedSvgElement.setAttribute("width", options.width.toString());
   clonedSvgElement.setAttribute("height", options.height.toString());
 
   const serializer = new XMLSerializer();
-  let source = serializer.serializeToString(clonedSvgElement);
-  if (!source.match(/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)) {
-    source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
-  }
+  return wrapSvgXml(ensureSvgXmlns(serializer.serializeToString(clonedSvgElement)));
+}
 
+export function ensureSvgXmlns(source: string) {
+  if (!/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(source)) {
+    return source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+  }
+  return source;
+}
+
+export function wrapSvgXml(source: string) {
   return `<?xml version="1.0" standalone="no"?>\r\n${source}`;
 }
 

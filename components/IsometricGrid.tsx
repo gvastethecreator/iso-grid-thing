@@ -1,13 +1,4 @@
-import React, {
-  useRef,
-  useEffect,
-  forwardRef,
-  useState,
-  useMemo,
-  useImperativeHandle,
-  memo,
-  useCallback,
-} from "react";
+import React, { useRef, useEffect, forwardRef, useState, useMemo, memo, useCallback } from "react";
 import { gsap } from "gsap";
 import type { GridParams, ViewState } from "../types";
 import {
@@ -19,6 +10,7 @@ import {
   polygonPath,
 } from "../lib/gridPaths";
 import { createGridProjection } from "../lib/projection";
+import { clampZoom } from "../lib/viewZoom";
 
 interface IsometricGridProps extends Omit<GridParams, "viewState"> {
   onParamsChange: (newParams: Partial<GridParams>) => void;
@@ -39,7 +31,13 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
   const internalSvgRef = useRef<SVGSVGElement>(null);
-  useImperativeHandle(ref, () => internalSvgRef.current!);
+  useEffect(() => {
+    if (typeof ref === "function") {
+      ref(internalSvgRef.current);
+    } else if (ref) {
+      ref.current = internalSvgRef.current;
+    }
+  }, [ref, containerSize.width, containerSize.height]);
 
   // Internal view state if external is not provided
   const internalViewStateRef = useRef<ViewState>({ offset: { x: 0, y: 0 }, zoom: 1 });
@@ -142,25 +140,21 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     [projection],
   );
 
-  // Sync external zoom/pan changes
   useEffect(() => {
-    if (typeof gsap === "undefined" || !viewGroupRef.current) return;
-    const { offset, zoom } = viewStateRef.current;
-    gsap.to(viewGroupRef.current, {
+    if (!viewGroupRef.current) return;
+    const offset = viewStateRef.current.offset;
+    const zoom = props.zoom ?? 1;
+    gsap.killTweensOf(viewGroupRef.current);
+    gsap.set(viewGroupRef.current, {
       attr: { transform: `translate(${offset.x}, ${offset.y}) scale(${zoom})` },
-      duration: ANIM_DURATION,
-      ease: ANIM_EASE,
     });
-  }, [props.zoom, viewStateRef, props.viewMode]);
+  }, [props.zoom, props.viewMode, viewStateRef]);
 
-  // -- GSAP Animations (Grouped for readability) --
   useEffect(() => {
-    if (typeof gsap === "undefined") return;
-    const { translateX, translateY } = projection;
-    gsap.to(groupRef.current, {
-      attr: { transform: `translate(${translateX}, ${translateY})` },
-      duration: ANIM_DURATION,
-      ease: ANIM_EASE,
+    if (!groupRef.current) return;
+    gsap.killTweensOf(groupRef.current);
+    gsap.set(groupRef.current, {
+      attr: { transform: `translate(${projection.translateX}, ${projection.translateY})` },
     });
     gsap.to(internalSvgRef.current, {
       backgroundColor: props.backgroundColor,
@@ -170,16 +164,8 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
   }, [projection.translateX, projection.translateY, props.backgroundColor]);
 
   useEffect(() => {
-    if (typeof gsap === "undefined" || !bgGridGroupRef.current?.children) return;
-    const {
-      backgroundGrid,
-      lineColor,
-      lineThickness,
-      width,
-      depth,
-      gridGap,
-      lineStyle = "solid",
-    } = props;
+    if (!bgGridGroupRef.current) return;
+    const { backgroundGrid, lineColor, lineThickness, lineStyle = "solid" } = props;
     const strokeStyle = getStrokeStyle(lineStyle, lineThickness);
 
     gsap.to(bgGridGroupRef.current, {
@@ -195,11 +181,22 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         "stroke-linecap": strokeStyle.linecap,
       },
     });
+  }, [
+    props.backgroundGrid,
+    props.lineColor,
+    props.lineThickness,
+    props.lineStyle,
+    props.lineOpacity,
+  ]);
 
+  useEffect(() => {
+    if (!bgGridGroupRef.current?.children) return;
+    const { width, depth, gridGap } = props;
+    const extension = props.backgroundGrid.extension;
     const paths = buildBackgroundGridPaths({
       width,
       depth,
-      extension: backgroundGrid.extension,
+      extension,
       gridGap: gridGap || 0,
       projection,
     });
@@ -208,21 +205,11 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       gsap.set(bgGridGroupRef.current.children[0], { attr: { d: paths.primary } });
     if (bgGridGroupRef.current.children[1])
       gsap.set(bgGridGroupRef.current.children[1], { attr: { d: paths.secondary } });
-  }, [
-    props.backgroundGrid,
-    props.lineColor,
-    props.lineThickness,
-    props.lineStyle,
-    props.width,
-    props.depth,
-    props.gridGap,
-    props.lineOpacity,
-    projection,
-  ]);
+  }, [props.backgroundGrid.extension, props.width, props.depth, props.gridGap, projection]);
 
   useEffect(() => {
-    if (typeof gsap === "undefined" || !fillGroupRef.current?.children) return;
-    const { fillColor, width, depth, gridGap, fillEnabled, fillOpacity } = props;
+    if (!fillGroupRef.current) return;
+    const { fillColor, fillEnabled, fillOpacity } = props;
 
     gsap.to(fillGroupRef.current, {
       opacity: (fillEnabled ?? true) ? (fillOpacity ?? 1) : 0,
@@ -230,24 +217,19 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       ease: ANIM_EASE,
     });
     gsap.set(fillGroupRef.current, { attr: { fill: fillColor, stroke: fillColor } });
-
-    const fillPathData = buildFillPath({ width, depth, gridGap: gridGap || 0, projection });
-
-    const fillPath = fillGroupRef.current.children[0];
-    if (fillPath) gsap.set(fillPath, { attr: { d: fillPathData } });
-  }, [
-    props.fillColor,
-    props.fillEnabled,
-    props.fillOpacity,
-    props.width,
-    props.depth,
-    props.gridGap,
-    projection,
-  ]);
+  }, [props.fillColor, props.fillEnabled, props.fillOpacity]);
 
   useEffect(() => {
-    if (typeof gsap === "undefined" || !mainGridLinesGroupRef.current?.children) return;
-    const { lineColor, lineThickness, width, depth, gridGap, lineStyle = "solid" } = props;
+    if (!fillGroupRef.current?.children) return;
+    const { width, depth, gridGap } = props;
+    const fillPathData = buildFillPath({ width, depth, gridGap: gridGap || 0, projection });
+    const fillPath = fillGroupRef.current.children[0];
+    if (fillPath) gsap.set(fillPath, { attr: { d: fillPathData } });
+  }, [props.width, props.depth, props.gridGap, projection]);
+
+  useEffect(() => {
+    if (!mainGridLinesGroupRef.current) return;
+    const { lineColor, lineThickness, lineStyle = "solid" } = props;
     const strokeStyle = getStrokeStyle(lineStyle, lineThickness);
 
     gsap.to(mainGridLinesGroupRef.current, {
@@ -263,23 +245,18 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         "stroke-linecap": strokeStyle.linecap,
       },
     });
+  }, [props.lineColor, props.lineOpacity, props.lineThickness, props.lineStyle]);
 
+  useEffect(() => {
+    if (!mainGridLinesGroupRef.current?.children) return;
+    const { width, depth, gridGap } = props;
     const paths = buildMainGridLinePaths({ width, depth, gridGap: gridGap || 0, projection });
 
     if (mainGridLinesGroupRef.current.children[0])
       gsap.set(mainGridLinesGroupRef.current.children[0], { attr: { d: paths.primary } });
     if (mainGridLinesGroupRef.current.children[1])
       gsap.set(mainGridLinesGroupRef.current.children[1], { attr: { d: paths.secondary } });
-  }, [
-    props.lineColor,
-    props.lineOpacity,
-    props.lineThickness,
-    props.lineStyle,
-    props.width,
-    props.depth,
-    props.gridGap,
-    projection,
-  ]);
+  }, [props.width, props.depth, props.gridGap, projection]);
 
   useEffect(() => {
     const selectedAsset = (props.assets || []).find((a) => a.id === props.selectedAssetId);
@@ -303,7 +280,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
   }, [props.assets, props.selectedAssetId, props.gridGap, projection]);
 
   useEffect(() => {
-    if (typeof gsap === "undefined") return;
+    if (dragState.current) return;
     const gap = props.gridGap || 0;
     const matrix = projection.getAssetMatrix();
 
@@ -579,7 +556,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
 
       const zoomFactor = 1.1;
       const newZoom = e.deltaY < 0 ? activeView.zoom * zoomFactor : activeView.zoom / zoomFactor;
-      const clampedZoom = Math.min(Math.max(newZoom, 0.1), 10); // Limit zoom
+      const clampedZoom = clampZoom(newZoom);
       const zoomRatio = clampedZoom / activeView.zoom;
 
       const newOffsetX = pointerX - (pointerX - activeView.offset.x) * zoomRatio;
@@ -624,8 +601,8 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         aria-label="Interactive isometric grid canvas"
       >
         <title>Interactive isometric grid canvas</title>
-        <g ref={viewGroupRef}>
-          <g ref={groupRef}>
+        <g ref={viewGroupRef} transform="translate(0, 0) scale(1)">
+          <g ref={groupRef} transform="translate(0, 0)">
             <g
               ref={bgGridGroupRef}
               strokeLinecap="round"
