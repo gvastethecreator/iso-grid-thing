@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_GRID_PARAMS } from "./gridDefaults";
-import { parseWorkspaceJson, serializeWorkspace } from "./workspaceFile";
+import { isAllowedAssetSrc, parseWorkspaceJson, serializeWorkspace } from "./workspaceFile";
 
 const defaults = DEFAULT_GRID_PARAMS;
 
@@ -64,6 +64,9 @@ describe("workspaceFile", () => {
         .ok,
     ).toBe(false);
     expect(parseWorkspaceJson('{"width":10,"depth":10,"lineOpacity":2}', defaults).ok).toBe(false);
+    expect(isAllowedAssetSrc("javascript:alert(1)")).toBe(false);
+    expect(isAllowedAssetSrc("blob:test")).toBe(true);
+    expect(isAllowedAssetSrc("data:image/png;base64,aa")).toBe(true);
   });
 
   it("keeps known asset fields and drops unknown keys", () => {

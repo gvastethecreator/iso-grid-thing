@@ -110,14 +110,17 @@ export function sanitizeWorkspaceParams(value: unknown, defaults: GridParams): G
   };
 }
 
+export const ASSET_SRC_PATTERN = /^(blob:|data:(image|video)\/|https?:\/\/)/i;
+
+export function isAllowedAssetSrc(src: unknown): src is string {
+  return typeof src === "string" && ASSET_SRC_PATTERN.test(src);
+}
+
 function sanitizeAsset(value: unknown): PlayableAsset | null {
   if (!isRecord(value)) return null;
   if (value.type !== "image" && value.type !== "video") return null;
   if (typeof value.id !== "string" || value.id.length === 0 || value.id.length > 100) return null;
-  if (
-    typeof value.src !== "string" ||
-    !/^(blob:|data:(image|video)\/|https?:\/\/)/i.test(value.src)
-  ) {
+  if (!isAllowedAssetSrc(value.src)) {
     return null;
   }
 

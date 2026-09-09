@@ -121,7 +121,8 @@ export const ControlColor: React.FC<ColorProps> = ({
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.stopImmediatePropagation();
-      handleClose();
+      setDisplayPicker(false);
+      triggerRef.current?.focus();
     };
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
@@ -317,6 +318,7 @@ export const CollapsibleSection: React.FC<SectionProps> = ({
   defaultOpen = false,
 }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const panelId = useId();
 
   return (
     <div className="mb-2 bg-black/20 rounded-sm border border-white/5 overflow-hidden">
@@ -325,6 +327,7 @@ export const CollapsibleSection: React.FC<SectionProps> = ({
         className="w-full flex justify-between items-center text-xs font-bold text-zinc-300 hover:text-white transition-colors py-1.5 px-2 bg-white/5 hover:bg-white/10"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
+        aria-controls={panelId}
       >
         <span className="flex items-center gap-2 select-none drop-shadow-sm">
           {icon}
@@ -335,6 +338,7 @@ export const CollapsibleSection: React.FC<SectionProps> = ({
         />
       </button>
       <div
+        id={panelId}
         className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
         <div className="overflow-hidden">

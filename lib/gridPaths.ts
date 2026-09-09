@@ -41,6 +41,22 @@ export function polygonPath(points: readonly Point[]) {
   return `M ${points.map((point) => `${point.x} ${point.y}`).join(" L ")} Z`;
 }
 
+export function joinGappedCellPaths(options: {
+  width: number;
+  depth: number;
+  projection: GridProjection;
+  skipCell?: (x: number, y: number) => boolean;
+}) {
+  const cells: string[] = [];
+  for (let x = 0; x < options.width; x++) {
+    for (let y = 0; y < options.depth; y++) {
+      if (options.skipCell?.(x, y)) continue;
+      cells.push(polygonPath(options.projection.getCellPoints(x, y)));
+    }
+  }
+  return cells.join(" ");
+}
+
 export function buildBackgroundGridPaths(options: {
   width: number;
   depth: number;
@@ -53,14 +69,23 @@ export function buildBackgroundGridPaths(options: {
   const offsetY = -extension;
 
   if (gridGap > 0) {
-    const cells: string[] = [];
-    for (let x = offsetX; x < width + extension; x++) {
-      for (let y = offsetY; y < depth + extension; y++) {
-        if (x >= 0 && x < width && y >= 0 && y < depth) continue;
-        cells.push(polygonPath(projection.getCellPoints(x, y)));
-      }
-    }
-    return { primary: cells.join(" "), secondary: "" };
+    return {
+      primary: joinGappedCellPaths({
+        width: width + 2 * extension,
+        depth: depth + 2 * extension,
+        projection: {
+          ...projection,
+          getCellPoints: (gx, gy, cellWidth, cellDepth) =>
+            projection.getCellPoints(gx + offsetX, gy + offsetY, cellWidth, cellDepth),
+        },
+        skipCell: (x, y) => {
+          const gridX = x + offsetX;
+          const gridY = y + offsetY;
+          return gridX >= 0 && gridX < width && gridY >= 0 && gridY < depth;
+        },
+      }),
+      secondary: "",
+    };
   }
 
   const yLines: string[] = [];
@@ -89,13 +114,7 @@ export function buildMainGridLinePaths(options: {
   const { width, depth, gridGap, projection } = options;
 
   if (gridGap > 0) {
-    const cells: string[] = [];
-    for (let x = 0; x < width; x++) {
-      for (let y = 0; y < depth; y++) {
-        cells.push(polygonPath(projection.getCellPoints(x, y)));
-      }
-    }
-    return { primary: cells.join(" "), secondary: "" };
+    return { primary: joinGappedCellPaths({ width, depth, projection }), secondary: "" };
   }
 
   const yLines: string[] = [];
@@ -126,13 +145,7 @@ export function buildFillPath(options: {
   if (width <= 0 || depth <= 0) return "";
 
   if (gridGap > 0) {
-    const cells: string[] = [];
-    for (let x = 0; x < width; x++) {
-      for (let y = 0; y < depth; y++) {
-        cells.push(polygonPath(projection.getCellPoints(x, y)));
-      }
-    }
-    return cells.join(" ");
+    return joinGappedCellPaths({ width, depth, projection });
   }
 
   return polygonPath(projection.getCellPoints(0, 0, width, depth));

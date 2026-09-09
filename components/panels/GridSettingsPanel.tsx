@@ -11,21 +11,14 @@ import {
 import FloatingPanel from "./FloatingPanel";
 import { CollapsibleSection, ControlSlider, SegmentedControl } from "../Controls";
 import { GRID_DIMENSION_MAX, GRID_DIMENSION_MIN, clampGridDimension } from "../../lib/gridLimits";
+import {
+  GRID_ASPECT_RATIO_GROUPS,
+  GRID_SIZE_PRESETS,
+  PROJECTION_PRESETS,
+  dimensionsFromRatioAndSize,
+  type GridSizePresetName,
+} from "../../lib/gridPresets";
 import type { GridParams } from "../../types";
-
-const SIZES = { XS: 5, S: 10, M: 20, L: 30, XL: 40, XXL: 50 };
-const ASPECT_RATIOS = [
-  { group: "Square", options: ["1:1"] },
-  { group: "Landscape", options: ["21:9", "16:9", "4:3", "3:2"] },
-  { group: "Portrait", options: ["9:16", "3:4", "2:3"] },
-  { group: "Flexible", options: ["5:4", "4:5"] },
-];
-
-const PROJECTION_PRESETS: Record<string, number> = {
-  Isometric: 50,
-  Military: 100,
-  Cavalier: 75,
-};
 
 interface GridSettingsPanelProps {
   params: GridParams;
@@ -41,19 +34,10 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
   onInteractionStart,
 }) => {
   const [currentRatio, setCurrentRatio] = useState<string>("1:1");
-  const [currentSize, setCurrentSize] = useState<keyof typeof SIZES>("M");
+  const [currentSize, setCurrentSize] = useState<GridSizePresetName>("M");
 
-  const applyDimensions = (ratio: string, sizeName: keyof typeof SIZES) => {
-    const sizeVal = SIZES[sizeName];
-    const [wStr, dStr] = ratio.split(":");
-    const wRatio = parseInt(wStr, 10);
-    const dRatio = parseInt(dStr, 10);
-
-    const maxRatio = Math.max(wRatio, dRatio);
-    const newWidth = Math.max(1, Math.round((wRatio / maxRatio) * sizeVal));
-    const newDepth = Math.max(1, Math.round((dRatio / maxRatio) * sizeVal));
-
-    onParamChange({ width: newWidth, depth: newDepth });
+  const applyDimensions = (ratio: string, sizeName: GridSizePresetName) => {
+    onParamChange(dimensionsFromRatioAndSize(ratio, GRID_SIZE_PRESETS[sizeName]));
   };
 
   const handleRatioChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -62,7 +46,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
     applyDimensions(newRatio, currentSize);
   };
 
-  const handleSizeChange = (sizeName: keyof typeof SIZES) => {
+  const handleSizeChange = (sizeName: GridSizePresetName) => {
     setCurrentSize(sizeName);
     applyDimensions(currentRatio, sizeName);
   };
@@ -109,7 +93,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
               onChange={handleRatioChange}
               className="bg-zinc-950/50 border border-white/5 text-zinc-300 text-[10px] uppercase font-bold py-1 px-2 rounded-sm w-full outline-none focus:ring-1 focus:ring-indigo-500/50"
             >
-              {ASPECT_RATIOS.map((category) => (
+              {GRID_ASPECT_RATIO_GROUPS.map((category) => (
                 <optgroup
                   key={category.group}
                   label={category.group}
@@ -125,7 +109,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
             </select>
           </div>
           <div className="grid grid-cols-6 gap-1 mt-1">
-            {(Object.keys(SIZES) as Array<keyof typeof SIZES>).map((sizeName) => (
+            {(Object.keys(GRID_SIZE_PRESETS) as GridSizePresetName[]).map((sizeName) => (
               <button
                 key={sizeName}
                 type="button"

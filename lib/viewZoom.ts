@@ -14,3 +14,26 @@ export function zoomIn(zoom: number): number {
 export function zoomOut(zoom: number): number {
   return clampZoom(zoom / ZOOM_STEP);
 }
+
+export interface PointerZoomView {
+  zoom: number;
+  offset: { x: number; y: number };
+}
+
+export function zoomAtPointer(
+  view: PointerZoomView,
+  pointer: { x: number; y: number },
+  direction: "in" | "out",
+  factor = ZOOM_STEP,
+): PointerZoomView {
+  const currentZoom = view.zoom === 0 ? ZOOM_MIN : view.zoom;
+  const nextZoom = clampZoom(direction === "in" ? currentZoom * factor : currentZoom / factor);
+  const zoomRatio = nextZoom / currentZoom;
+  return {
+    zoom: nextZoom,
+    offset: {
+      x: pointer.x - (pointer.x - view.offset.x) * zoomRatio,
+      y: pointer.y - (pointer.y - view.offset.y) * zoomRatio,
+    },
+  };
+}

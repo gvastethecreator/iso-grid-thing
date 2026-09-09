@@ -9,8 +9,15 @@ import {
   getStrokeStyle,
   polygonPath,
 } from "../lib/gridPaths";
+import {
+  assetLayoutSignature,
+  cellSpanWithGap,
+  clampAssetPosition,
+  layoutAssetsFromSignature,
+  sortAssetsForPaint,
+} from "../lib/assetLayout";
 import { createGridProjection } from "../lib/projection";
-import { clampZoom } from "../lib/viewZoom";
+import { zoomAtPointer } from "../lib/viewZoom";
 
 interface IsometricGridProps extends Omit<GridParams, "viewState"> {
   onParamsChange: (newParams: Partial<GridParams>) => void;
@@ -96,6 +103,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     return () => resizeObserver.disconnect();
   }, []);
 
+  const layoutSignature = assetLayoutSignature(props.assets || []);
   const projection = useMemo(
     () =>
       createGridProjection({
@@ -104,7 +112,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         padding: props.padding,
         viewMode: props.viewMode,
         gridGap: props.gridGap || 0,
-        assets: props.assets || [],
+        assets: layoutAssetsFromSignature(layoutSignature),
         containerSize,
         camera,
       }),
@@ -114,15 +122,12 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       props.padding,
       props.viewMode,
       props.gridGap,
-      props.assets,
+      layoutSignature,
       containerSize,
       camera,
     ],
   );
-  const sortedAssets = useMemo(
-    () => [...(props.assets || [])].sort((a, b) => a.x + a.y - (b.x + b.y)),
-    [props.assets],
-  );
+  const sortedAssets = useMemo(() => sortAssetsForPaint(props.assets || []), [props.assets]);
 
   const fromScreenPoint = useCallback(
     (screenX: number, screenY: number) => {
@@ -265,8 +270,8 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     let pathD = "";
     if (selectedAsset) {
       const gap = props.gridGap || 0;
-      const sizeX = selectedAsset.width + (selectedAsset.width - 1) * gap;
-      const sizeY = selectedAsset.depth + (selectedAsset.depth - 1) * gap;
+      const sizeX = cellSpanWithGap(selectedAsset.width, gap);
+      const sizeY = cellSpanWithGap(selectedAsset.depth, gap);
       const pts = projection.getCellPoints(selectedAsset.x, selectedAsset.y, sizeX, sizeY);
       pathD = polygonPath(pts);
     }
@@ -358,10 +363,16 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         if (type === "asset") {
           const a_asset = (activeProps.assets || []).find((ass) => ass.id === id);
           if (a_asset) {
-            const aw = Math.ceil(a_asset.width);
-            const ad = Math.ceil(a_asset.depth);
-            gridX = Math.max(0, Math.min(activeProps.width - aw, gridX));
-            gridY = Math.max(0, Math.min(activeProps.depth - ad, gridY));
+            const clamped = clampAssetPosition(
+              gridX,
+              gridY,
+              a_asset.width,
+              a_asset.depth,
+              activeProps.width,
+              activeProps.depth,
+            );
+            gridX = clamped.x;
+            gridY = clamped.y;
             dragState.current.finalGridPos = { x: gridX, y: gridY };
 
             const gap = activeProps.gridGap || 0;
@@ -554,21 +565,20 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       const pointerX = e.clientX - rect.left;
       const pointerY = e.clientY - rect.top;
 
-      const zoomFactor = 1.1;
-      const newZoom = e.deltaY < 0 ? activeView.zoom * zoomFactor : activeView.zoom / zoomFactor;
-      const clampedZoom = clampZoom(newZoom);
-      const zoomRatio = clampedZoom / activeView.zoom;
-
-      const newOffsetX = pointerX - (pointerX - activeView.offset.x) * zoomRatio;
-      const newOffsetY = pointerY - (pointerY - activeView.offset.y) * zoomRatio;
-
-      viewStateRef.current = { zoom: clampedZoom, offset: { x: newOffsetX, y: newOffsetY } };
+      const nextView = zoomAtPointer(
+        activeView,
+        { x: pointerX, y: pointerY },
+        e.deltaY < 0 ? "in" : "out",
+      );
+      viewStateRef.current = nextView;
 
       gsap.to(viewGroupRef.current, {
         duration: 0.1,
         ease: "power2.out",
         overwrite: "auto",
-        attr: { transform: `translate(${newOffsetX}, ${newOffsetY}) scale(${clampedZoom})` },
+        attr: {
+          transform: `translate(${nextView.offset.x}, ${nextView.offset.y}) scale(${nextView.zoom})`,
+        },
       });
 
       onViewChange?.({ ...viewStateRef.current });
@@ -646,8 +656,8 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
             <g id="assets-group">
               {sortedAssets.map((asset) => {
                 const gap = props.gridGap || 0;
-                const sizeX = asset.width + (asset.width - 1) * gap;
-                const sizeY = asset.depth + (asset.depth - 1) * gap;
+                const sizeX = cellSpanWithGap(asset.width, gap);
+                const sizeY = cellSpanWithGap(asset.depth, gap);
                 const PIXEL_SCALE = 1000;
                 const imgWUnscaled = sizeX * PIXEL_SCALE;
                 const imgHUnscaled = sizeY * PIXEL_SCALE;

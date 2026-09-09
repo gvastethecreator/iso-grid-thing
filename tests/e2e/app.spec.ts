@@ -83,7 +83,7 @@ test("keeps the canvas usable on a mobile viewport", async ({ page }) => {
 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
-  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
   await expect(page.locator("#settings-sidebar")).toBeInViewport();
   await expect(page.getByText("Grid Layout", { exact: true })).toBeVisible();
 

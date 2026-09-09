@@ -11,7 +11,7 @@ import StylingPanel from "./components/panels/StylingPanel";
 import AssetsPanel from "./components/panels/AssetsPanel";
 import AssetTimeline from "./components/panels/AssetTimeline";
 import { revokeAssetObjectUrls } from "./lib/assetUrls";
-import { DEFAULT_GRID_PARAMS, mergeGridParams } from "./lib/gridDefaults";
+import { applyGridParamPatch, DEFAULT_GRID_PARAMS, mergeGridParams } from "./lib/gridDefaults";
 import { gridParamsEqual } from "./lib/gridParamsEqual";
 import { shortcutFromKeyEvent } from "./lib/keyboardShortcuts";
 import { renderSvgToPngDataUrl, serializeSvgElement, triggerDownload } from "./lib/svgExport";
@@ -39,20 +39,14 @@ const App: React.FC = () => {
 
   const handleParamChange = useCallback(
     (updates: Partial<GridParams> | ((prev: GridParams) => Partial<GridParams>)) => {
-      setGridParams((prev) => {
-        const u = typeof updates === "function" ? updates(prev) : updates;
-        return { ...prev, ...u };
-      });
+      setGridParams((prev) => applyGridParamPatch(prev, updates));
     },
     [setGridParams],
   );
 
   const handleParamChangeEphemeral = useCallback(
     (updates: Partial<GridParams> | ((prev: GridParams) => Partial<GridParams>)) => {
-      setGridParamsEphemeral((prev) => {
-        const u = typeof updates === "function" ? updates(prev) : updates;
-        return { ...prev, ...u };
-      });
+      setGridParamsEphemeral((prev) => applyGridParamPatch(prev, updates));
     },
     [setGridParamsEphemeral],
   );
@@ -111,6 +105,9 @@ const App: React.FC = () => {
     handleZoomReset();
   }, [gridParams.viewMode, handleZoomReset]);
 
+  const selectedAssetIdRef = useRef(selectedAssetId);
+  selectedAssetIdRef.current = selectedAssetId;
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const action = shortcutFromKeyEvent(event);
@@ -128,11 +125,12 @@ const App: React.FC = () => {
       if (action === "zoom-out") handleZoomOut();
       if (action === "zoom-reset") handleZoomReset();
       if (action === "delete-asset") {
-        if (!selectedAssetId) return;
-        const removed = gridParams.assets.find((asset) => asset.id === selectedAssetId);
+        const assetId = selectedAssetIdRef.current;
+        if (!assetId) return;
+        const removed = latestAssetsRef.current.find((asset) => asset.id === assetId);
         if (removed) revokeAssetObjectUrls([removed]);
         handleParamChange((prev) => ({
-          assets: prev.assets.filter((asset) => asset.id !== selectedAssetId),
+          assets: prev.assets.filter((asset) => asset.id !== assetId),
         }));
         setSelectedAssetId(null);
       }
@@ -140,16 +138,7 @@ const App: React.FC = () => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [
-    undo,
-    redo,
-    handleZoomIn,
-    handleZoomOut,
-    handleZoomReset,
-    selectedAssetId,
-    gridParams.assets,
-    handleParamChange,
-  ]);
+  }, [undo, redo, handleZoomIn, handleZoomOut, handleZoomReset, handleParamChange]);
 
   // --- Export/Import Logic ---
   const handleExport = useCallback(
@@ -218,6 +207,8 @@ const App: React.FC = () => {
         if (parsed.ok && parsed.value) {
           revokeAssetObjectUrls(gridParams.assets);
           setGridParams(parsed.value);
+          setSelectedAssetId(null);
+          setOpenSidebar(null);
           setNotice({ tone: "success", message: "Workspace loaded." });
         } else {
           setNotice({ tone: "error", message: parsed.error || "Invalid grid state file." });
@@ -240,6 +231,7 @@ const App: React.FC = () => {
       revokeAssetObjectUrls(gridParams.assets);
       setGridParams(DEFAULT_GRID_PARAMS);
       setSelectedAssetId(null);
+      setOpenSidebar(null);
       handleZoomReset();
       setNotice({ tone: "success", message: "Workspace reset." });
     }
@@ -278,6 +270,7 @@ const App: React.FC = () => {
             type="button"
             className="mb-2 self-end px-2 py-1 text-xs text-zinc-400 hover:text-white lg:hidden"
             onClick={() => setOpenSidebar(null)}
+            aria-label="Close settings panel"
           >
             Close
           </button>
@@ -346,6 +339,7 @@ const App: React.FC = () => {
             onParamsChange={handleParamChange}
             selectedAssetId={selectedAssetId}
             onAssetSelect={setSelectedAssetId}
+            onNotice={setNotice}
           />
         </main>
 
@@ -358,6 +352,7 @@ const App: React.FC = () => {
             type="button"
             className="mb-2 self-start px-2 py-1 text-xs text-zinc-400 hover:text-white lg:hidden"
             onClick={() => setOpenSidebar(null)}
+            aria-label="Close assets panel"
           >
             Close
           </button>

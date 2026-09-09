@@ -43,9 +43,6 @@ const Header: React.FC<HeaderProps> = ({
           <h1 className="text-sm font-bold text-zinc-100 tracking-wide uppercase">
             Iso Grid Thing
           </h1>
-          <span className="hidden text-[10px] font-mono text-zinc-600 uppercase tracking-widest bg-zinc-900 px-1.5 py-0.5 rounded sm:inline">
-            v1.0
-          </span>
         </div>
       </div>
 

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildFillPath, buildMainGridLinePaths, getStrokeStyle, polygonPath } from "./gridPaths";
+import {
+  buildFillPath,
+  buildMainGridLinePaths,
+  getStrokeStyle,
+  joinGappedCellPaths,
+  polygonPath,
+} from "./gridPaths";
 import { createGridProjection } from "./projection";
 
 const projection = createGridProjection({
@@ -51,6 +57,15 @@ describe("gridPaths", () => {
     const fillPath = buildFillPath({ width: 2, depth: 2, gridGap: 0.2, projection: gapProjection });
 
     expect(fillPath.match(/ Z/g)).toHaveLength(4);
+    expect(fillPath).toBe(joinGappedCellPaths({ width: 2, depth: 2, projection: gapProjection }));
+    expect(
+      buildMainGridLinePaths({
+        width: 2,
+        depth: 2,
+        gridGap: 0.2,
+        projection: gapProjection,
+      }).primary,
+    ).toBe(fillPath);
   });
 
   it("builds 128 by 128 line paths with one segment per axis line", () => {

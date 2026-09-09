@@ -42,15 +42,10 @@ describe("createGridProjection", () => {
       viewMode: "iso",
       assets: [
         {
-          id: "a",
-          type: "image",
-          src: "blob:test",
           width: 4,
           depth: 2,
           x: 10,
           y: 0,
-          aspectRatio: 2,
-          scale: 1,
         },
       ],
     });

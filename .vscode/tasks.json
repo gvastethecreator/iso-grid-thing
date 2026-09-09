@@ -29,6 +29,13 @@
       "problemMatcher": []
     },
     {
+      "label": "🧹 Lint fix",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "lint:fix"],
+      "problemMatcher": []
+    },
+    {
       "label": "✨ Format",
       "type": "shell",
       "command": "pnpm",

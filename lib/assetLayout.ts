@@ -29,19 +29,21 @@ export function findFreeAssetSpace(
   depth: number,
 ): GridCellPosition {
   const occupied: boolean[][] = [];
+  const cellWidth = Math.max(1, Math.ceil(width));
+  const cellDepth = Math.max(1, Math.ceil(depth));
 
-  const markOccupied = (x: number, y: number, cellWidth: number, cellDepth: number) => {
-    for (let i = x; i < x + cellWidth; i++) {
-      for (let j = y; j < y + cellDepth; j++) {
+  const markOccupied = (x: number, y: number, markWidth: number, markDepth: number) => {
+    for (let i = x; i < x + markWidth; i++) {
+      for (let j = y; j < y + markDepth; j++) {
         occupied[j] ??= [];
         occupied[j][i] = true;
       }
     }
   };
 
-  const isOccupied = (x: number, y: number, cellWidth: number, cellDepth: number) => {
-    for (let i = x; i < x + cellWidth; i++) {
-      for (let j = y; j < y + cellDepth; j++) {
+  const isOccupied = (x: number, y: number, markWidth: number, markDepth: number) => {
+    for (let i = x; i < x + markWidth; i++) {
+      for (let j = y; j < y + markDepth; j++) {
         if (occupied[j]?.[i]) return true;
       }
     }
@@ -52,13 +54,151 @@ export function findFreeAssetSpace(
     markOccupied(asset.x, asset.y, Math.ceil(asset.width), Math.ceil(asset.depth));
   });
 
+  const maxX = Math.max(0, gridWidth - cellWidth);
+
   for (let y = 0; ; y++) {
-    for (let x = 0; x <= Math.max(0, gridWidth - width); x++) {
-      if (!isOccupied(x, y, width, depth)) {
+    for (let x = 0; x <= maxX; x++) {
+      if (!isOccupied(x, y, cellWidth, cellDepth)) {
         return { x, y };
       }
     }
   }
+}
+
+export function clampAssetPosition(
+  x: number,
+  y: number,
+  assetWidth: number,
+  assetDepth: number,
+  gridWidth: number,
+  gridDepth: number,
+): GridCellPosition {
+  const cellWidth = Math.max(1, Math.ceil(assetWidth));
+  const cellDepth = Math.max(1, Math.ceil(assetDepth));
+  return {
+    x: Math.max(0, Math.min(gridWidth - cellWidth, Math.round(x))),
+    y: Math.max(0, Math.min(gridDepth - cellDepth, Math.round(y))),
+  };
+}
+
+export function sortAssetsForPaint(assets: readonly PlayableAsset[]): PlayableAsset[] {
+  return [...assets].sort((left, right) => left.x + left.y - (right.x + right.y));
+}
+
+export function cellSpanWithGap(cells: number, gridGap: number): number {
+  return cells + (cells - 1) * gridGap;
+}
+
+export function applyAssetProperty<K extends keyof PlayableAsset>(
+  asset: PlayableAsset,
+  key: K,
+  value: PlayableAsset[K],
+): PlayableAsset {
+  const updated: PlayableAsset = { ...asset, [key]: value };
+
+  if (key === "scale") {
+    const size = getAssetGridSize(updated.aspectRatio, value as number, updated.rotation || 0);
+    updated.width = size.width;
+    updated.depth = size.depth;
+  } else if (key === "rotation") {
+    const oldRot = asset.rotation || 0;
+    const newRot = value as number;
+    const isOldVertical = oldRot === 90 || oldRot === 270;
+    const isNewVertical = newRot === 90 || newRot === 270;
+    if (isOldVertical !== isNewVertical) {
+      const swappedWidth = updated.width;
+      updated.width = updated.depth;
+      updated.depth = swappedWidth;
+    }
+  }
+
+  return updated;
+}
+
+export function createAssetId(existingIds: Iterable<string>): string {
+  const used = new Set(existingIds);
+  for (let index = 0; index < 32; index++) {
+    const id = `asset_${Math.random().toString(36).slice(2, 9)}`;
+    if (!used.has(id)) return id;
+  }
+  let fallback = `asset_${Date.now().toString(36)}`;
+  while (used.has(fallback)) {
+    fallback = `${fallback}_`;
+  }
+  return fallback;
+}
+
+export function createPlayableAsset(options: {
+  existingIds: Iterable<string>;
+  type: PlayableAsset["type"];
+  src: string;
+  mediaWidth: number;
+  mediaHeight: number;
+}): PlayableAsset {
+  const aspectRatio =
+    options.mediaWidth > 0 && options.mediaHeight > 0
+      ? options.mediaWidth / options.mediaHeight
+      : 1;
+  const size = getAssetGridSize(aspectRatio);
+  return {
+    id: createAssetId(options.existingIds),
+    type: options.type,
+    src: options.src,
+    x: 0,
+    y: 0,
+    width: size.width,
+    depth: size.depth,
+    aspectRatio,
+    scale: 1,
+    objectFit: "cover",
+  };
+}
+
+export interface AssetLayoutBounds {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+}
+
+export function assetLayoutSignature(
+  assets: readonly Pick<PlayableAsset, "x" | "y" | "width" | "depth">[],
+): string {
+  return assets.map((asset) => `${asset.x},${asset.y},${asset.width},${asset.depth}`).join("|");
+}
+
+export function layoutAssetsFromSignature(signature: string) {
+  if (!signature) return [];
+  return signature.split("|").map((entry) => {
+    const [x, y, width, depth] = entry.split(",").map(Number);
+    return { x, y, width, depth };
+  });
+}
+
+export function getAssetLayoutBounds(
+  width: number,
+  depth: number,
+  gridGap: number,
+  assets: readonly Pick<PlayableAsset, "x" | "y" | "width" | "depth">[],
+): AssetLayoutBounds {
+  let minCoordX = 0;
+  let maxCoordX = width;
+  let minCoordY = 0;
+  let maxCoordY = depth;
+
+  assets.forEach((asset) => {
+    minCoordX = Math.min(minCoordX, asset.x);
+    maxCoordX = Math.max(maxCoordX, asset.x + Math.max(1, asset.width));
+    minCoordY = Math.min(minCoordY, asset.y);
+    maxCoordY = Math.max(maxCoordY, asset.y + Math.max(1, asset.depth));
+  });
+
+  return {
+    maxX: maxCoordX > 0 ? (maxCoordX - 1) * (1 + gridGap) + 1 : 0,
+    maxY: maxCoordY > 0 ? (maxCoordY - 1) * (1 + gridGap) + 1 : 0,
+    minX: minCoordX < 0 ? minCoordX * (1 + gridGap) : 0,
+    minY: minCoordY < 0 ? minCoordY * (1 + gridGap) : 0,
+  };
 }
 
 export function layoutAssetsByArea(gridWidth: number, assets: readonly PlayableAsset[]) {

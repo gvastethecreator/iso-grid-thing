@@ -12,7 +12,7 @@ import {
 import { GridParams, PlayableAsset } from "../../types";
 import SidebarPanel from "./FloatingPanel";
 import { ControlSlider, SegmentedControl } from "../Controls";
-import { getAssetGridSize, layoutAssetsByArea } from "../../lib/assetLayout";
+import { applyAssetProperty, layoutAssetsByArea } from "../../lib/assetLayout";
 import { revokeAssetObjectUrls } from "../../lib/assetUrls";
 
 interface AssetsPanelProps {
@@ -54,33 +54,7 @@ export default function AssetsPanel({
     ephemeral: boolean = false,
   ) => {
     const updater = (prev: GridParams) => ({
-      assets: (prev.assets || []).map((a) => {
-        if (a.id === id) {
-          const updated = { ...a, [key]: value };
-
-          if (key === "scale") {
-            const size = getAssetGridSize(
-              updated.aspectRatio,
-              value as number,
-              updated.rotation || 0,
-            );
-            updated.width = size.width;
-            updated.depth = size.depth;
-          } else if (key === "rotation") {
-            const oldRot = a.rotation || 0;
-            const newRot = value as number;
-            const isOldVertical = oldRot === 90 || oldRot === 270;
-            const isNewVertical = newRot === 90 || newRot === 270;
-            if (isOldVertical !== isNewVertical) {
-              const temp = updated.width;
-              updated.width = updated.depth;
-              updated.depth = temp;
-            }
-          }
-          return updated;
-        }
-        return a;
-      }),
+      assets: (prev.assets || []).map((a) => (a.id === id ? applyAssetProperty(a, key, value) : a)),
     });
 
     if (ephemeral && onParamsChangeEphemeral) {

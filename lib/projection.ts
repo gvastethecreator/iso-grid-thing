@@ -1,4 +1,5 @@
 import type { PlayableAsset } from "../types";
+import { getAssetLayoutBounds } from "./assetLayout";
 
 export interface Point {
   x: number;
@@ -11,7 +12,7 @@ export interface GridProjectionInput {
   padding: number;
   viewMode: "iso" | "2d";
   gridGap: number;
-  assets: readonly PlayableAsset[];
+  assets: readonly Pick<PlayableAsset, "x" | "y" | "width" | "depth">[];
   containerSize: { width: number; height: number };
   camera: { rot: number; proj: number };
 }
@@ -53,7 +54,7 @@ export function createGridProjection(input: GridProjectionInput): GridProjection
     rotation: camera.rot,
   });
 
-  const bounds = getCoordinateBounds(width, depth, input.gridGap, input.assets);
+  const bounds = getAssetLayoutBounds(width, depth, input.gridGap, input.assets);
   const cornersUnscaled = [
     toIsoUnscaled(bounds.minX, bounds.minY),
     toIsoUnscaled(bounds.maxX, bounds.minY),
@@ -216,31 +217,5 @@ function createToIso(options: {
       x: (rx - ry) * (options.tileWidth / 2),
       y: (rx + ry) * (options.tileHeight / 2),
     };
-  };
-}
-
-function getCoordinateBounds(
-  width: number,
-  depth: number,
-  gridGap: number,
-  assets: readonly PlayableAsset[],
-) {
-  let minCoordX = 0;
-  let maxCoordX = width;
-  let minCoordY = 0;
-  let maxCoordY = depth;
-
-  assets.forEach((asset) => {
-    minCoordX = Math.min(minCoordX, asset.x);
-    maxCoordX = Math.max(maxCoordX, asset.x + Math.max(1, asset.width));
-    minCoordY = Math.min(minCoordY, asset.y);
-    maxCoordY = Math.max(maxCoordY, asset.y + Math.max(1, asset.depth));
-  });
-
-  return {
-    maxX: maxCoordX > 0 ? (maxCoordX - 1) * (1 + gridGap) + 1 : 0,
-    maxY: maxCoordY > 0 ? (maxCoordY - 1) * (1 + gridGap) + 1 : 0,
-    minX: minCoordX < 0 ? minCoordX * (1 + gridGap) : 0,
-    minY: minCoordY < 0 ? minCoordY * (1 + gridGap) : 0,
   };
 }

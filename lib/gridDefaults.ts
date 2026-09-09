@@ -39,3 +39,10 @@ export function mergeGridParams(raw: PartialGridParams | null | undefined): Grid
     },
   };
 }
+
+export type GridParamPatch = Partial<GridParams> | ((prev: GridParams) => Partial<GridParams>);
+
+export function applyGridParamPatch(prev: GridParams, updates: GridParamPatch): GridParams {
+  const patch = typeof updates === "function" ? updates(prev) : updates;
+  return { ...prev, ...patch };
+}

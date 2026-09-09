@@ -49,13 +49,27 @@ Open `http://127.0.0.1:5173`.
 
 ```sh
 pnpm run dev           # local development
+pnpm run format:check  # format check
+pnpm run lint          # lint
+pnpm run typecheck     # TypeScript
+pnpm run test          # Vitest 5 unit tests
 pnpm run check         # format, lint, types, and unit tests
+pnpm run build         # production build
+pnpm run test:e2e      # Playwright Chromium tests
 pnpm run ci            # full check, production build, and Chromium tests
 pnpm run deps:outdated # available dependency updates
 pnpm run deps:audit    # dependency security audit
 ```
 
-VS Code exposes the same common commands in `.vscode/tasks.json`.
+VS Code exposes the same common commands in `.vscode/tasks.json`, including `lint:fix` and format write.
+
+## Keyboard
+
+- Undo: `Ctrl+Z` / `Cmd+Z`
+- Redo: `Ctrl+Shift+Z` / `Cmd+Shift+Z` or `Ctrl+Y` / `Cmd+Y`
+- Delete selected asset: `Delete` or `Backspace`
+- Zoom: `+` / `-` / `0`, or the mouse wheel
+- Close a side panel: `Escape`
 
 ## Documentation
 

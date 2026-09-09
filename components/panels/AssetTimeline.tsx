@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { Plus, Video } from "lucide-react";
-import { GridParams, PlayableAsset } from "../../types";
-import { findFreeAssetSpace, getAssetGridSize } from "../../lib/assetLayout";
+import { GridParams } from "../../types";
+import { createPlayableAsset, findFreeAssetSpace } from "../../lib/assetLayout";
 
 interface AssetTimelineProps {
   params: GridParams;
@@ -10,6 +10,7 @@ interface AssetTimelineProps {
   ) => void;
   selectedAssetId: string | null;
   onAssetSelect: (id: string | null) => void;
+  onNotice?: (notice: { tone: "success" | "error"; message: string }) => void;
 }
 
 export default function AssetTimeline({
@@ -17,31 +18,28 @@ export default function AssetTimeline({
   onParamsChange,
   selectedAssetId,
   onAssetSelect,
+  onNotice,
 }: AssetTimelineProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const addAsset = (src: string, type: "image" | "video", w: number, h: number) => {
-    const aspectRatio = w / h;
-    const size = getAssetGridSize(aspectRatio);
-
     onParamsChange((prev) => {
-      const { x, y } = findFreeAssetSpace(prev.width, prev.assets || [], size.width, size.depth);
-
-      const newAsset: PlayableAsset = {
-        id: "asset_" + Math.random().toString(36).substring(2, 9),
+      const created = createPlayableAsset({
+        existingIds: (prev.assets || []).map((asset) => asset.id),
         type,
         src,
-        x,
-        y,
-        width: size.width,
-        depth: size.depth,
-        aspectRatio,
-        scale: 1,
-        objectFit: "cover",
-      };
+        mediaWidth: w,
+        mediaHeight: h,
+      });
+      const { x, y } = findFreeAssetSpace(
+        prev.width,
+        prev.assets || [],
+        created.width,
+        created.depth,
+      );
 
       return {
-        assets: [...(prev.assets || []), newAsset],
+        assets: [...(prev.assets || []), { ...created, x, y }],
       };
     });
   };
@@ -52,6 +50,15 @@ export default function AssetTimeline({
 
     Array.from<File>(files).forEach((file) => {
       const isVideo = file.type.startsWith("video/");
+      const isImage = file.type.startsWith("image/");
+      if (!isVideo && !isImage) {
+        onNotice?.({
+          tone: "error",
+          message: `${file.name} is not an image or video file.`,
+        });
+        return;
+      }
+
       const url = URL.createObjectURL(file);
 
       if (isVideo) {
@@ -60,14 +67,20 @@ export default function AssetTimeline({
         video.onloadedmetadata = () => {
           addAsset(url, "video", video.videoWidth, video.videoHeight);
         };
-        video.onerror = () => URL.revokeObjectURL(url);
+        video.onerror = () => {
+          URL.revokeObjectURL(url);
+          onNotice?.({ tone: "error", message: `${file.name} could not be loaded.` });
+        };
       } else {
         const img = new globalThis.Image();
         img.src = url;
         img.onload = () => {
           addAsset(url, "image", img.width, img.height);
         };
-        img.onerror = () => URL.revokeObjectURL(url);
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          onNotice?.({ tone: "error", message: `${file.name} could not be loaded.` });
+        };
       }
     });
 
@@ -104,6 +117,7 @@ export default function AssetTimeline({
           type="button"
           onClick={() => onAssetSelect(asset.id)}
           aria-label={`Select ${asset.type} asset ${asset.id}`}
+          aria-pressed={selectedAssetId === asset.id}
           className={`flex-shrink-0 w-[72px] h-[72px] bg-black rounded-lg overflow-hidden border-2 transition-all relative group cursor-pointer ${selectedAssetId === asset.id ? "border-indigo-500 ring-4 ring-indigo-500/20 scale-105" : "border-zinc-800 hover:border-zinc-500"}`}
         >
           {asset.type === "image" ? (
