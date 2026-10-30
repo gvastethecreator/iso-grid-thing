@@ -20,11 +20,11 @@
 
 ## Product tour
 
-| Isometric workspace                                                                                                        | Media layout and controls                                                                                                    |
-| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/overview.png" alt="Iso Grid Thing isometric workspace with grid and styling controls" /> | <img src="docs/assets/screenshots/media-layout.png" alt="Iso Grid Thing with three local media assets and asset controls" /> |
-| **Frontal 2D mode**                                                                                                        | **Mobile settings**                                                                                                          |
-| <img src="docs/assets/screenshots/frontal-grid.png" alt="Iso Grid Thing frontal grid with arranged media" />               | <img src="docs/assets/screenshots/mobile-settings.png" alt="Iso Grid Thing settings panel on a mobile viewport" />           |
+| Isometric workspace                                                                                                                                    | Media layout and controls                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/overview.png" alt="Iso Grid Thing isometric workspace with media on the grid, styling controls, and undo history" /> | <img src="docs/assets/screenshots/media-layout.png" alt="Iso Grid Thing with two selected items, a filled block of cells, and bulk asset controls" /> |
+| **Same grid in 2D**                                                                                                                                    | **Mobile settings**                                                                                                                                   |
+| <img src="docs/assets/screenshots/frontal-grid.png" alt="Iso Grid Thing showing the same grid and selection in the 2D projection" />                   | <img src="docs/assets/screenshots/mobile-settings.png" alt="Iso Grid Thing settings panel on a mobile viewport" />                                    |
 
 ## What it does
 

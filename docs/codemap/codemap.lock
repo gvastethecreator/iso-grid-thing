@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "source_commit": "af18c72ff39be358fe0abe776c5fe2ff29eef551",
+  "source_commit": "0253a2445910b8935bd77a51367daba0f0bb4cb2",
   "working_tree_dirty": true,
-  "generated_at": "2026-10-30T17:53:06Z",
-  "generation_id": "7a2a68d12a11c08c8662f75696cf1be6dc15fb279fa0017d99c2b9982fbee54d",
+  "generated_at": "2026-10-30T18:00:24Z",
+  "generation_id": "8f724bc24c76e372dd92cbcb4362065a473088a97d43fabf2331a47cc5c7f323",
   "analysis": {
     "version": "syntax-1",
     "digest": "ae6d608d107619ec3efae990b53b43e523c90e8f5d2c3e86ab86c9e8ec95d260"
@@ -46,8 +46,8 @@
         "path": "App.tsx",
         "origin": "tracked",
         "state": "present",
-        "digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
-        "size": 22051
+        "digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
+        "size": 23352
       },
       {
         "path": "components/Controls.tsx",
@@ -67,22 +67,22 @@
         "path": "components/IsometricGrid.tsx",
         "origin": "tracked",
         "state": "present",
-        "digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
-        "size": 30507
+        "digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
+        "size": 30639
       },
       {
         "path": "components/ZoomControls.tsx",
         "origin": "tracked",
         "state": "present",
-        "digest": "e602491f4d1ed9743997c25d7b01ceeb48c1d6df7f0908c99723e1819e193aff",
-        "size": 4267
+        "digest": "d64b8e545758da06d3b959e1e520b287009744cee7fe052ca552e1b057216fed",
+        "size": 4439
       },
       {
         "path": "components/panels/AssetTimeline.tsx",
         "origin": "tracked",
         "state": "present",
-        "digest": "f16be1de6850306e1b95987b28d2aabce807107d4b0f580eefe38ed677026dc8",
-        "size": 2884
+        "digest": "ecbfdeca1b7b12ea28c207015707486edb48d1fb3c8c6c0691be86c795a7fd97",
+        "size": 2921
       },
       {
         "path": "components/panels/AssetsPanel.tsx",
@@ -107,7 +107,7 @@
       },
       {
         "path": "components/panels/HistoryPanel.tsx",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "406f4b6d3ee04c673912bbe3c3fa3d00f77a284fb89a87307f887fa6e5d76a04",
         "size": 1756
@@ -275,14 +275,14 @@
       },
       {
         "path": "lib/historyLabels.test.ts",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "e91c498af8e1151dc9b7293ccdd27a17cfd24342c3754d52ffbaf7358c1dab93",
         "size": 988
       },
       {
         "path": "lib/historyLabels.ts",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "626b5a60c5d31ed111c956fc77ff0fd42dbb4ebdcc74835e7ed451d2fb15705a",
         "size": 2175
@@ -303,7 +303,7 @@
       },
       {
         "path": "lib/mediaImport.ts",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "1b7e48ad2bf511cc8d5a778d2f887fe3bc1bef4e182f7d92401c57318f2e9e12",
         "size": 1231
@@ -312,15 +312,15 @@
         "path": "lib/projection.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
-        "size": 2555
+        "digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
+        "size": 3073
       },
       {
         "path": "lib/projection.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "2156c5bac3f4195d2b08cb10846b2a1d12f8c350a019da8ae3b46120949001e3",
-        "size": 6397
+        "digest": "65afd073f477ca98768b2a0a35ab93fae59c1a3ff9fdf82c62fd4ba380e081e6",
+        "size": 6683
       },
       {
         "path": "lib/svgExport.test.ts",
@@ -414,12 +414,12 @@
         "size": 247
       }
     ],
-    "digest": "84e5dd78bb3a771cac919f046a653cbdaefdbc117de0045eb1b78e1ad94b0a79"
+    "digest": "52110ae3c141c433c93e4bc892501eee4d3f74c946427a58d37aaf1548bc1308"
   },
-  "source_digest": "859d5e5ac9a3e7d88a367eb723d475db5731e5c65e400445e383f4de4f6092a8",
+  "source_digest": "e9484f84694a33ee777f234dd97c86604200e58849c7fe739cdb4d59363d6bfa",
   "artifact_hashes": {
-    "codemap.json": "078b398529be5264e4ab23853c74703179f1878143dfe3df64697051ee98b97f",
-    "codemap.md": "d7311de6643692a7ea5fbfc5c514731e7d2df352827b2a55693afd9f8925faf9",
-    "codemap.html": "2336a0e6f8c8a1e0e519fdafb0cb8bc7aec8486f17f6412ba00438fd7cfd2d2f"
+    "codemap.json": "d62d57166f1131fca1231c30dc470625e097e4b3afd32466da3f24dcfbb663af",
+    "codemap.md": "a78494bdc921edbe3a5a096244707420cc2b47936d7289a5db3f420f13770237",
+    "codemap.html": "857d37652958a93b9b5f91362a26b76bace012ed18aad07aa2dff9464357e71b"
   }
 }

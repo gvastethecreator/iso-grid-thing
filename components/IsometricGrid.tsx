@@ -24,7 +24,6 @@ import { zoomAtPointer } from "../lib/viewZoom";
 interface IsometricGridProps extends Omit<GridParams, "viewState"> {
   onParamsChange: (newParams: Partial<GridParams>) => void;
   onParamsChangeComplete?: (newParams: Partial<GridParams>) => void;
-  onInteractionStart?: () => void;
   selectedAssetIds: string[];
   onSelectAssets: (ids: string[]) => void;
   cellSelection: CellRect | null;
@@ -33,6 +32,7 @@ interface IsometricGridProps extends Omit<GridParams, "viewState"> {
   onViewChange?: (view: ViewState) => void;
   viewStateRefExternal?: React.MutableRefObject<ViewState>;
   zoom?: number;
+  fitInsets?: { top: number; bottom: number };
 }
 
 const ANIM_DURATION = 0.6;
@@ -121,6 +121,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         gridGap: props.gridGap || 0,
         assets: layoutAssetsFromSignature(layoutSignature),
         containerSize,
+        insets: props.fitInsets,
         camera,
       }),
     [
@@ -130,6 +131,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       props.gridGap,
       layoutSignature,
       containerSize,
+      props.fitInsets,
       camera,
     ],
   );
@@ -355,7 +357,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       props.onCellSelect(null);
     }
 
-    props.onInteractionStart?.();
+    // No snapshot here: the drag commits once on release, so a plain click adds no history step.
     const assets = props.assets || [];
     dragState.current = {
       id,

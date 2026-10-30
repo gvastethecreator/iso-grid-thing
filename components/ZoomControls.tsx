@@ -120,28 +120,30 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
         </button>
       </div>
 
-      {/* Camera Rotation Row */}
-      {!is2D && (
-        <div className="flex items-center justify-between px-1.5 pb-1">
-          <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider select-none">
-            Camera Rotation
-          </span>
-          <div className="flex gap-1">
-            {[0, 90, 180, 270].map((angle) => (
-              <button
-                key={angle}
-                type="button"
-                onClick={() => onRotateCamera(angle)}
-                aria-label={`Set camera rotation to ${angle} degrees`}
-                aria-pressed={cameraRotation === angle}
-                className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-colors ${cameraRotation === angle ? "text-white bg-indigo-500/30 ring-1 ring-indigo-500/50" : "text-zinc-500 hover:text-zinc-300 hover:bg-white/5"}`}
-              >
-                {angle}°
-              </button>
-            ))}
-          </div>
+      {/* Camera Rotation Row: disabled, not removed, in 2D so the canvas fit does not jump. */}
+      <div
+        className={`flex items-center justify-between px-1.5 pb-1 ${is2D ? "opacity-40" : ""}`}
+        title={is2D ? "Camera rotation applies to the isometric view" : undefined}
+      >
+        <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider select-none">
+          Camera Rotation
+        </span>
+        <div className="flex gap-1">
+          {[0, 90, 180, 270].map((angle) => (
+            <button
+              key={angle}
+              type="button"
+              disabled={is2D}
+              onClick={() => onRotateCamera(angle)}
+              aria-label={`Set camera rotation to ${angle} degrees`}
+              aria-pressed={cameraRotation === angle}
+              className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-colors ${cameraRotation === angle ? "text-white bg-indigo-500/30 ring-1 ring-indigo-500/50" : "text-zinc-500 enabled:hover:text-zinc-300 enabled:hover:bg-white/5"}`}
+            >
+              {angle}°
+            </button>
+          ))}
         </div>
-      )}
+      </div>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 # Code map: iso-grid-thing
 
-Generated: 2026-10-30T17:53:06Z | Commit: `af18c72ff39b` | Schema: 2
-Generation: `7a2a68d12a11c08c8662f75696cf1be6dc15fb279fa0017d99c2b9982fbee54d`
+Generated: 2026-10-30T18:00:24Z | Commit: `0253a2445910` | Schema: 2
+Generation: `8f724bc24c76e372dd92cbcb4362065a473088a97d43fabf2331a47cc5c7f323`
 Scope: . | Inventory: working-tree
 Nodes: 63 | Edges: 194 | Flows: 0
 
@@ -93,17 +93,17 @@ Nodes: 63 | Edges: 194 | Flows: 0
 ## Unknown
 
 - `components/IsometricGrid.tsx:89`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:158`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:159`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:166`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:167`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:170`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:182`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:187`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:216`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:160`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:161`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:168`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:169`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:172`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:184`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:189`: object-member-call-not-resolved (gsap)
 - `components/IsometricGrid.tsx:218`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:225`: object-member-call-not-resolved (gsap)
-- `components/IsometricGrid.tsx:230`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:220`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:227`: object-member-call-not-resolved (gsap)
+- `components/IsometricGrid.tsx:232`: object-member-call-not-resolved (gsap)
 
 ## Flows
 

@@ -73,4 +73,14 @@ describe("createGridProjection", () => {
     expect(nearestAngle(0, -45)).toBe(-45);
     expect(nearestAngle(-45, 270)).toBe(-90);
   });
+
+  it("fits the grid between panels floating over the top and bottom", () => {
+    const insets = { top: 100, bottom: 250 };
+    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA, insets });
+    const corners = [projection.toIso(0, 0), projection.toIso(10, 8)];
+    const ys = corners.map((point) => point.y + projection.translateY);
+
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(insets.top - 0.001);
+    expect(Math.max(...ys)).toBeLessThanOrEqual(800 - insets.bottom + 0.001);
+  });
 });

@@ -26,7 +26,10 @@ export default function AssetTimeline({
   };
 
   return (
-    <div className="absolute bottom-3 left-1/2 z-20 flex w-auto max-w-[calc(100%-1rem)] -translate-x-1/2 gap-3 overflow-x-auto rounded-xl border border-white/5 bg-zinc-950/90 p-2 shadow-[0_10px_40px_rgba(0,0,0,0.5)] backdrop-blur-md lg:bottom-10 lg:max-w-2xl">
+    <div
+      data-canvas-overlay
+      className="absolute bottom-3 left-1/2 z-20 flex w-auto max-w-[calc(100%-1rem)] -translate-x-1/2 gap-3 overflow-x-auto rounded-xl border border-white/5 bg-zinc-950/90 p-2 shadow-[0_10px_40px_rgba(0,0,0,0.5)] backdrop-blur-md lg:bottom-10 lg:max-w-2xl"
+    >
       <button
         type="button"
         onClick={onAddMedia}

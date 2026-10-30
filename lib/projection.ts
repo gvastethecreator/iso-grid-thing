@@ -13,6 +13,8 @@ export interface GridProjectionInput {
   gridGap: number;
   assets: readonly Pick<PlayableAsset, "x" | "y" | "width" | "depth">[];
   containerSize: { width: number; height: number };
+  /** Space taken by panels floating over the top and bottom of the canvas. */
+  insets?: { top: number; bottom: number };
   camera: { rot: number; proj: number };
 }
 
@@ -56,6 +58,8 @@ export function nearestAngle(from: number, to: number): number {
 
 export function createGridProjection(input: GridProjectionInput): GridProjection {
   const { width, depth, padding, containerSize, camera } = input;
+  const padTop = Math.max(padding, input.insets?.top ?? 0);
+  const padBottom = Math.max(padding, input.insets?.bottom ?? 0);
   const baseTileHeight = BASE_TILE_WIDTH * (camera.proj / 100);
 
   const toIsoUnscaled = createToIso({
@@ -89,7 +93,7 @@ export function createGridProjection(input: GridProjectionInput): GridProjection
   ) {
     scale = Math.min(
       (containerSize.width - padding * 2) / gridWidthUnscaled,
-      (containerSize.height - padding * 2) / gridHeightUnscaled,
+      (containerSize.height - padTop - padBottom) / gridHeightUnscaled,
     );
   }
 
@@ -100,7 +104,7 @@ export function createGridProjection(input: GridProjectionInput): GridProjection
   const minX = minXUnscaled * scale;
   const minY = minYUnscaled * scale;
   const translateX = (containerSize.width - gridWidth) / 2 - minX;
-  const translateY = (containerSize.height - gridHeight) / 2 - minY;
+  const translateY = padTop + (containerSize.height - padTop - padBottom - gridHeight) / 2 - minY;
 
   const toIso = createToIso({
     tileWidth,

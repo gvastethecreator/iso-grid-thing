@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-10-30T17:53:06Z",
-  "generated_from_commit": "af18c72ff39be358fe0abe776c5fe2ff29eef551",
+  "generated_at": "2026-10-30T18:00:24Z",
+  "generated_from_commit": "0253a2445910b8935bd77a51367daba0f0bb4cb2",
   "scope": [
     "."
   ],
@@ -47,8 +47,8 @@
         "path": "App.tsx",
         "origin": "tracked",
         "state": "present",
-        "digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
-        "size": 22051
+        "digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
+        "size": 23352
       },
       {
         "path": "components/Controls.tsx",
@@ -68,22 +68,22 @@
         "path": "components/IsometricGrid.tsx",
         "origin": "tracked",
         "state": "present",
-        "digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
-        "size": 30507
+        "digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
+        "size": 30639
       },
       {
         "path": "components/ZoomControls.tsx",
         "origin": "tracked",
         "state": "present",
-        "digest": "e602491f4d1ed9743997c25d7b01ceeb48c1d6df7f0908c99723e1819e193aff",
-        "size": 4267
+        "digest": "d64b8e545758da06d3b959e1e520b287009744cee7fe052ca552e1b057216fed",
+        "size": 4439
       },
       {
         "path": "components/panels/AssetTimeline.tsx",
         "origin": "tracked",
         "state": "present",
-        "digest": "f16be1de6850306e1b95987b28d2aabce807107d4b0f580eefe38ed677026dc8",
-        "size": 2884
+        "digest": "ecbfdeca1b7b12ea28c207015707486edb48d1fb3c8c6c0691be86c795a7fd97",
+        "size": 2921
       },
       {
         "path": "components/panels/AssetsPanel.tsx",
@@ -108,7 +108,7 @@
       },
       {
         "path": "components/panels/HistoryPanel.tsx",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "406f4b6d3ee04c673912bbe3c3fa3d00f77a284fb89a87307f887fa6e5d76a04",
         "size": 1756
@@ -276,14 +276,14 @@
       },
       {
         "path": "lib/historyLabels.test.ts",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "e91c498af8e1151dc9b7293ccdd27a17cfd24342c3754d52ffbaf7358c1dab93",
         "size": 988
       },
       {
         "path": "lib/historyLabels.ts",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "626b5a60c5d31ed111c956fc77ff0fd42dbb4ebdcc74835e7ed451d2fb15705a",
         "size": 2175
@@ -304,7 +304,7 @@
       },
       {
         "path": "lib/mediaImport.ts",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "1b7e48ad2bf511cc8d5a778d2f887fe3bc1bef4e182f7d92401c57318f2e9e12",
         "size": 1231
@@ -313,15 +313,15 @@
         "path": "lib/projection.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
-        "size": 2555
+        "digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
+        "size": 3073
       },
       {
         "path": "lib/projection.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "2156c5bac3f4195d2b08cb10846b2a1d12f8c350a019da8ae3b46120949001e3",
-        "size": 6397
+        "digest": "65afd073f477ca98768b2a0a35ab93fae59c1a3ff9fdf82c62fd4ba380e081e6",
+        "size": 6683
       },
       {
         "path": "lib/svgExport.test.ts",
@@ -415,7 +415,7 @@
         "size": 247
       }
     ],
-    "digest": "84e5dd78bb3a771cac919f046a653cbdaefdbc117de0045eb1b78e1ad94b0a79"
+    "digest": "52110ae3c141c433c93e4bc892501eee4d3f74c946427a58d37aaf1548bc1308"
   },
   "coverage": {
     "discovered_files": 71,
@@ -720,49 +720,43 @@
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 158,
+        "line": 160,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 159,
+        "line": 161,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 166,
+        "line": 168,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 167,
+        "line": 169,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 170,
+        "line": 172,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 182,
+        "line": 184,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 187,
-        "reference": "gsap",
-        "reason": "object-member-call-not-resolved"
-      },
-      {
-        "path": "components/IsometricGrid.tsx",
-        "line": 216,
+        "line": 189,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
@@ -774,37 +768,37 @@
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 225,
+        "line": 220,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 230,
+        "line": 227,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 238,
+        "line": 232,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 246,
+        "line": 240,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 251,
+        "line": 248,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 267,
+        "line": 253,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
@@ -816,13 +810,13 @@
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 297,
+        "line": 271,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 298,
+        "line": 299,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
@@ -834,55 +828,61 @@
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 308,
+        "line": 302,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 332,
+        "line": 310,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 337,
+        "line": 334,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 376,
+        "line": 339,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 380,
+        "line": 378,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 390,
+        "line": 382,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 450,
+        "line": 392,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 520,
+        "line": 452,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
       {
         "path": "components/IsometricGrid.tsx",
-        "line": 631,
+        "line": 522,
+        "reference": "gsap",
+        "reason": "object-member-call-not-resolved"
+      },
+      {
+        "path": "components/IsometricGrid.tsx",
+        "line": 633,
         "reference": "gsap",
         "reason": "object-member-call-not-resolved"
       },
@@ -953,18 +953,28 @@
       "analysis": "analyzed",
       "is_test": false,
       "symbols": [
-        "App"
+        "App",
+        "OVERLAY_GAP"
       ],
       "evidence": {
         "status": "verified",
         "locations": [
           {
             "path": "App.tsx",
-            "symbol": "App",
+            "symbol": "OVERLAY_GAP",
             "start_line": 33,
             "end_line": 33,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
+            "kind": "definition"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "App",
+            "start_line": 35,
+            "end_line": 35,
+            "extractor": "tree-sitter-tsx",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "definition"
           }
         ]
@@ -1325,7 +1335,7 @@
             "start_line": 24,
             "end_line": 24,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "definition"
           },
           {
@@ -1334,7 +1344,7 @@
             "start_line": 38,
             "end_line": 38,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "definition"
           },
           {
@@ -1343,7 +1353,7 @@
             "start_line": 39,
             "end_line": 39,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "definition"
           }
         ]
@@ -1443,7 +1453,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "e602491f4d1ed9743997c25d7b01ceeb48c1d6df7f0908c99723e1819e193aff",
+            "source_digest": "d64b8e545758da06d3b959e1e520b287009744cee7fe052ca552e1b057216fed",
             "kind": "definition"
           },
           {
@@ -1452,7 +1462,7 @@
             "start_line": 18,
             "end_line": 18,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "e602491f4d1ed9743997c25d7b01ceeb48c1d6df7f0908c99723e1819e193aff",
+            "source_digest": "d64b8e545758da06d3b959e1e520b287009744cee7fe052ca552e1b057216fed",
             "kind": "definition"
           }
         ]
@@ -1502,7 +1512,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "f16be1de6850306e1b95987b28d2aabce807107d4b0f580eefe38ed677026dc8",
+            "source_digest": "ecbfdeca1b7b12ea28c207015707486edb48d1fb3c8c6c0691be86c795a7fd97",
             "kind": "definition"
           },
           {
@@ -1511,7 +1521,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "f16be1de6850306e1b95987b28d2aabce807107d4b0f580eefe38ed677026dc8",
+            "source_digest": "ecbfdeca1b7b12ea28c207015707486edb48d1fb3c8c6c0691be86c795a7fd97",
             "kind": "definition"
           }
         ]
@@ -2162,7 +2172,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "import",
             "resolved_target": "external:javascript:gsap"
           }
@@ -2219,7 +2229,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "e602491f4d1ed9743997c25d7b01ceeb48c1d6df7f0908c99723e1819e193aff",
+            "source_digest": "d64b8e545758da06d3b959e1e520b287009744cee7fe052ca552e1b057216fed",
             "kind": "import",
             "resolved_target": "external:javascript:lucide-react"
           }
@@ -2349,7 +2359,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "external:javascript:react"
           },
@@ -2768,7 +2778,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "import",
             "resolved_target": "external:javascript:vitest"
           }
@@ -6030,11 +6040,11 @@
           "type": "calls",
           "location": {
             "path": "lib/projection.test.ts",
-            "symbol": "describe(\"createGridProjection\", () => {\n  it(\"round-trips 2d coordinates through projected points\", () => {\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA });\n    const projected = projection.toIso(3, 4);\n    const restored = projection.fromIsoPoint(projected.x, projected.y);\n\n    expect(restored.x).toBeCloseTo(3);\n    expect(restored.y).toBeCloseTo(4);\n  });\n\n  it(\"round-trips isometric coordinates with rotation and gap\", () => {\n    const projection = createGridProjection({\n      ...baseInput,\n      gridGap: 0.2,\n      camera: { rot: 30, proj: 60 },\n    });\n    const projected = projection.toIso(3 * 1.2, 4 * 1.2);\n    const restored = projection.fromIsoPoint(projected.x, projected.y);\n\n    expect(restored.x).toBeCloseTo(3);\n    expect(restored.y).toBeCloseTo(4);\n  });\n\n  it(\"expands bounds for assets outside the base grid\", () => {\n    const withoutAsset = createGridProjection(baseInput);\n    const withAsset = createGridProjection({\n      ...baseInput,\n      assets: [\n        {\n          width: 4,\n          depth: 2,\n          x: 10,\n          y: 0,\n        },\n      ],\n    });\n\n    expect(withAsset.scale).toBeLessThan(withoutAsset.scale);\n  });\n\n  it(\"projects the front camera as an axis-aligned 2d grid\", () => {\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA });\n    const origin = projection.toIso(0, 0);\n    const right = projection.toIso(1, 0);\n    const down = projection.toIso(0, 1);\n\n    expect(right.y).toBeCloseTo(origin.y);\n    expect(right.x - origin.x).toBeCloseTo(down.y - origin.y);\n    expect(down.x).toBeCloseTo(origin.x);\n    expect(projection.getAssetMatrix().b).toBeCloseTo(0);\n    expect(projection.getAssetMatrix().c).toBeCloseTo(0);\n    expect(projection.getAssetMatrix().a).toBeGreaterThan(0);\n    expect(projection.getAssetMatrix().d).toBeGreaterThan(0);\n  });\n\n  it(\"maps view modes to camera targets and turns the short way\", () => {\n    expect(cameraForView(\"2d\", 90, 60)).toEqual(FRONT_CAMERA);\n    expect(cameraForView(\"iso\", 90, 60)).toEqual({ rot: 90, proj: 60 });\n    expect(nearestAngle(270, 0)).toBe(360);\n    expect(nearestAngle(0, -45)).toBe(-45);\n    expect(nearestAngle(-45, 270)).toBe(-90);\n  });\n})",
+            "symbol": "describe(\"createGridProjection\", () => {\n  it(\"round-trips 2d coordinates through projected points\", () => {\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA });\n    const projected = projection.toIso(3, 4);\n    const restored = projection.fromIsoPoint(projected.x, projected.y);\n\n    expect(restored.x).toBeCloseTo(3);\n    expect(restored.y).toBeCloseTo(4);\n  });\n\n  it(\"round-trips isometric coordinates with rotation and gap\", () => {\n    const projection = createGridProjection({\n      ...baseInput,\n      gridGap: 0.2,\n      camera: { rot: 30, proj: 60 },\n    });\n    const projected = projection.toIso(3 * 1.2, 4 * 1.2);\n    const restored = projection.fromIsoPoint(projected.x, projected.y);\n\n    expect(restored.x).toBeCloseTo(3);\n    expect(restored.y).toBeCloseTo(4);\n  });\n\n  it(\"expands bounds for assets outside the base grid\", () => {\n    const withoutAsset = createGridProjection(baseInput);\n    const withAsset = createGridProjection({\n      ...baseInput,\n      assets: [\n        {\n          width: 4,\n          depth: 2,\n          x: 10,\n          y: 0,\n        },\n      ],\n    });\n\n    expect(withAsset.scale).toBeLessThan(withoutAsset.scale);\n  });\n\n  it(\"projects the front camera as an axis-aligned 2d grid\", () => {\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA });\n    const origin = projection.toIso(0, 0);\n    const right = projection.toIso(1, 0);\n    const down = projection.toIso(0, 1);\n\n    expect(right.y).toBeCloseTo(origin.y);\n    expect(right.x - origin.x).toBeCloseTo(down.y - origin.y);\n    expect(down.x).toBeCloseTo(origin.x);\n    expect(projection.getAssetMatrix().b).toBeCloseTo(0);\n    expect(projection.getAssetMatrix().c).toBeCloseTo(0);\n    expect(projection.getAssetMatrix().a).toBeGreaterThan(0);\n    expect(projection.getAssetMatrix().d).toBeGreaterThan(0);\n  });\n\n  it(\"maps view modes to camera targets and turns the short way\", () => {\n    expect(cameraForView(\"2d\", 90, 60)).toEqual(FRONT_CAMERA);\n    expect(cameraForView(\"iso\", 90, 60)).toEqual({ rot: 90, proj: 60 });\n    expect(nearestAngle(270, 0)).toBe(360);\n    expect(nearestAngle(0, -45)).toBe(-45);\n    expect(nearestAngle(-45, 270)).toBe(-90);\n  });\n\n  it(\"fits the grid between panels floating over the top and bottom\", () => {\n    const insets = { top: 100, bottom: 250 };\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA, insets });\n    const corners = [projection.toIso(0, 0), projection.toIso(10, 8)];\n    const ys = corners.map((point) => point.y + projection.translateY);\n\n    expect(Math.min(...ys)).toBeGreaterThanOrEqual(insets.top - 0.001);\n    expect(Math.max(...ys)).toBeLessThanOrEqual(800 - insets.bottom + 0.001);\n  });\n})",
             "start_line": 14,
-            "end_line": 76,
+            "end_line": 86,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "describe"
@@ -6049,7 +6059,7 @@
             "start_line": 15,
             "end_line": 22,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -6064,7 +6074,7 @@
             "start_line": 20,
             "end_line": 20,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6079,7 +6089,7 @@
             "start_line": 21,
             "end_line": 21,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6094,7 +6104,7 @@
             "start_line": 24,
             "end_line": 35,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -6109,7 +6119,7 @@
             "start_line": 33,
             "end_line": 33,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6124,7 +6134,7 @@
             "start_line": 34,
             "end_line": 34,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6139,7 +6149,7 @@
             "start_line": 37,
             "end_line": 52,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -6154,7 +6164,7 @@
             "start_line": 51,
             "end_line": 51,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6169,7 +6179,7 @@
             "start_line": 54,
             "end_line": 67,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -6184,7 +6194,7 @@
             "start_line": 60,
             "end_line": 60,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6199,7 +6209,7 @@
             "start_line": 61,
             "end_line": 61,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6214,7 +6224,7 @@
             "start_line": 62,
             "end_line": 62,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6229,7 +6239,7 @@
             "start_line": 63,
             "end_line": 63,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6244,7 +6254,7 @@
             "start_line": 64,
             "end_line": 64,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6259,7 +6269,7 @@
             "start_line": 65,
             "end_line": 65,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6274,7 +6284,7 @@
             "start_line": 66,
             "end_line": 66,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6289,7 +6299,7 @@
             "start_line": 69,
             "end_line": 75,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -6304,7 +6314,7 @@
             "start_line": 70,
             "end_line": 70,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6319,7 +6329,7 @@
             "start_line": 71,
             "end_line": 71,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6334,7 +6344,7 @@
             "start_line": 72,
             "end_line": 72,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6349,7 +6359,7 @@
             "start_line": 73,
             "end_line": 73,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -6364,7 +6374,52 @@
             "start_line": 74,
             "end_line": 74,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
+            "kind": "call",
+            "resolved_target": "external:javascript:vitest",
+            "target_symbol": "expect"
+          }
+        },
+        {
+          "test": "lib/projection.test.ts",
+          "type": "calls",
+          "location": {
+            "path": "lib/projection.test.ts",
+            "symbol": "it(\"fits the grid between panels floating over the top and bottom\", () => {\n    const insets = { top: 100, bottom: 250 };\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA, insets });\n    const corners = [projection.toIso(0, 0), projection.toIso(10, 8)];\n    const ys = corners.map((point) => point.y + projection.translateY);\n\n    expect(Math.min(...ys)).toBeGreaterThanOrEqual(insets.top - 0.001);\n    expect(Math.max(...ys)).toBeLessThanOrEqual(800 - insets.bottom + 0.001);\n  })",
+            "start_line": 77,
+            "end_line": 85,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
+            "kind": "call",
+            "resolved_target": "external:javascript:vitest",
+            "target_symbol": "it"
+          }
+        },
+        {
+          "test": "lib/projection.test.ts",
+          "type": "calls",
+          "location": {
+            "path": "lib/projection.test.ts",
+            "symbol": "expect(Math.min(...ys))",
+            "start_line": 83,
+            "end_line": 83,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
+            "kind": "call",
+            "resolved_target": "external:javascript:vitest",
+            "target_symbol": "expect"
+          }
+        },
+        {
+          "test": "lib/projection.test.ts",
+          "type": "calls",
+          "location": {
+            "path": "lib/projection.test.ts",
+            "symbol": "expect(Math.max(...ys))",
+            "start_line": 84,
+            "end_line": 84,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -11087,7 +11142,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "definition"
           }
         ]
@@ -11152,7 +11207,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "import",
             "resolved_target": "lib/projection.ts"
           }
@@ -11211,7 +11266,7 @@
             "start_line": 16,
             "end_line": 16,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "createGridProjection"
@@ -11226,7 +11281,7 @@
             "start_line": 25,
             "end_line": 29,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "createGridProjection"
@@ -11241,7 +11296,7 @@
             "start_line": 38,
             "end_line": 38,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "createGridProjection"
@@ -11256,7 +11311,7 @@
             "start_line": 39,
             "end_line": 49,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "createGridProjection"
@@ -11271,7 +11326,7 @@
             "start_line": 55,
             "end_line": 55,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "createGridProjection"
@@ -11286,7 +11341,7 @@
             "start_line": 70,
             "end_line": 70,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "cameraForView"
@@ -11301,7 +11356,7 @@
             "start_line": 71,
             "end_line": 71,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "cameraForView"
@@ -11316,7 +11371,7 @@
             "start_line": 72,
             "end_line": 72,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "nearestAngle"
@@ -11331,7 +11386,7 @@
             "start_line": 73,
             "end_line": 73,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "nearestAngle"
@@ -11346,10 +11401,25 @@
             "start_line": 74,
             "end_line": 74,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "nearestAngle"
+          }
+        },
+        {
+          "test": "lib/projection.test.ts",
+          "type": "calls",
+          "location": {
+            "path": "lib/projection.test.ts",
+            "symbol": "createGridProjection({ ...baseInput, camera: FRONT_CAMERA, insets })",
+            "start_line": 79,
+            "end_line": 79,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
+            "kind": "call",
+            "resolved_target": "lib/projection.ts",
+            "target_symbol": "createGridProjection"
           }
         }
       ],
@@ -11377,7 +11447,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2156c5bac3f4195d2b08cb10846b2a1d12f8c350a019da8ae3b46120949001e3",
+            "source_digest": "65afd073f477ca98768b2a0a35ab93fae59c1a3ff9fdf82c62fd4ba380e081e6",
             "kind": "definition"
           },
           {
@@ -11386,16 +11456,16 @@
             "start_line": 9,
             "end_line": 9,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2156c5bac3f4195d2b08cb10846b2a1d12f8c350a019da8ae3b46120949001e3",
+            "source_digest": "65afd073f477ca98768b2a0a35ab93fae59c1a3ff9fdf82c62fd4ba380e081e6",
             "kind": "definition"
           },
           {
             "path": "lib/projection.ts",
             "symbol": "AssetProjectionMatrix",
-            "start_line": 19,
-            "end_line": 19,
+            "start_line": 21,
+            "end_line": 21,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2156c5bac3f4195d2b08cb10846b2a1d12f8c350a019da8ae3b46120949001e3",
+            "source_digest": "65afd073f477ca98768b2a0a35ab93fae59c1a3ff9fdf82c62fd4ba380e081e6",
             "kind": "definition"
           }
         ]
@@ -12780,7 +12850,7 @@
             "start_line": 14,
             "end_line": 14,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "components/Controls.tsx"
           }
@@ -12803,7 +12873,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "components/Header.tsx"
           }
@@ -12826,7 +12896,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "components/IsometricGrid.tsx"
           }
@@ -12849,7 +12919,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "components/ZoomControls.tsx"
           }
@@ -12872,7 +12942,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "components/panels/AssetTimeline.tsx"
           }
@@ -12895,7 +12965,7 @@
             "start_line": 11,
             "end_line": 11,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "components/panels/AssetsPanel.tsx"
           }
@@ -12918,7 +12988,7 @@
             "start_line": 9,
             "end_line": 9,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "components/panels/GridSettingsPanel.tsx"
           }
@@ -12941,7 +13011,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "components/panels/HistoryPanel.tsx"
           }
@@ -12964,7 +13034,7 @@
             "start_line": 10,
             "end_line": 10,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "components/panels/StylingPanel.tsx"
           }
@@ -12977,17 +13047,17 @@
       "to": "external:javascript:react",
       "type": "calls",
       "type_only": false,
-      "evidence_count": 34,
+      "evidence_count": 37,
       "evidence": {
         "status": "verified",
         "locations": [
           {
             "path": "App.tsx",
             "symbol": "useMemo(() => mergeGridParams(rawGridParams), [rawGridParams])",
-            "start_line": 48,
-            "end_line": 48,
+            "start_line": 50,
+            "end_line": 50,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "external:javascript:react",
             "target_symbol": "useMemo"
@@ -12995,10 +13065,10 @@
           {
             "path": "App.tsx",
             "symbol": "useCallback(\n    (updates: Partial<GridParams> | ((prev: GridParams) => Partial<GridParams>)) => {\n      setGridParams((prev) => applyGridParamPatch(prev, updates));\n    },\n    [setGridParams],\n  )",
-            "start_line": 54,
-            "end_line": 59,
+            "start_line": 56,
+            "end_line": 61,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "external:javascript:react",
             "target_symbol": "useCallback"
@@ -13006,10 +13076,10 @@
           {
             "path": "App.tsx",
             "symbol": "useCallback(\n    (updates: Partial<GridParams> | ((prev: GridParams) => Partial<GridParams>)) => {\n      setGridParamsEphemeral((prev) => applyGridParamPatch(prev, updates));\n    },\n    [setGridParamsEphemeral],\n  )",
-            "start_line": 61,
-            "end_line": 66,
+            "start_line": 63,
+            "end_line": 68,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "external:javascript:react",
             "target_symbol": "useCallback"
@@ -13033,7 +13103,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "external:javascript:react"
           }
@@ -13053,10 +13123,10 @@
           {
             "path": "App.tsx",
             "symbol": "useHistory<GridParams>(DEFAULT_GRID_PARAMS, gridParamsEqual)",
-            "start_line": 46,
-            "end_line": 46,
+            "start_line": 48,
+            "end_line": 48,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "hooks/useHistory.ts",
             "target_symbol": "useHistory"
@@ -13080,7 +13150,7 @@
             "start_line": 6,
             "end_line": 6,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "hooks/useHistory.ts"
           }
@@ -13100,10 +13170,10 @@
           {
             "path": "App.tsx",
             "symbol": "assetIdsInCellRect(latestAssetsRef.current, rect)",
-            "start_line": 109,
-            "end_line": 109,
+            "start_line": 137,
+            "end_line": 137,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/assetLayout.ts",
             "target_symbol": "assetIdsInCellRect"
@@ -13111,10 +13181,10 @@
           {
             "path": "App.tsx",
             "symbol": "createPlayableAsset({\n          existingIds: assets.map((asset) => asset.id),\n          type: item.type,\n          src: item.src,\n          mediaWidth: item.width,\n          mediaHeight: item.height,\n        })",
-            "start_line": 142,
-            "end_line": 148,
+            "start_line": 170,
+            "end_line": 176,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/assetLayout.ts",
             "target_symbol": "createPlayableAsset"
@@ -13122,10 +13192,10 @@
           {
             "path": "App.tsx",
             "symbol": "fillCellRect(assets, created, fillRect)",
-            "start_line": 150,
-            "end_line": 150,
+            "start_line": 178,
+            "end_line": 178,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/assetLayout.ts",
             "target_symbol": "fillCellRect"
@@ -13149,7 +13219,7 @@
             "start_line": 15,
             "end_line": 23,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "lib/assetLayout.ts"
           }
@@ -13169,10 +13239,10 @@
           {
             "path": "App.tsx",
             "symbol": "revokeAssetObjectUrls(latestAssetsRef.current)",
-            "start_line": 96,
-            "end_line": 96,
+            "start_line": 124,
+            "end_line": 124,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/assetUrls.ts",
             "target_symbol": "revokeAssetObjectUrls"
@@ -13196,7 +13266,7 @@
             "start_line": 24,
             "end_line": 24,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "lib/assetUrls.ts"
           }
@@ -13216,10 +13286,10 @@
           {
             "path": "App.tsx",
             "symbol": "mergeGridParams(rawGridParams)",
-            "start_line": 48,
-            "end_line": 48,
+            "start_line": 50,
+            "end_line": 50,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/gridDefaults.ts",
             "target_symbol": "mergeGridParams"
@@ -13227,10 +13297,10 @@
           {
             "path": "App.tsx",
             "symbol": "applyGridParamPatch(prev, updates)",
-            "start_line": 56,
-            "end_line": 56,
+            "start_line": 58,
+            "end_line": 58,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/gridDefaults.ts",
             "target_symbol": "applyGridParamPatch"
@@ -13238,10 +13308,10 @@
           {
             "path": "App.tsx",
             "symbol": "applyGridParamPatch(prev, updates)",
-            "start_line": 63,
-            "end_line": 63,
+            "start_line": 65,
+            "end_line": 65,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/gridDefaults.ts",
             "target_symbol": "applyGridParamPatch"
@@ -13265,7 +13335,7 @@
             "start_line": 25,
             "end_line": 25,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "lib/gridDefaults.ts"
           }
@@ -13288,7 +13358,7 @@
             "start_line": 26,
             "end_line": 26,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "lib/gridParamsEqual.ts"
           }
@@ -13308,10 +13378,10 @@
           {
             "path": "App.tsx",
             "symbol": "shortcutFromKeyEvent(event)",
-            "start_line": 223,
-            "end_line": 223,
+            "start_line": 251,
+            "end_line": 251,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/keyboardShortcuts.ts",
             "target_symbol": "shortcutFromKeyEvent"
@@ -13335,7 +13405,7 @@
             "start_line": 27,
             "end_line": 27,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "lib/keyboardShortcuts.ts"
           }
@@ -13358,7 +13428,7 @@
             "start_line": 28,
             "end_line": 28,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "lib/mediaImport.ts"
           }
@@ -13378,10 +13448,10 @@
           {
             "path": "App.tsx",
             "symbol": "serializeSvgElement(svgElement, {\n          width: container.clientWidth,\n          height: container.clientHeight,\n          removeSelectors: [\"#preview-group\", \"#selection-highlight-group\"],\n        })",
-            "start_line": 280,
-            "end_line": 284,
+            "start_line": 308,
+            "end_line": 312,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/svgExport.ts",
             "target_symbol": "serializeSvgElement"
@@ -13389,10 +13459,10 @@
           {
             "path": "App.tsx",
             "symbol": "renderSvgToPngDataUrl({\n          svgString,\n          width: container.clientWidth,\n          height: container.clientHeight,\n          backgroundColor: gridParams.backgroundColor,\n          scale: 2,\n        })",
-            "start_line": 286,
-            "end_line": 292,
+            "start_line": 314,
+            "end_line": 320,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/svgExport.ts",
             "target_symbol": "renderSvgToPngDataUrl"
@@ -13400,10 +13470,10 @@
           {
             "path": "App.tsx",
             "symbol": "triggerDownload(pngUrl, \"iso-grid-thing.png\")",
-            "start_line": 295,
-            "end_line": 295,
+            "start_line": 323,
+            "end_line": 323,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/svgExport.ts",
             "target_symbol": "triggerDownload"
@@ -13427,7 +13497,7 @@
             "start_line": 29,
             "end_line": 29,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "lib/svgExport.ts"
           }
@@ -13447,10 +13517,10 @@
           {
             "path": "App.tsx",
             "symbol": "zoomIn(viewStateRef.current.zoom)",
-            "start_line": 207,
-            "end_line": 207,
+            "start_line": 235,
+            "end_line": 235,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/viewZoom.ts",
             "target_symbol": "zoomIn"
@@ -13458,10 +13528,10 @@
           {
             "path": "App.tsx",
             "symbol": "zoomOut(viewStateRef.current.zoom)",
-            "start_line": 212,
-            "end_line": 212,
+            "start_line": 240,
+            "end_line": 240,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/viewZoom.ts",
             "target_symbol": "zoomOut"
@@ -13485,7 +13555,7 @@
             "start_line": 30,
             "end_line": 30,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "lib/viewZoom.ts"
           }
@@ -13505,10 +13575,10 @@
           {
             "path": "App.tsx",
             "symbol": "serializePortableWorkspace(gridParams)",
-            "start_line": 309,
-            "end_line": 309,
+            "start_line": 337,
+            "end_line": 337,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/workspaceFile.ts",
             "target_symbol": "serializePortableWorkspace"
@@ -13516,10 +13586,10 @@
           {
             "path": "App.tsx",
             "symbol": "parseWorkspaceJson(\n          typeof text === \"string\" ? text : \"\",\n          DEFAULT_GRID_PARAMS,\n        )",
-            "start_line": 330,
-            "end_line": 333,
+            "start_line": 358,
+            "end_line": 361,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "call",
             "resolved_target": "lib/workspaceFile.ts",
             "target_symbol": "parseWorkspaceJson"
@@ -13543,7 +13613,7 @@
             "start_line": 31,
             "end_line": 31,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "lib/workspaceFile.ts"
           }
@@ -13566,7 +13636,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "c0618593d19f86e2c09f08f23c39c5a7a0c76bec18b904bad9ea753da4081903",
+            "source_digest": "e0512310455581b7e130cae7d96bf0799a81d69e7627b58875b7ae668aadc9cf",
             "kind": "import",
             "resolved_target": "types.ts"
           }
@@ -13796,7 +13866,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "import",
             "resolved_target": "external:javascript:gsap"
           }
@@ -13815,11 +13885,11 @@
         "locations": [
           {
             "path": "components/IsometricGrid.tsx",
-            "symbol": "forwardRef<SVGSVGElement, IsometricGridProps>((props, ref) => {\n  const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });\n  const containerRef = useRef<HTMLDivElement>(null);\n  const internalSvgRef = useRef<SVGSVGElement>(null);\n  useEffect(() => {\n    if (typeof ref === \"function\") {\n      ref(internalSvgRef.current);\n    } else if (ref) {\n      ref.current = internalSvgRef.current;\n    }\n  }, [ref, containerSize.width, containerSize.height]);\n\n  // Internal view state if external is not provided\n  const internalViewStateRef = useRef<ViewState>({ offset: { x: 0, y: 0 }, zoom: 1 });\n  const viewStateRef = props.viewStateRefExternal || internalViewStateRef;\n\n  const panState = useRef({ isPanning: false, start: { x: 0, y: 0 } });\n\n  const dragState = useRef<{\n    id: string;\n    ids: string[];\n    startAssets: GridParams[\"assets\"];\n    startPointer: { x: number; y: number };\n    movedAssets: GridParams[\"assets\"];\n    moved: boolean;\n  } | null>(null);\n  const marqueeState = useRef<{ start: { x: number; y: number }; rect: CellRect } | null>(null);\n\n  const groupRef = useRef<SVGGElement>(null);\n  const viewGroupRef = useRef<SVGGElement>(null);\n  const previewGroupRef = useRef<SVGGElement>(null);\n  const bgGridGroupRef = useRef<SVGGElement>(null);\n  const mainGridLinesGroupRef = useRef<SVGGElement>(null);\n  const fillGroupRef = useRef<SVGGElement>(null);\n  const selectionHighlightGroupRef = useRef<SVGGElement>(null);\n\n  // One camera serves both projections: 2D is the iso camera tweened to a straight-down view.\n  const cameraTarget = cameraForView(\n    props.viewMode,\n    props.gridRotation || 0,\n    props.projectionAngle || 50,\n  );\n  const [camera, setCamera] = useState(cameraTarget);\n  const cameraProxy = useRef({ ...cameraTarget });\n\n  useEffect(() => {\n    const tween = gsap.to(cameraProxy.current, {\n      rot: nearestAngle(cameraProxy.current.rot, cameraTarget.rot),\n      proj: cameraTarget.proj,\n      duration: prefersReducedMotion() ? 0 : ANIM_DURATION,\n      ease: ANIM_EASE,\n      onUpdate: () => setCamera({ ...cameraProxy.current }),\n    });\n    return () => {\n      tween.kill();\n    };\n  }, [cameraTarget.rot, cameraTarget.proj]);\n\n  useEffect(() => {\n    const container = containerRef.current;\n    if (!container) return;\n    const resizeObserver = new ResizeObserver((entries) => {\n      const entry = entries[0];\n      if (entry) {\n        setContainerSize({ width: entry.contentRect.width, height: entry.contentRect.height });\n      }\n    });\n    resizeObserver.observe(container);\n    return () => resizeObserver.disconnect();\n  }, []);\n\n  const layoutSignature = assetLayoutSignature(props.assets || []);\n  const projection = useMemo(\n    () =>\n      createGridProjection({\n        width: props.width,\n        depth: props.depth,\n        padding: props.padding,\n        gridGap: props.gridGap || 0,\n        assets: layoutAssetsFromSignature(layoutSignature),\n        containerSize,\n        camera,\n      }),\n    [\n      props.width,\n      props.depth,\n      props.padding,\n      props.gridGap,\n      layoutSignature,\n      containerSize,\n      camera,\n    ],\n  );\n  const sortedAssets = useMemo(() => sortAssetsForPaint(props.assets || []), [props.assets]);\n\n  const fromScreenPoint = useCallback(\n    (screenX: number, screenY: number) => {\n      const svg = internalSvgRef.current;\n      const groupCtm = groupRef.current?.getScreenCTM();\n      if (!svg || !groupCtm) return { x: 0, y: 0 };\n\n      const point = svg.createSVGPoint();\n      point.x = screenX;\n      point.y = screenY;\n\n      const isoPoint = point.matrixTransform(groupCtm.inverse());\n      return projection.fromIsoPoint(isoPoint.x, isoPoint.y);\n    },\n    [projection],\n  );\n\n  useEffect(() => {\n    if (!viewGroupRef.current) return;\n    const offset = viewStateRef.current.offset;\n    const zoom = props.zoom ?? 1;\n    gsap.killTweensOf(viewGroupRef.current);\n    gsap.set(viewGroupRef.current, {\n      attr: { transform: `translate(${offset.x}, ${offset.y}) scale(${zoom})` },\n    });\n  }, [props.zoom, viewStateRef]);\n\n  useEffect(() => {\n    if (!groupRef.current) return;\n    gsap.killTweensOf(groupRef.current);\n    gsap.set(groupRef.current, {\n      attr: { transform: `translate(${projection.translateX}, ${projection.translateY})` },\n    });\n    gsap.to(internalSvgRef.current, {\n      backgroundColor: props.backgroundColor,\n      duration: ANIM_DURATION,\n      ease: ANIM_EASE,\n    });\n  }, [projection.translateX, projection.translateY, props.backgroundColor]);\n\n  useEffect(() => {\n    if (!bgGridGroupRef.current) return;\n    const { backgroundGrid, lineColor, lineThickness, lineStyle = \"solid\" } = props;\n    const strokeStyle = getStrokeStyle(lineStyle, lineThickness);\n\n    gsap.to(bgGridGroupRef.current, {\n      opacity: (props.lineOpacity ?? 1) * (backgroundGrid.enabled ? backgroundGrid.opacity : 0),\n      duration: ANIM_DURATION,\n      ease: ANIM_EASE,\n    });\n    gsap.set(bgGridGroupRef.current, {\n      attr: {\n        stroke: lineColor,\n        \"stroke-width\": lineThickness,\n        \"stroke-dasharray\": strokeStyle.dasharray,\n        \"stroke-linecap\": strokeStyle.linecap,\n      },\n    });\n  }, [\n    props.backgroundGrid,\n    props.lineColor,\n    props.lineThickness,\n    props.lineStyle,\n    props.lineOpacity,\n  ]);\n\n  useEffect(() => {\n    if (!bgGridGroupRef.current?.children) return;\n    const { width, depth, gridGap } = props;\n    const extension = props.backgroundGrid.extension;\n    const paths = buildBackgroundGridPaths({\n      width,\n      depth,\n      extension,\n      gridGap: gridGap || 0,\n      projection,\n    });\n\n    if (bgGridGroupRef.current.children[0])\n      gsap.set(bgGridGroupRef.current.children[0], { attr: { d: paths.primary } });\n    if (bgGridGroupRef.current.children[1])\n      gsap.set(bgGridGroupRef.current.children[1], { attr: { d: paths.secondary } });\n  }, [props.backgroundGrid.extension, props.width, props.depth, props.gridGap, projection]);\n\n  useEffect(() => {\n    if (!fillGroupRef.current) return;\n    const { fillColor, fillEnabled, fillOpacity } = props;\n\n    gsap.to(fillGroupRef.current, {\n      opacity: (fillEnabled ?? true) ? (fillOpacity ?? 1) : 0,\n      duration: ANIM_DURATION,\n      ease: ANIM_EASE,\n    });\n    gsap.set(fillGroupRef.current, { attr: { fill: fillColor, stroke: fillColor } });\n  }, [props.fillColor, props.fillEnabled, props.fillOpacity]);\n\n  useEffect(() => {\n    if (!fillGroupRef.current?.children) return;\n    const { width, depth, gridGap } = props;\n    const fillPathData = buildFillPath({ width, depth, gridGap: gridGap || 0, projection });\n    const fillPath = fillGroupRef.current.children[0];\n    if (fillPath) gsap.set(fillPath, { attr: { d: fillPathData } });\n  }, [props.width, props.depth, props.gridGap, projection]);\n\n  useEffect(() => {\n    if (!mainGridLinesGroupRef.current) return;\n    const { lineColor, lineThickness, lineStyle = \"solid\" } = props;\n    const strokeStyle = getStrokeStyle(lineStyle, lineThickness);\n\n    gsap.to(mainGridLinesGroupRef.current, {\n      opacity: props.lineOpacity ?? 1,\n      duration: ANIM_DURATION,\n      ease: ANIM_EASE,\n    });\n    gsap.set(mainGridLinesGroupRef.current, {\n      attr: {\n        stroke: lineColor,\n        \"stroke-width\": lineThickness,\n        \"stroke-dasharray\": strokeStyle.dasharray,\n        \"stroke-linecap\": strokeStyle.linecap,\n      },\n    });\n  }, [props.lineColor, props.lineOpacity, props.lineThickness, props.lineStyle]);\n\n  useEffect(() => {\n    if (!mainGridLinesGroupRef.current?.children) return;\n    const { width, depth, gridGap } = props;\n    const paths = buildMainGridLinePaths({ width, depth, gridGap: gridGap || 0, projection });\n\n    if (mainGridLinesGroupRef.current.children[0])\n      gsap.set(mainGridLinesGroupRef.current.children[0], { attr: { d: paths.primary } });\n    if (mainGridLinesGroupRef.current.children[1])\n      gsap.set(mainGridLinesGroupRef.current.children[1], { attr: { d: paths.secondary } });\n  }, [props.width, props.depth, props.gridGap, projection]);\n\n  const cellRectPath = useCallback(\n    (rect: CellRect) => {\n      const gap = props.gridGap || 0;\n      return polygonPath(\n        projection.getCellPoints(\n          rect.x,\n          rect.y,\n          cellSpanWithGap(rect.width, gap),\n          cellSpanWithGap(rect.depth, gap),\n        ),\n      );\n    },\n    [projection, props.gridGap],\n  );\n\n  useEffect(() => {\n    const highlightEl = selectionHighlightGroupRef.current?.children[0];\n    if (!highlightEl) return;\n    const selected = new Set(props.selectedAssetIds);\n    const pathD = (props.assets || [])\n      .filter((asset) => selected.has(asset.id))\n      .map((asset) => cellRectPath(asset))\n      .join(\" \");\n\n    if (pathD) {\n      gsap.to(highlightEl, { autoAlpha: 1, duration: ANIM_DURATION, ease: ANIM_EASE });\n      gsap.set(highlightEl, { attr: { d: pathD } });\n    } else {\n      gsap.to(highlightEl, { autoAlpha: 0, duration: 0.1 });\n    }\n  }, [props.assets, props.selectedAssetIds, cellRectPath]);\n\n  const drawCellSelection = useCallback(\n    (rect: CellRect | null) => {\n      const cellEl = selectionHighlightGroupRef.current?.children[1];\n      if (!cellEl) return;\n      gsap.set(\n        cellEl,\n        rect\n          ? { visibility: \"visible\", attr: { d: cellRectPath(rect) } }\n          : { visibility: \"hidden\" },\n      );\n    },\n    [cellRectPath],\n  );\n\n  useEffect(() => {\n    if (!marqueeState.current) drawCellSelection(props.cellSelection);\n  }, [props.cellSelection, drawCellSelection]);\n\n  useEffect(() => {\n    if (dragState.current) return;\n    const gap = props.gridGap || 0;\n    const matrix = projection.getAssetMatrix();\n\n    (props.assets || []).forEach((asset) => {\n      const startPos = projection.toIso(asset.x * (1 + gap), asset.y * (1 + gap));\n\n      const elWrap = internalSvgRef.current?.querySelector(`g[data-id=\"${asset.id}\"]`);\n      if (elWrap) {\n        gsap.set(elWrap, { attr: { transform: `translate(${startPos.x}, ${startPos.y})` } });\n      }\n\n      const elMatrix = internalSvgRef.current?.querySelector(`g[data-matrix-id=\"${asset.id}\"]`);\n      if (elMatrix) {\n        gsap.set(elMatrix, {\n          attr: { transform: `matrix(${matrix.a}, ${matrix.b}, ${matrix.c}, ${matrix.d}, 0, 0)` },\n        });\n      }\n    });\n  }, [props.assets, props.gridGap, projection]);\n\n  const handleAssetPointerDown = (id: string, e: React.PointerEvent) => {\n    const selected = props.selectedAssetIds;\n    if (e.shiftKey || e.ctrlKey || e.metaKey) {\n      props.onSelectAssets(\n        selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id],\n      );\n      return;\n    }\n    const ids = selected.includes(id) ? selected : [id];\n    if (!selected.includes(id)) {\n      props.onSelectAssets(ids);\n      props.onCellSelect(null);\n    }\n\n    props.onInteractionStart?.();\n    const assets = props.assets || [];\n    dragState.current = {\n      id,\n      ids,\n      startAssets: assets,\n      startPointer: fromScreenPoint(e.clientX, e.clientY),\n      movedAssets: assets,\n      moved: false,\n    };\n    document.body.style.cursor = \"grabbing\";\n  };\n\n  const showPreview = useCallback(\n    (rect: CellRect | null) => {\n      const [cellPreview, guidePreview] = Array.from(previewGroupRef.current?.children ?? []);\n      if (!cellPreview || !guidePreview) return;\n      if (!rect) {\n        gsap.set([cellPreview, guidePreview], { visibility: \"hidden\" });\n        return;\n      }\n      const zoom = viewStateRef.current.zoom;\n      gsap.set(cellPreview, {\n        visibility: \"visible\",\n        attr: {\n          d: cellRectPath(rect),\n          fill: \"none\",\n          stroke: \"#a1a1aa\",\n          \"stroke-dasharray\": \"4\",\n          \"stroke-width\": 1.5 / zoom,\n        },\n      });\n      gsap.set(guidePreview, {\n        visibility: \"visible\",\n        attr: {\n          d: buildPreviewGuidePath({\n            targetX: rect.x,\n            targetY: rect.y,\n            targetWidth: rect.width,\n            targetDepth: rect.depth,\n            gridWidth: props.width,\n            gridDepth: props.depth,\n            gridGap: props.gridGap || 0,\n            projection,\n          }),\n          stroke: \"#ec4899\",\n          \"stroke-dasharray\": \"4\",\n          \"stroke-width\": 1 / zoom,\n          fill: \"none\",\n          opacity: 0.5,\n        },\n      });\n    },\n    [cellRectPath, projection, props.width, props.depth, props.gridGap, viewStateRef],\n  );\n\n  const interactionRef = useRef({ fromScreenPoint, projection, props, showPreview });\n  interactionRef.current = { fromScreenPoint, projection, props, showPreview };\n\n  useEffect(() => {\n    let pendingEvent: PointerEvent | null = null;\n    let animationFrame: number | null = null;\n\n    const applyPointerMove = (e: PointerEvent) => {\n      const drag = dragState.current;\n      if (!drag) return;\n      const {\n        fromScreenPoint: screenToGrid,\n        projection: activeProjection,\n        props: activeProps,\n        showPreview: preview,\n      } = interactionRef.current;\n\n      // Whole-cell snap: the group moves by the rounded pointer delta, clamped to the grid.\n      const pointer = screenToGrid(e.clientX, e.clientY);\n      drag.movedAssets = moveAssetsBy(\n        drag.startAssets,\n        drag.ids,\n        pointer.x - drag.startPointer.x,\n        pointer.y - drag.startPointer.y,\n        activeProps.width,\n        activeProps.depth,\n      );\n      drag.moved = drag.movedAssets.some((asset, index) => asset !== drag.startAssets[index]);\n\n      const gap = activeProps.gridGap || 0;\n      const ids = new Set(drag.ids);\n      for (const asset of drag.movedAssets) {\n        if (!ids.has(asset.id)) continue;\n        const element = internalSvgRef.current?.querySelector(`g[data-id=\"${asset.id}\"]`);\n        const startPos = activeProjection.toIso(asset.x * (1 + gap), asset.y * (1 + gap));\n        if (element) {\n          gsap.set(element, { attr: { transform: `translate(${startPos.x}, ${startPos.y})` } });\n        }\n        if (asset.id === drag.id) preview(asset);\n      }\n    };\n\n    const handlePointerMove = (event: PointerEvent) => {\n      if (!dragState.current) return;\n      pendingEvent = event;\n      if (animationFrame !== null) return;\n      animationFrame = window.requestAnimationFrame(() => {\n        animationFrame = null;\n        if (pendingEvent) applyPointerMove(pendingEvent);\n        pendingEvent = null;\n      });\n    };\n\n    const handlePointerUp = () => {\n      if (animationFrame !== null) {\n        window.cancelAnimationFrame(animationFrame);\n        animationFrame = null;\n      }\n      if (pendingEvent) applyPointerMove(pendingEvent);\n      pendingEvent = null;\n\n      const drag = dragState.current;\n      if (drag) {\n        const { props: activeProps, showPreview: preview } = interactionRef.current;\n        if (drag.moved) {\n          const commit = activeProps.onParamsChangeComplete ?? activeProps.onParamsChange;\n          commit({ assets: drag.movedAssets });\n        } else if (drag.ids.length > 1) {\n          activeProps.onSelectAssets([drag.id]);\n        }\n        dragState.current = null;\n        preview(null);\n        document.body.style.cursor = \"\";\n      }\n    };\n\n    window.addEventListener(\"pointermove\", handlePointerMove);\n    window.addEventListener(\"pointerup\", handlePointerUp);\n    window.addEventListener(\"pointercancel\", handlePointerUp);\n\n    return () => {\n      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);\n      document.body.style.cursor = \"\";\n      window.removeEventListener(\"pointermove\", handlePointerMove);\n      window.removeEventListener(\"pointerup\", handlePointerUp);\n      window.removeEventListener(\"pointercancel\", handlePointerUp);\n    };\n  }, []);\n\n  const handleContainerPointerMove = useCallback(\n    (e: React.PointerEvent<HTMLDivElement>) => {\n      if (marqueeState.current) {\n        marqueeState.current.rect = cellRectFromCorners(\n          marqueeState.current.start,\n          fromScreenPoint(e.clientX, e.clientY),\n          props.width,\n          props.depth,\n        );\n        drawCellSelection(marqueeState.current.rect);\n        return;\n      }\n      if (!panState.current.isPanning) return;\n      viewStateRef.current.offset = {\n        x: e.clientX - panState.current.start.x,\n        y: e.clientY - panState.current.start.y,\n      };\n      gsap.set(viewGroupRef.current, {\n        attr: {\n          transform: `translate(${viewStateRef.current.offset.x}, ${viewStateRef.current.offset.y}) scale(${viewStateRef.current.zoom})`,\n        },\n      });\n      props.onViewChange?.({ ...viewStateRef.current });\n    },\n    [fromScreenPoint, drawCellSelection, props, viewStateRef],\n  );\n\n  const handleContainerPointerLeave = useCallback(() => {\n    if (panState.current.isPanning) {\n      panState.current.isPanning = false;\n      if (containerRef.current) containerRef.current.style.cursor = \"\";\n    }\n  }, []);\n\n  const handlePanPointerDown = useCallback(\n    (e: React.PointerEvent<HTMLDivElement>) => {\n      if ((e.target as HTMLElement).closest(\".draggable-panel, .interactive-grid-element\")) return;\n\n      // Shift-drag on the canvas selects a block of cells.\n      if (e.shiftKey) {\n        const start = fromScreenPoint(e.clientX, e.clientY);\n        marqueeState.current = {\n          start,\n          rect: cellRectFromCorners(start, start, props.width, props.depth),\n        };\n        drawCellSelection(marqueeState.current.rect);\n        e.currentTarget.setPointerCapture?.(e.pointerId);\n        return;\n      }\n\n      panState.current = {\n        isPanning: true,\n        start: {\n          x: e.clientX - viewStateRef.current.offset.x,\n          y: e.clientY - viewStateRef.current.offset.y,\n        },\n      };\n      if (containerRef.current) containerRef.current.style.cursor = \"grabbing\";\n      props.onSelectAssets([]);\n      props.onCellSelect(null);\n    },\n    [fromScreenPoint, drawCellSelection, props, viewStateRef],\n  );\n\n  const handlePanPointerUp = useCallback(() => {\n    if (marqueeState.current) {\n      props.onCellSelect(marqueeState.current.rect);\n      marqueeState.current = null;\n      return;\n    }\n    panState.current.isPanning = false;\n    if (containerRef.current) containerRef.current.style.cursor = \"\";\n  }, [props]);\n\n  const dropCell = useCallback(\n    (e: React.DragEvent<HTMLDivElement>) => {\n      const point = fromScreenPoint(e.clientX, e.clientY);\n      return { x: Math.floor(point.x), y: Math.floor(point.y) };\n    },\n    [fromScreenPoint],\n  );\n\n  const handleDragOver = useCallback(\n    (e: React.DragEvent<HTMLDivElement>) => {\n      if (!e.dataTransfer.types.includes(\"Files\")) return;\n      e.preventDefault();\n      e.dataTransfer.dropEffect = \"copy\";\n      const cell = dropCell(e);\n      const selection = props.cellSelection;\n      const insideSelection =\n        selection &&\n        cell.x >= selection.x &&\n        cell.x < selection.x + selection.width &&\n        cell.y >= selection.y &&\n        cell.y < selection.y + selection.depth;\n      showPreview(\n        insideSelection ? selection : cellRectFromCorners(cell, cell, props.width, props.depth),\n      );\n    },\n    [dropCell, props.cellSelection, props.width, props.depth, showPreview],\n  );\n\n  const handleDrop = useCallback(\n    (e: React.DragEvent<HTMLDivElement>) => {\n      e.preventDefault();\n      showPreview(null);\n      const files = Array.from(e.dataTransfer.files);\n      if (files.length) props.onDropFiles(files, dropCell(e));\n    },\n    [dropCell, props, showPreview],\n  );\n\n  const onViewChange = props.onViewChange;\n  const handleWheel = useCallback(\n    (e: React.WheelEvent<HTMLDivElement>) => {\n      e.preventDefault();\n      const rect = containerRef.current!.getBoundingClientRect();\n      const activeView = viewStateRef.current;\n      const pointerX = e.clientX - rect.left;\n      const pointerY = e.clientY - rect.top;\n\n      const nextView = zoomAtPointer(\n        activeView,\n        { x: pointerX, y: pointerY },\n        e.deltaY < 0 ? \"in\" : \"out\",\n      );\n      viewStateRef.current = nextView;\n\n      gsap.to(viewGroupRef.current, {\n        duration: 0.1,\n        ease: \"power2.out\",\n        overwrite: \"auto\",\n        attr: {\n          transform: `translate(${nextView.offset.x}, ${nextView.offset.y}) scale(${nextView.zoom})`,\n        },\n      });\n\n      onViewChange?.({ ...viewStateRef.current });\n    },\n    [onViewChange, viewStateRef],\n  );\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative h-full w-full cursor-grab touch-none overflow-hidden\"\n      onPointerDown={handlePanPointerDown}\n      onPointerMove={handleContainerPointerMove}\n      onPointerUp={handlePanPointerUp}\n      onPointerCancel={handlePanPointerUp}\n      onPointerLeave={handleContainerPointerLeave}\n      onWheel={handleWheel}\n      onDragOver={handleDragOver}\n      onDragLeave={() => showPreview(null)}\n      onDrop={handleDrop}\n    >\n      <svg\n        ref={internalSvgRef}\n        width=\"100%\"\n        height=\"100%\"\n        style={{ backgroundColor: props.backgroundColor }}\n        aria-label=\"Interactive isometric grid canvas\"\n      >\n        <title>Interactive isometric grid canvas</title>\n        <g ref={viewGroupRef} transform=\"translate(0, 0) scale(1)\">\n          <g ref={groupRef} transform=\"translate(0, 0)\">\n            <g\n              ref={bgGridGroupRef}\n              strokeLinecap=\"round\"\n              strokeLinejoin=\"round\"\n              fill=\"none\"\n              vectorEffect=\"non-scaling-stroke\"\n            >\n              <path key=\"bg-y-lines\" />\n              <path key=\"bg-x-lines\" />\n            </g>\n            <g ref={fillGroupRef} strokeWidth=\"0.5\">\n              <path key=\"fill-cells\" />\n            </g>\n            <g\n              ref={mainGridLinesGroupRef}\n              strokeLinecap=\"round\"\n              strokeLinejoin=\"round\"\n              fill=\"none\"\n              vectorEffect=\"non-scaling-stroke\"\n            >\n              <path key=\"main-y-lines\" />\n              <path key=\"main-x-lines\" />\n            </g>\n\n            <g\n              id=\"selection-highlight-group\"\n              ref={selectionHighlightGroupRef}\n              style={{ pointerEvents: \"none\" }}\n            >\n              <path\n                style={{ visibility: \"hidden\" }}\n                fill=\"none\"\n                stroke=\"#6366f1\"\n                strokeWidth={3 / viewStateRef.current.zoom}\n                strokeDasharray={`${6 / viewStateRef.current.zoom}`}\n                vectorEffect=\"non-scaling-stroke\"\n              />\n              <path\n                data-testid=\"cell-selection\"\n                style={{ visibility: \"hidden\" }}\n                fill=\"#6366f1\"\n                fillOpacity={0.12}\n                stroke=\"#818cf8\"\n                strokeWidth={1.5}\n                strokeDasharray=\"5 3\"\n                vectorEffect=\"non-scaling-stroke\"\n              />\n            </g>\n\n            {/* Assets Group */}\n            <g id=\"assets-group\">\n              {sortedAssets.map((asset) => {\n                const gap = props.gridGap || 0;\n                const sizeX = cellSpanWithGap(asset.width, gap);\n                const sizeY = cellSpanWithGap(asset.depth, gap);\n                const PIXEL_SCALE = 1000;\n                const imgWUnscaled = sizeX * PIXEL_SCALE;\n                const imgHUnscaled = sizeY * PIXEL_SCALE;\n                const rx = (asset.borderRadius || 0) * (Math.min(imgWUnscaled, imgHUnscaled) / 100);\n\n                const rot = asset.rotation || 0;\n                const isRotVertical = rot === 90 || rot === 270;\n                const imgW = (isRotVertical ? sizeY : sizeX) * PIXEL_SCALE;\n                const imgH = (isRotVertical ? sizeX : sizeY) * PIXEL_SCALE;\n\n                let innerTransform = \"\";\n                if (rot !== 0) {\n                  const dx = imgWUnscaled / 2 - imgW / 2;\n                  const dy = imgHUnscaled / 2 - imgH / 2;\n                  innerTransform = `translate(${dx}, ${dy}) rotate(${rot}, ${imgW / 2}, ${imgH / 2})`;\n                }\n\n                const strokeStyle = getStrokeStyle(props.lineStyle, props.lineThickness || 1);\n\n                return (\n                  <g\n                    key={asset.id}\n                    data-id={asset.id}\n                    className=\"interactive-grid-element\"\n                    data-selected={props.selectedAssetIds.includes(asset.id) || undefined}\n                    onPointerDown={(e) => {\n                      e.stopPropagation();\n                      handleAssetPointerDown(asset.id, e);\n                    }}\n                    style={{ cursor: \"grab\" }}\n                  >\n                    <defs>\n                      <clipPath id={`clip-${asset.id}`}>\n                        <rect\n                          x=\"0\"\n                          y=\"0\"\n                          width={imgWUnscaled}\n                          height={imgHUnscaled}\n                          rx={rx}\n                          ry={rx}\n                        />\n                      </clipPath>\n                    </defs>\n\n                    <g data-matrix-id={asset.id}>\n                      {rx > 0 && (\n                        <rect\n                          x=\"0\"\n                          y=\"0\"\n                          width={imgWUnscaled}\n                          height={imgHUnscaled}\n                          fill={props.backgroundColor}\n                          stroke=\"none\"\n                        />\n                      )}\n\n                      <g clipPath={`url(#clip-${asset.id})`}>\n                        {(props.fillEnabled ?? true) && (\n                          <rect\n                            x=\"0\"\n                            y=\"0\"\n                            width={imgWUnscaled}\n                            height={imgHUnscaled}\n                            fill={props.fillColor}\n                            style={{ opacity: props.fillOpacity ?? 1 }}\n                            stroke=\"none\"\n                          />\n                        )}\n                        <rect\n                          x=\"0\"\n                          y=\"0\"\n                          width={imgWUnscaled}\n                          height={imgHUnscaled}\n                          fill=\"none\"\n                          stroke={props.lineColor}\n                          strokeWidth={props.lineThickness || 1}\n                          strokeDasharray={strokeStyle.dasharray}\n                          vectorEffect=\"non-scaling-stroke\"\n                          style={{ opacity: props.lineOpacity ?? 1 }}\n                        />\n\n                        <g transform={innerTransform}>\n                          {asset.type === \"image\" ? (\n                            <image\n                              href={asset.src}\n                              width={imgW}\n                              height={imgH}\n                              preserveAspectRatio={\n                                asset.objectFit === \"contain\" ? \"xMidYMid meet\" : \"xMidYMid slice\"\n                              }\n                              style={{ pointerEvents: \"none\" }}\n                            />\n                          ) : (\n                            <foreignObject\n                              width={imgW}\n                              height={imgH}\n                              style={{ pointerEvents: \"none\" }}\n                            >\n                              <video\n                                src={asset.src}\n                                autoPlay\n                                loop\n                                muted\n                                playsInline\n                                style={{\n                                  width: \"100%\",\n                                  height: \"100%\",\n                                  objectFit: asset.objectFit === \"contain\" ? \"contain\" : \"cover\",\n                                  pointerEvents: \"none\",\n                                }}\n                              />\n                            </foreignObject>\n                          )}\n                        </g>\n                      </g>\n\n                      {/* Invisible interaction layer matching cell boundaries exactly */}\n                      <rect\n                        x=\"0\"\n                        y=\"0\"\n                        width={imgWUnscaled}\n                        height={imgHUnscaled}\n                        rx={rx}\n                        ry={rx}\n                        fill=\"transparent\"\n                        style={{ pointerEvents: \"all\" }}\n                      />\n                    </g>\n                  </g>\n                );\n              })}\n            </g>\n            <g id=\"preview-group\" ref={previewGroupRef} style={{ pointerEvents: \"none\" }}>\n              <path style={{ visibility: \"hidden\" }} />\n              <path style={{ visibility: \"hidden\" }} />\n            </g>\n          </g>\n        </g>\n      </svg>\n    </div>\n  );\n})",
+            "symbol": "forwardRef<SVGSVGElement, IsometricGridProps>((props, ref) => {\n  const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });\n  const containerRef = useRef<HTMLDivElement>(null);\n  const internalSvgRef = useRef<SVGSVGElement>(null);\n  useEffect(() => {\n    if (typeof ref === \"function\") {\n      ref(internalSvgRef.current);\n    } else if (ref) {\n      ref.current = internalSvgRef.current;\n    }\n  }, [ref, containerSize.width, containerSize.height]);\n\n  // Internal view state if external is not provided\n  const internalViewStateRef = useRef<ViewState>({ offset: { x: 0, y: 0 }, zoom: 1 });\n  const viewStateRef = props.viewStateRefExternal || internalViewStateRef;\n\n  const panState = useRef({ isPanning: false, start: { x: 0, y: 0 } });\n\n  const dragState = useRef<{\n    id: string;\n    ids: string[];\n    startAssets: GridParams[\"assets\"];\n    startPointer: { x: number; y: number };\n    movedAssets: GridParams[\"assets\"];\n    moved: boolean;\n  } | null>(null);\n  const marqueeState = useRef<{ start: { x: number; y: number }; rect: CellRect } | null>(null);\n\n  const groupRef = useRef<SVGGElement>(null);\n  const viewGroupRef = useRef<SVGGElement>(null);\n  const previewGroupRef = useRef<SVGGElement>(null);\n  const bgGridGroupRef = useRef<SVGGElement>(null);\n  const mainGridLinesGroupRef = useRef<SVGGElement>(null);\n  const fillGroupRef = useRef<SVGGElement>(null);\n  const selectionHighlightGroupRef = useRef<SVGGElement>(null);\n\n  // One camera serves both projections: 2D is the iso camera tweened to a straight-down view.\n  const cameraTarget = cameraForView(\n    props.viewMode,\n    props.gridRotation || 0,\n    props.projectionAngle || 50,\n  );\n  const [camera, setCamera] = useState(cameraTarget);\n  const cameraProxy = useRef({ ...cameraTarget });\n\n  useEffect(() => {\n    const tween = gsap.to(cameraProxy.current, {\n      rot: nearestAngle(cameraProxy.current.rot, cameraTarget.rot),\n      proj: cameraTarget.proj,\n      duration: prefersReducedMotion() ? 0 : ANIM_DURATION,\n      ease: ANIM_EASE,\n      onUpdate: () => setCamera({ ...cameraProxy.current }),\n    });\n    return () => {\n      tween.kill();\n    };\n  }, [cameraTarget.rot, cameraTarget.proj]);\n\n  useEffect(() => {\n    const container = containerRef.current;\n    if (!container) return;\n    const resizeObserver = new ResizeObserver((entries) => {\n      const entry = entries[0];\n      if (entry) {\n        setContainerSize({ width: entry.contentRect.width, height: entry.contentRect.height });\n      }\n    });\n    resizeObserver.observe(container);\n    return () => resizeObserver.disconnect();\n  }, []);\n\n  const layoutSignature = assetLayoutSignature(props.assets || []);\n  const projection = useMemo(\n    () =>\n      createGridProjection({\n        width: props.width,\n        depth: props.depth,\n        padding: props.padding,\n        gridGap: props.gridGap || 0,\n        assets: layoutAssetsFromSignature(layoutSignature),\n        containerSize,\n        insets: props.fitInsets,\n        camera,\n      }),\n    [\n      props.width,\n      props.depth,\n      props.padding,\n      props.gridGap,\n      layoutSignature,\n      containerSize,\n      props.fitInsets,\n      camera,\n    ],\n  );\n  const sortedAssets = useMemo(() => sortAssetsForPaint(props.assets || []), [props.assets]);\n\n  const fromScreenPoint = useCallback(\n    (screenX: number, screenY: number) => {\n      const svg = internalSvgRef.current;\n      const groupCtm = groupRef.current?.getScreenCTM();\n      if (!svg || !groupCtm) return { x: 0, y: 0 };\n\n      const point = svg.createSVGPoint();\n      point.x = screenX;\n      point.y = screenY;\n\n      const isoPoint = point.matrixTransform(groupCtm.inverse());\n      return projection.fromIsoPoint(isoPoint.x, isoPoint.y);\n    },\n    [projection],\n  );\n\n  useEffect(() => {\n    if (!viewGroupRef.current) return;\n    const offset = viewStateRef.current.offset;\n    const zoom = props.zoom ?? 1;\n    gsap.killTweensOf(viewGroupRef.current);\n    gsap.set(viewGroupRef.current, {\n      attr: { transform: `translate(${offset.x}, ${offset.y}) scale(${zoom})` },\n    });\n  }, [props.zoom, viewStateRef]);\n\n  useEffect(() => {\n    if (!groupRef.current) return;\n    gsap.killTweensOf(groupRef.current);\n    gsap.set(groupRef.current, {\n      attr: { transform: `translate(${projection.translateX}, ${projection.translateY})` },\n    });\n    gsap.to(internalSvgRef.current, {\n      backgroundColor: props.backgroundColor,\n      duration: ANIM_DURATION,\n      ease: ANIM_EASE,\n    });\n  }, [projection.translateX, projection.translateY, props.backgroundColor]);\n\n  useEffect(() => {\n    if (!bgGridGroupRef.current) return;\n    const { backgroundGrid, lineColor, lineThickness, lineStyle = \"solid\" } = props;\n    const strokeStyle = getStrokeStyle(lineStyle, lineThickness);\n\n    gsap.to(bgGridGroupRef.current, {\n      opacity: (props.lineOpacity ?? 1) * (backgroundGrid.enabled ? backgroundGrid.opacity : 0),\n      duration: ANIM_DURATION,\n      ease: ANIM_EASE,\n    });\n    gsap.set(bgGridGroupRef.current, {\n      attr: {\n        stroke: lineColor,\n        \"stroke-width\": lineThickness,\n        \"stroke-dasharray\": strokeStyle.dasharray,\n        \"stroke-linecap\": strokeStyle.linecap,\n      },\n    });\n  }, [\n    props.backgroundGrid,\n    props.lineColor,\n    props.lineThickness,\n    props.lineStyle,\n    props.lineOpacity,\n  ]);\n\n  useEffect(() => {\n    if (!bgGridGroupRef.current?.children) return;\n    const { width, depth, gridGap } = props;\n    const extension = props.backgroundGrid.extension;\n    const paths = buildBackgroundGridPaths({\n      width,\n      depth,\n      extension,\n      gridGap: gridGap || 0,\n      projection,\n    });\n\n    if (bgGridGroupRef.current.children[0])\n      gsap.set(bgGridGroupRef.current.children[0], { attr: { d: paths.primary } });\n    if (bgGridGroupRef.current.children[1])\n      gsap.set(bgGridGroupRef.current.children[1], { attr: { d: paths.secondary } });\n  }, [props.backgroundGrid.extension, props.width, props.depth, props.gridGap, projection]);\n\n  useEffect(() => {\n    if (!fillGroupRef.current) return;\n    const { fillColor, fillEnabled, fillOpacity } = props;\n\n    gsap.to(fillGroupRef.current, {\n      opacity: (fillEnabled ?? true) ? (fillOpacity ?? 1) : 0,\n      duration: ANIM_DURATION,\n      ease: ANIM_EASE,\n    });\n    gsap.set(fillGroupRef.current, { attr: { fill: fillColor, stroke: fillColor } });\n  }, [props.fillColor, props.fillEnabled, props.fillOpacity]);\n\n  useEffect(() => {\n    if (!fillGroupRef.current?.children) return;\n    const { width, depth, gridGap } = props;\n    const fillPathData = buildFillPath({ width, depth, gridGap: gridGap || 0, projection });\n    const fillPath = fillGroupRef.current.children[0];\n    if (fillPath) gsap.set(fillPath, { attr: { d: fillPathData } });\n  }, [props.width, props.depth, props.gridGap, projection]);\n\n  useEffect(() => {\n    if (!mainGridLinesGroupRef.current) return;\n    const { lineColor, lineThickness, lineStyle = \"solid\" } = props;\n    const strokeStyle = getStrokeStyle(lineStyle, lineThickness);\n\n    gsap.to(mainGridLinesGroupRef.current, {\n      opacity: props.lineOpacity ?? 1,\n      duration: ANIM_DURATION,\n      ease: ANIM_EASE,\n    });\n    gsap.set(mainGridLinesGroupRef.current, {\n      attr: {\n        stroke: lineColor,\n        \"stroke-width\": lineThickness,\n        \"stroke-dasharray\": strokeStyle.dasharray,\n        \"stroke-linecap\": strokeStyle.linecap,\n      },\n    });\n  }, [props.lineColor, props.lineOpacity, props.lineThickness, props.lineStyle]);\n\n  useEffect(() => {\n    if (!mainGridLinesGroupRef.current?.children) return;\n    const { width, depth, gridGap } = props;\n    const paths = buildMainGridLinePaths({ width, depth, gridGap: gridGap || 0, projection });\n\n    if (mainGridLinesGroupRef.current.children[0])\n      gsap.set(mainGridLinesGroupRef.current.children[0], { attr: { d: paths.primary } });\n    if (mainGridLinesGroupRef.current.children[1])\n      gsap.set(mainGridLinesGroupRef.current.children[1], { attr: { d: paths.secondary } });\n  }, [props.width, props.depth, props.gridGap, projection]);\n\n  const cellRectPath = useCallback(\n    (rect: CellRect) => {\n      const gap = props.gridGap || 0;\n      return polygonPath(\n        projection.getCellPoints(\n          rect.x,\n          rect.y,\n          cellSpanWithGap(rect.width, gap),\n          cellSpanWithGap(rect.depth, gap),\n        ),\n      );\n    },\n    [projection, props.gridGap],\n  );\n\n  useEffect(() => {\n    const highlightEl = selectionHighlightGroupRef.current?.children[0];\n    if (!highlightEl) return;\n    const selected = new Set(props.selectedAssetIds);\n    const pathD = (props.assets || [])\n      .filter((asset) => selected.has(asset.id))\n      .map((asset) => cellRectPath(asset))\n      .join(\" \");\n\n    if (pathD) {\n      gsap.to(highlightEl, { autoAlpha: 1, duration: ANIM_DURATION, ease: ANIM_EASE });\n      gsap.set(highlightEl, { attr: { d: pathD } });\n    } else {\n      gsap.to(highlightEl, { autoAlpha: 0, duration: 0.1 });\n    }\n  }, [props.assets, props.selectedAssetIds, cellRectPath]);\n\n  const drawCellSelection = useCallback(\n    (rect: CellRect | null) => {\n      const cellEl = selectionHighlightGroupRef.current?.children[1];\n      if (!cellEl) return;\n      gsap.set(\n        cellEl,\n        rect\n          ? { visibility: \"visible\", attr: { d: cellRectPath(rect) } }\n          : { visibility: \"hidden\" },\n      );\n    },\n    [cellRectPath],\n  );\n\n  useEffect(() => {\n    if (!marqueeState.current) drawCellSelection(props.cellSelection);\n  }, [props.cellSelection, drawCellSelection]);\n\n  useEffect(() => {\n    if (dragState.current) return;\n    const gap = props.gridGap || 0;\n    const matrix = projection.getAssetMatrix();\n\n    (props.assets || []).forEach((asset) => {\n      const startPos = projection.toIso(asset.x * (1 + gap), asset.y * (1 + gap));\n\n      const elWrap = internalSvgRef.current?.querySelector(`g[data-id=\"${asset.id}\"]`);\n      if (elWrap) {\n        gsap.set(elWrap, { attr: { transform: `translate(${startPos.x}, ${startPos.y})` } });\n      }\n\n      const elMatrix = internalSvgRef.current?.querySelector(`g[data-matrix-id=\"${asset.id}\"]`);\n      if (elMatrix) {\n        gsap.set(elMatrix, {\n          attr: { transform: `matrix(${matrix.a}, ${matrix.b}, ${matrix.c}, ${matrix.d}, 0, 0)` },\n        });\n      }\n    });\n  }, [props.assets, props.gridGap, projection]);\n\n  const handleAssetPointerDown = (id: string, e: React.PointerEvent) => {\n    const selected = props.selectedAssetIds;\n    if (e.shiftKey || e.ctrlKey || e.metaKey) {\n      props.onSelectAssets(\n        selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id],\n      );\n      return;\n    }\n    const ids = selected.includes(id) ? selected : [id];\n    if (!selected.includes(id)) {\n      props.onSelectAssets(ids);\n      props.onCellSelect(null);\n    }\n\n    // No snapshot here: the drag commits once on release, so a plain click adds no history step.\n    const assets = props.assets || [];\n    dragState.current = {\n      id,\n      ids,\n      startAssets: assets,\n      startPointer: fromScreenPoint(e.clientX, e.clientY),\n      movedAssets: assets,\n      moved: false,\n    };\n    document.body.style.cursor = \"grabbing\";\n  };\n\n  const showPreview = useCallback(\n    (rect: CellRect | null) => {\n      const [cellPreview, guidePreview] = Array.from(previewGroupRef.current?.children ?? []);\n      if (!cellPreview || !guidePreview) return;\n      if (!rect) {\n        gsap.set([cellPreview, guidePreview], { visibility: \"hidden\" });\n        return;\n      }\n      const zoom = viewStateRef.current.zoom;\n      gsap.set(cellPreview, {\n        visibility: \"visible\",\n        attr: {\n          d: cellRectPath(rect),\n          fill: \"none\",\n          stroke: \"#a1a1aa\",\n          \"stroke-dasharray\": \"4\",\n          \"stroke-width\": 1.5 / zoom,\n        },\n      });\n      gsap.set(guidePreview, {\n        visibility: \"visible\",\n        attr: {\n          d: buildPreviewGuidePath({\n            targetX: rect.x,\n            targetY: rect.y,\n            targetWidth: rect.width,\n            targetDepth: rect.depth,\n            gridWidth: props.width,\n            gridDepth: props.depth,\n            gridGap: props.gridGap || 0,\n            projection,\n          }),\n          stroke: \"#ec4899\",\n          \"stroke-dasharray\": \"4\",\n          \"stroke-width\": 1 / zoom,\n          fill: \"none\",\n          opacity: 0.5,\n        },\n      });\n    },\n    [cellRectPath, projection, props.width, props.depth, props.gridGap, viewStateRef],\n  );\n\n  const interactionRef = useRef({ fromScreenPoint, projection, props, showPreview });\n  interactionRef.current = { fromScreenPoint, projection, props, showPreview };\n\n  useEffect(() => {\n    let pendingEvent: PointerEvent | null = null;\n    let animationFrame: number | null = null;\n\n    const applyPointerMove = (e: PointerEvent) => {\n      const drag = dragState.current;\n      if (!drag) return;\n      const {\n        fromScreenPoint: screenToGrid,\n        projection: activeProjection,\n        props: activeProps,\n        showPreview: preview,\n      } = interactionRef.current;\n\n      // Whole-cell snap: the group moves by the rounded pointer delta, clamped to the grid.\n      const pointer = screenToGrid(e.clientX, e.clientY);\n      drag.movedAssets = moveAssetsBy(\n        drag.startAssets,\n        drag.ids,\n        pointer.x - drag.startPointer.x,\n        pointer.y - drag.startPointer.y,\n        activeProps.width,\n        activeProps.depth,\n      );\n      drag.moved = drag.movedAssets.some((asset, index) => asset !== drag.startAssets[index]);\n\n      const gap = activeProps.gridGap || 0;\n      const ids = new Set(drag.ids);\n      for (const asset of drag.movedAssets) {\n        if (!ids.has(asset.id)) continue;\n        const element = internalSvgRef.current?.querySelector(`g[data-id=\"${asset.id}\"]`);\n        const startPos = activeProjection.toIso(asset.x * (1 + gap), asset.y * (1 + gap));\n        if (element) {\n          gsap.set(element, { attr: { transform: `translate(${startPos.x}, ${startPos.y})` } });\n        }\n        if (asset.id === drag.id) preview(asset);\n      }\n    };\n\n    const handlePointerMove = (event: PointerEvent) => {\n      if (!dragState.current) return;\n      pendingEvent = event;\n      if (animationFrame !== null) return;\n      animationFrame = window.requestAnimationFrame(() => {\n        animationFrame = null;\n        if (pendingEvent) applyPointerMove(pendingEvent);\n        pendingEvent = null;\n      });\n    };\n\n    const handlePointerUp = () => {\n      if (animationFrame !== null) {\n        window.cancelAnimationFrame(animationFrame);\n        animationFrame = null;\n      }\n      if (pendingEvent) applyPointerMove(pendingEvent);\n      pendingEvent = null;\n\n      const drag = dragState.current;\n      if (drag) {\n        const { props: activeProps, showPreview: preview } = interactionRef.current;\n        if (drag.moved) {\n          const commit = activeProps.onParamsChangeComplete ?? activeProps.onParamsChange;\n          commit({ assets: drag.movedAssets });\n        } else if (drag.ids.length > 1) {\n          activeProps.onSelectAssets([drag.id]);\n        }\n        dragState.current = null;\n        preview(null);\n        document.body.style.cursor = \"\";\n      }\n    };\n\n    window.addEventListener(\"pointermove\", handlePointerMove);\n    window.addEventListener(\"pointerup\", handlePointerUp);\n    window.addEventListener(\"pointercancel\", handlePointerUp);\n\n    return () => {\n      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);\n      document.body.style.cursor = \"\";\n      window.removeEventListener(\"pointermove\", handlePointerMove);\n      window.removeEventListener(\"pointerup\", handlePointerUp);\n      window.removeEventListener(\"pointercancel\", handlePointerUp);\n    };\n  }, []);\n\n  const handleContainerPointerMove = useCallback(\n    (e: React.PointerEvent<HTMLDivElement>) => {\n      if (marqueeState.current) {\n        marqueeState.current.rect = cellRectFromCorners(\n          marqueeState.current.start,\n          fromScreenPoint(e.clientX, e.clientY),\n          props.width,\n          props.depth,\n        );\n        drawCellSelection(marqueeState.current.rect);\n        return;\n      }\n      if (!panState.current.isPanning) return;\n      viewStateRef.current.offset = {\n        x: e.clientX - panState.current.start.x,\n        y: e.clientY - panState.current.start.y,\n      };\n      gsap.set(viewGroupRef.current, {\n        attr: {\n          transform: `translate(${viewStateRef.current.offset.x}, ${viewStateRef.current.offset.y}) scale(${viewStateRef.current.zoom})`,\n        },\n      });\n      props.onViewChange?.({ ...viewStateRef.current });\n    },\n    [fromScreenPoint, drawCellSelection, props, viewStateRef],\n  );\n\n  const handleContainerPointerLeave = useCallback(() => {\n    if (panState.current.isPanning) {\n      panState.current.isPanning = false;\n      if (containerRef.current) containerRef.current.style.cursor = \"\";\n    }\n  }, []);\n\n  const handlePanPointerDown = useCallback(\n    (e: React.PointerEvent<HTMLDivElement>) => {\n      if ((e.target as HTMLElement).closest(\".draggable-panel, .interactive-grid-element\")) return;\n\n      // Shift-drag on the canvas selects a block of cells.\n      if (e.shiftKey) {\n        const start = fromScreenPoint(e.clientX, e.clientY);\n        marqueeState.current = {\n          start,\n          rect: cellRectFromCorners(start, start, props.width, props.depth),\n        };\n        drawCellSelection(marqueeState.current.rect);\n        e.currentTarget.setPointerCapture?.(e.pointerId);\n        return;\n      }\n\n      panState.current = {\n        isPanning: true,\n        start: {\n          x: e.clientX - viewStateRef.current.offset.x,\n          y: e.clientY - viewStateRef.current.offset.y,\n        },\n      };\n      if (containerRef.current) containerRef.current.style.cursor = \"grabbing\";\n      props.onSelectAssets([]);\n      props.onCellSelect(null);\n    },\n    [fromScreenPoint, drawCellSelection, props, viewStateRef],\n  );\n\n  const handlePanPointerUp = useCallback(() => {\n    if (marqueeState.current) {\n      props.onCellSelect(marqueeState.current.rect);\n      marqueeState.current = null;\n      return;\n    }\n    panState.current.isPanning = false;\n    if (containerRef.current) containerRef.current.style.cursor = \"\";\n  }, [props]);\n\n  const dropCell = useCallback(\n    (e: React.DragEvent<HTMLDivElement>) => {\n      const point = fromScreenPoint(e.clientX, e.clientY);\n      return { x: Math.floor(point.x), y: Math.floor(point.y) };\n    },\n    [fromScreenPoint],\n  );\n\n  const handleDragOver = useCallback(\n    (e: React.DragEvent<HTMLDivElement>) => {\n      if (!e.dataTransfer.types.includes(\"Files\")) return;\n      e.preventDefault();\n      e.dataTransfer.dropEffect = \"copy\";\n      const cell = dropCell(e);\n      const selection = props.cellSelection;\n      const insideSelection =\n        selection &&\n        cell.x >= selection.x &&\n        cell.x < selection.x + selection.width &&\n        cell.y >= selection.y &&\n        cell.y < selection.y + selection.depth;\n      showPreview(\n        insideSelection ? selection : cellRectFromCorners(cell, cell, props.width, props.depth),\n      );\n    },\n    [dropCell, props.cellSelection, props.width, props.depth, showPreview],\n  );\n\n  const handleDrop = useCallback(\n    (e: React.DragEvent<HTMLDivElement>) => {\n      e.preventDefault();\n      showPreview(null);\n      const files = Array.from(e.dataTransfer.files);\n      if (files.length) props.onDropFiles(files, dropCell(e));\n    },\n    [dropCell, props, showPreview],\n  );\n\n  const onViewChange = props.onViewChange;\n  const handleWheel = useCallback(\n    (e: React.WheelEvent<HTMLDivElement>) => {\n      e.preventDefault();\n      const rect = containerRef.current!.getBoundingClientRect();\n      const activeView = viewStateRef.current;\n      const pointerX = e.clientX - rect.left;\n      const pointerY = e.clientY - rect.top;\n\n      const nextView = zoomAtPointer(\n        activeView,\n        { x: pointerX, y: pointerY },\n        e.deltaY < 0 ? \"in\" : \"out\",\n      );\n      viewStateRef.current = nextView;\n\n      gsap.to(viewGroupRef.current, {\n        duration: 0.1,\n        ease: \"power2.out\",\n        overwrite: \"auto\",\n        attr: {\n          transform: `translate(${nextView.offset.x}, ${nextView.offset.y}) scale(${nextView.zoom})`,\n        },\n      });\n\n      onViewChange?.({ ...viewStateRef.current });\n    },\n    [onViewChange, viewStateRef],\n  );\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative h-full w-full cursor-grab touch-none overflow-hidden\"\n      onPointerDown={handlePanPointerDown}\n      onPointerMove={handleContainerPointerMove}\n      onPointerUp={handlePanPointerUp}\n      onPointerCancel={handlePanPointerUp}\n      onPointerLeave={handleContainerPointerLeave}\n      onWheel={handleWheel}\n      onDragOver={handleDragOver}\n      onDragLeave={() => showPreview(null)}\n      onDrop={handleDrop}\n    >\n      <svg\n        ref={internalSvgRef}\n        width=\"100%\"\n        height=\"100%\"\n        style={{ backgroundColor: props.backgroundColor }}\n        aria-label=\"Interactive isometric grid canvas\"\n      >\n        <title>Interactive isometric grid canvas</title>\n        <g ref={viewGroupRef} transform=\"translate(0, 0) scale(1)\">\n          <g ref={groupRef} transform=\"translate(0, 0)\">\n            <g\n              ref={bgGridGroupRef}\n              strokeLinecap=\"round\"\n              strokeLinejoin=\"round\"\n              fill=\"none\"\n              vectorEffect=\"non-scaling-stroke\"\n            >\n              <path key=\"bg-y-lines\" />\n              <path key=\"bg-x-lines\" />\n            </g>\n            <g ref={fillGroupRef} strokeWidth=\"0.5\">\n              <path key=\"fill-cells\" />\n            </g>\n            <g\n              ref={mainGridLinesGroupRef}\n              strokeLinecap=\"round\"\n              strokeLinejoin=\"round\"\n              fill=\"none\"\n              vectorEffect=\"non-scaling-stroke\"\n            >\n              <path key=\"main-y-lines\" />\n              <path key=\"main-x-lines\" />\n            </g>\n\n            <g\n              id=\"selection-highlight-group\"\n              ref={selectionHighlightGroupRef}\n              style={{ pointerEvents: \"none\" }}\n            >\n              <path\n                style={{ visibility: \"hidden\" }}\n                fill=\"none\"\n                stroke=\"#6366f1\"\n                strokeWidth={3 / viewStateRef.current.zoom}\n                strokeDasharray={`${6 / viewStateRef.current.zoom}`}\n                vectorEffect=\"non-scaling-stroke\"\n              />\n              <path\n                data-testid=\"cell-selection\"\n                style={{ visibility: \"hidden\" }}\n                fill=\"#6366f1\"\n                fillOpacity={0.12}\n                stroke=\"#818cf8\"\n                strokeWidth={1.5}\n                strokeDasharray=\"5 3\"\n                vectorEffect=\"non-scaling-stroke\"\n              />\n            </g>\n\n            {/* Assets Group */}\n            <g id=\"assets-group\">\n              {sortedAssets.map((asset) => {\n                const gap = props.gridGap || 0;\n                const sizeX = cellSpanWithGap(asset.width, gap);\n                const sizeY = cellSpanWithGap(asset.depth, gap);\n                const PIXEL_SCALE = 1000;\n                const imgWUnscaled = sizeX * PIXEL_SCALE;\n                const imgHUnscaled = sizeY * PIXEL_SCALE;\n                const rx = (asset.borderRadius || 0) * (Math.min(imgWUnscaled, imgHUnscaled) / 100);\n\n                const rot = asset.rotation || 0;\n                const isRotVertical = rot === 90 || rot === 270;\n                const imgW = (isRotVertical ? sizeY : sizeX) * PIXEL_SCALE;\n                const imgH = (isRotVertical ? sizeX : sizeY) * PIXEL_SCALE;\n\n                let innerTransform = \"\";\n                if (rot !== 0) {\n                  const dx = imgWUnscaled / 2 - imgW / 2;\n                  const dy = imgHUnscaled / 2 - imgH / 2;\n                  innerTransform = `translate(${dx}, ${dy}) rotate(${rot}, ${imgW / 2}, ${imgH / 2})`;\n                }\n\n                const strokeStyle = getStrokeStyle(props.lineStyle, props.lineThickness || 1);\n\n                return (\n                  <g\n                    key={asset.id}\n                    data-id={asset.id}\n                    className=\"interactive-grid-element\"\n                    data-selected={props.selectedAssetIds.includes(asset.id) || undefined}\n                    onPointerDown={(e) => {\n                      e.stopPropagation();\n                      handleAssetPointerDown(asset.id, e);\n                    }}\n                    style={{ cursor: \"grab\" }}\n                  >\n                    <defs>\n                      <clipPath id={`clip-${asset.id}`}>\n                        <rect\n                          x=\"0\"\n                          y=\"0\"\n                          width={imgWUnscaled}\n                          height={imgHUnscaled}\n                          rx={rx}\n                          ry={rx}\n                        />\n                      </clipPath>\n                    </defs>\n\n                    <g data-matrix-id={asset.id}>\n                      {rx > 0 && (\n                        <rect\n                          x=\"0\"\n                          y=\"0\"\n                          width={imgWUnscaled}\n                          height={imgHUnscaled}\n                          fill={props.backgroundColor}\n                          stroke=\"none\"\n                        />\n                      )}\n\n                      <g clipPath={`url(#clip-${asset.id})`}>\n                        {(props.fillEnabled ?? true) && (\n                          <rect\n                            x=\"0\"\n                            y=\"0\"\n                            width={imgWUnscaled}\n                            height={imgHUnscaled}\n                            fill={props.fillColor}\n                            style={{ opacity: props.fillOpacity ?? 1 }}\n                            stroke=\"none\"\n                          />\n                        )}\n                        <rect\n                          x=\"0\"\n                          y=\"0\"\n                          width={imgWUnscaled}\n                          height={imgHUnscaled}\n                          fill=\"none\"\n                          stroke={props.lineColor}\n                          strokeWidth={props.lineThickness || 1}\n                          strokeDasharray={strokeStyle.dasharray}\n                          vectorEffect=\"non-scaling-stroke\"\n                          style={{ opacity: props.lineOpacity ?? 1 }}\n                        />\n\n                        <g transform={innerTransform}>\n                          {asset.type === \"image\" ? (\n                            <image\n                              href={asset.src}\n                              width={imgW}\n                              height={imgH}\n                              preserveAspectRatio={\n                                asset.objectFit === \"contain\" ? \"xMidYMid meet\" : \"xMidYMid slice\"\n                              }\n                              style={{ pointerEvents: \"none\" }}\n                            />\n                          ) : (\n                            <foreignObject\n                              width={imgW}\n                              height={imgH}\n                              style={{ pointerEvents: \"none\" }}\n                            >\n                              <video\n                                src={asset.src}\n                                autoPlay\n                                loop\n                                muted\n                                playsInline\n                                style={{\n                                  width: \"100%\",\n                                  height: \"100%\",\n                                  objectFit: asset.objectFit === \"contain\" ? \"contain\" : \"cover\",\n                                  pointerEvents: \"none\",\n                                }}\n                              />\n                            </foreignObject>\n                          )}\n                        </g>\n                      </g>\n\n                      {/* Invisible interaction layer matching cell boundaries exactly */}\n                      <rect\n                        x=\"0\"\n                        y=\"0\"\n                        width={imgWUnscaled}\n                        height={imgHUnscaled}\n                        rx={rx}\n                        ry={rx}\n                        fill=\"transparent\"\n                        style={{ pointerEvents: \"all\" }}\n                      />\n                    </g>\n                  </g>\n                );\n              })}\n            </g>\n            <g id=\"preview-group\" ref={previewGroupRef} style={{ pointerEvents: \"none\" }}>\n              <path style={{ visibility: \"hidden\" }} />\n              <path style={{ visibility: \"hidden\" }} />\n            </g>\n          </g>\n        </g>\n      </svg>\n    </div>\n  );\n})",
             "start_line": 43,
-            "end_line": 865,
+            "end_line": 867,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "external:javascript:react",
             "target_symbol": "forwardRef"
@@ -13830,7 +13900,7 @@
             "start_line": 44,
             "end_line": 44,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "external:javascript:react",
             "target_symbol": "useState"
@@ -13841,7 +13911,7 @@
             "start_line": 45,
             "end_line": 45,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "external:javascript:react",
             "target_symbol": "useRef"
@@ -13865,7 +13935,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "import",
             "resolved_target": "external:javascript:react"
           }
@@ -13888,7 +13958,7 @@
             "start_line": 114,
             "end_line": 114,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/assetLayout.ts",
             "target_symbol": "assetLayoutSignature"
@@ -13899,7 +13969,7 @@
             "start_line": 122,
             "end_line": 122,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/assetLayout.ts",
             "target_symbol": "layoutAssetsFromSignature"
@@ -13907,10 +13977,10 @@
           {
             "path": "components/IsometricGrid.tsx",
             "symbol": "sortAssetsForPaint(props.assets || [])",
-            "start_line": 136,
-            "end_line": 136,
+            "start_line": 138,
+            "end_line": 138,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/assetLayout.ts",
             "target_symbol": "sortAssetsForPaint"
@@ -13934,7 +14004,7 @@
             "start_line": 12,
             "end_line": 20,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "import",
             "resolved_target": "lib/assetLayout.ts"
           }
@@ -13954,10 +14024,10 @@
           {
             "path": "components/IsometricGrid.tsx",
             "symbol": "getStrokeStyle(lineStyle, lineThickness)",
-            "start_line": 180,
-            "end_line": 180,
+            "start_line": 182,
+            "end_line": 182,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/gridPaths.ts",
             "target_symbol": "getStrokeStyle"
@@ -13965,10 +14035,10 @@
           {
             "path": "components/IsometricGrid.tsx",
             "symbol": "buildBackgroundGridPaths({\n      width,\n      depth,\n      extension,\n      gridGap: gridGap || 0,\n      projection,\n    })",
-            "start_line": 207,
-            "end_line": 213,
+            "start_line": 209,
+            "end_line": 215,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/gridPaths.ts",
             "target_symbol": "buildBackgroundGridPaths"
@@ -13976,10 +14046,10 @@
           {
             "path": "components/IsometricGrid.tsx",
             "symbol": "buildFillPath({ width, depth, gridGap: gridGap || 0, projection })",
-            "start_line": 236,
-            "end_line": 236,
+            "start_line": 238,
+            "end_line": 238,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/gridPaths.ts",
             "target_symbol": "buildFillPath"
@@ -14003,7 +14073,7 @@
             "start_line": 4,
             "end_line": 11,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "import",
             "resolved_target": "lib/gridPaths.ts"
           }
@@ -14026,7 +14096,7 @@
             "start_line": 80,
             "end_line": 84,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "cameraForView"
@@ -14037,18 +14107,18 @@
             "start_line": 90,
             "end_line": 90,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "nearestAngle"
           },
           {
             "path": "components/IsometricGrid.tsx",
-            "symbol": "createGridProjection({\n        width: props.width,\n        depth: props.depth,\n        padding: props.padding,\n        gridGap: props.gridGap || 0,\n        assets: layoutAssetsFromSignature(layoutSignature),\n        containerSize,\n        camera,\n      })",
+            "symbol": "createGridProjection({\n        width: props.width,\n        depth: props.depth,\n        padding: props.padding,\n        gridGap: props.gridGap || 0,\n        assets: layoutAssetsFromSignature(layoutSignature),\n        containerSize,\n        insets: props.fitInsets,\n        camera,\n      })",
             "start_line": 117,
-            "end_line": 125,
+            "end_line": 126,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "createGridProjection"
@@ -14072,7 +14142,7 @@
             "start_line": 21,
             "end_line": 21,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "import",
             "resolved_target": "lib/projection.ts"
           }
@@ -14092,10 +14162,10 @@
           {
             "path": "components/IsometricGrid.tsx",
             "symbol": "zoomAtPointer(\n        activeView,\n        { x: pointerX, y: pointerY },\n        e.deltaY < 0 ? \"in\" : \"out\",\n      )",
-            "start_line": 624,
-            "end_line": 628,
+            "start_line": 626,
+            "end_line": 630,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "call",
             "resolved_target": "lib/viewZoom.ts",
             "target_symbol": "zoomAtPointer"
@@ -14119,7 +14189,7 @@
             "start_line": 22,
             "end_line": 22,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "import",
             "resolved_target": "lib/viewZoom.ts"
           }
@@ -14142,7 +14212,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "68bc8cc613e941c708d465139551a5e9a395bcd999bdf19bd2bdb76dad054986",
+            "source_digest": "15d0a8734737c1fae853db2bfb60d11662b49a6e0d37e54ca6b38e43ac3aeb01",
             "kind": "import",
             "resolved_target": "types.ts"
           }
@@ -14165,7 +14235,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "e602491f4d1ed9743997c25d7b01ceeb48c1d6df7f0908c99723e1819e193aff",
+            "source_digest": "d64b8e545758da06d3b959e1e520b287009744cee7fe052ca552e1b057216fed",
             "kind": "import",
             "resolved_target": "external:javascript:lucide-react"
           }
@@ -14188,7 +14258,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "e602491f4d1ed9743997c25d7b01ceeb48c1d6df7f0908c99723e1819e193aff",
+            "source_digest": "d64b8e545758da06d3b959e1e520b287009744cee7fe052ca552e1b057216fed",
             "kind": "import",
             "resolved_target": "external:javascript:react"
           }
@@ -14211,7 +14281,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "f16be1de6850306e1b95987b28d2aabce807107d4b0f580eefe38ed677026dc8",
+            "source_digest": "ecbfdeca1b7b12ea28c207015707486edb48d1fb3c8c6c0691be86c795a7fd97",
             "kind": "import",
             "resolved_target": "external:javascript:lucide-react"
           }
@@ -14234,7 +14304,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "f16be1de6850306e1b95987b28d2aabce807107d4b0f580eefe38ed677026dc8",
+            "source_digest": "ecbfdeca1b7b12ea28c207015707486edb48d1fb3c8c6c0691be86c795a7fd97",
             "kind": "import",
             "resolved_target": "external:javascript:react"
           }
@@ -14257,7 +14327,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-tsx",
-            "source_digest": "f16be1de6850306e1b95987b28d2aabce807107d4b0f580eefe38ed677026dc8",
+            "source_digest": "ecbfdeca1b7b12ea28c207015707486edb48d1fb3c8c6c0691be86c795a7fd97",
             "kind": "import",
             "resolved_target": "types.ts"
           }
@@ -17220,17 +17290,17 @@
       "to": "external:javascript:vitest",
       "type": "calls",
       "type_only": false,
-      "evidence_count": 23,
+      "evidence_count": 26,
       "evidence": {
         "status": "verified",
         "locations": [
           {
             "path": "lib/projection.test.ts",
-            "symbol": "describe(\"createGridProjection\", () => {\n  it(\"round-trips 2d coordinates through projected points\", () => {\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA });\n    const projected = projection.toIso(3, 4);\n    const restored = projection.fromIsoPoint(projected.x, projected.y);\n\n    expect(restored.x).toBeCloseTo(3);\n    expect(restored.y).toBeCloseTo(4);\n  });\n\n  it(\"round-trips isometric coordinates with rotation and gap\", () => {\n    const projection = createGridProjection({\n      ...baseInput,\n      gridGap: 0.2,\n      camera: { rot: 30, proj: 60 },\n    });\n    const projected = projection.toIso(3 * 1.2, 4 * 1.2);\n    const restored = projection.fromIsoPoint(projected.x, projected.y);\n\n    expect(restored.x).toBeCloseTo(3);\n    expect(restored.y).toBeCloseTo(4);\n  });\n\n  it(\"expands bounds for assets outside the base grid\", () => {\n    const withoutAsset = createGridProjection(baseInput);\n    const withAsset = createGridProjection({\n      ...baseInput,\n      assets: [\n        {\n          width: 4,\n          depth: 2,\n          x: 10,\n          y: 0,\n        },\n      ],\n    });\n\n    expect(withAsset.scale).toBeLessThan(withoutAsset.scale);\n  });\n\n  it(\"projects the front camera as an axis-aligned 2d grid\", () => {\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA });\n    const origin = projection.toIso(0, 0);\n    const right = projection.toIso(1, 0);\n    const down = projection.toIso(0, 1);\n\n    expect(right.y).toBeCloseTo(origin.y);\n    expect(right.x - origin.x).toBeCloseTo(down.y - origin.y);\n    expect(down.x).toBeCloseTo(origin.x);\n    expect(projection.getAssetMatrix().b).toBeCloseTo(0);\n    expect(projection.getAssetMatrix().c).toBeCloseTo(0);\n    expect(projection.getAssetMatrix().a).toBeGreaterThan(0);\n    expect(projection.getAssetMatrix().d).toBeGreaterThan(0);\n  });\n\n  it(\"maps view modes to camera targets and turns the short way\", () => {\n    expect(cameraForView(\"2d\", 90, 60)).toEqual(FRONT_CAMERA);\n    expect(cameraForView(\"iso\", 90, 60)).toEqual({ rot: 90, proj: 60 });\n    expect(nearestAngle(270, 0)).toBe(360);\n    expect(nearestAngle(0, -45)).toBe(-45);\n    expect(nearestAngle(-45, 270)).toBe(-90);\n  });\n})",
+            "symbol": "describe(\"createGridProjection\", () => {\n  it(\"round-trips 2d coordinates through projected points\", () => {\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA });\n    const projected = projection.toIso(3, 4);\n    const restored = projection.fromIsoPoint(projected.x, projected.y);\n\n    expect(restored.x).toBeCloseTo(3);\n    expect(restored.y).toBeCloseTo(4);\n  });\n\n  it(\"round-trips isometric coordinates with rotation and gap\", () => {\n    const projection = createGridProjection({\n      ...baseInput,\n      gridGap: 0.2,\n      camera: { rot: 30, proj: 60 },\n    });\n    const projected = projection.toIso(3 * 1.2, 4 * 1.2);\n    const restored = projection.fromIsoPoint(projected.x, projected.y);\n\n    expect(restored.x).toBeCloseTo(3);\n    expect(restored.y).toBeCloseTo(4);\n  });\n\n  it(\"expands bounds for assets outside the base grid\", () => {\n    const withoutAsset = createGridProjection(baseInput);\n    const withAsset = createGridProjection({\n      ...baseInput,\n      assets: [\n        {\n          width: 4,\n          depth: 2,\n          x: 10,\n          y: 0,\n        },\n      ],\n    });\n\n    expect(withAsset.scale).toBeLessThan(withoutAsset.scale);\n  });\n\n  it(\"projects the front camera as an axis-aligned 2d grid\", () => {\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA });\n    const origin = projection.toIso(0, 0);\n    const right = projection.toIso(1, 0);\n    const down = projection.toIso(0, 1);\n\n    expect(right.y).toBeCloseTo(origin.y);\n    expect(right.x - origin.x).toBeCloseTo(down.y - origin.y);\n    expect(down.x).toBeCloseTo(origin.x);\n    expect(projection.getAssetMatrix().b).toBeCloseTo(0);\n    expect(projection.getAssetMatrix().c).toBeCloseTo(0);\n    expect(projection.getAssetMatrix().a).toBeGreaterThan(0);\n    expect(projection.getAssetMatrix().d).toBeGreaterThan(0);\n  });\n\n  it(\"maps view modes to camera targets and turns the short way\", () => {\n    expect(cameraForView(\"2d\", 90, 60)).toEqual(FRONT_CAMERA);\n    expect(cameraForView(\"iso\", 90, 60)).toEqual({ rot: 90, proj: 60 });\n    expect(nearestAngle(270, 0)).toBe(360);\n    expect(nearestAngle(0, -45)).toBe(-45);\n    expect(nearestAngle(-45, 270)).toBe(-90);\n  });\n\n  it(\"fits the grid between panels floating over the top and bottom\", () => {\n    const insets = { top: 100, bottom: 250 };\n    const projection = createGridProjection({ ...baseInput, camera: FRONT_CAMERA, insets });\n    const corners = [projection.toIso(0, 0), projection.toIso(10, 8)];\n    const ys = corners.map((point) => point.y + projection.translateY);\n\n    expect(Math.min(...ys)).toBeGreaterThanOrEqual(insets.top - 0.001);\n    expect(Math.max(...ys)).toBeLessThanOrEqual(800 - insets.bottom + 0.001);\n  });\n})",
             "start_line": 14,
-            "end_line": 76,
+            "end_line": 86,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "describe"
@@ -17241,7 +17311,7 @@
             "start_line": 15,
             "end_line": 22,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -17252,7 +17322,7 @@
             "start_line": 20,
             "end_line": 20,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -17276,7 +17346,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "import",
             "resolved_target": "external:javascript:vitest"
           }
@@ -17289,7 +17359,7 @@
       "to": "lib/projection.ts",
       "type": "calls",
       "type_only": false,
-      "evidence_count": 10,
+      "evidence_count": 11,
       "evidence": {
         "status": "verified",
         "locations": [
@@ -17299,7 +17369,7 @@
             "start_line": 16,
             "end_line": 16,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "createGridProjection"
@@ -17310,7 +17380,7 @@
             "start_line": 25,
             "end_line": 29,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "createGridProjection"
@@ -17321,7 +17391,7 @@
             "start_line": 38,
             "end_line": 38,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "call",
             "resolved_target": "lib/projection.ts",
             "target_symbol": "createGridProjection"
@@ -17345,7 +17415,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "f91fa8edc7ea0a8d24063a925fdb0a6c05b4e08251fd70c2f44a28509d347aaa",
+            "source_digest": "9758c17d4a21adee6f92e31c1aa154230d4c7a94f46cbe2c9b16cdb115f23c10",
             "kind": "import",
             "resolved_target": "lib/projection.ts"
           }
@@ -17365,10 +17435,10 @@
           {
             "path": "lib/projection.ts",
             "symbol": "getAssetLayoutBounds(width, depth, input.gridGap, input.assets)",
-            "start_line": 70,
-            "end_line": 70,
+            "start_line": 74,
+            "end_line": 74,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2156c5bac3f4195d2b08cb10846b2a1d12f8c350a019da8ae3b46120949001e3",
+            "source_digest": "65afd073f477ca98768b2a0a35ab93fae59c1a3ff9fdf82c62fd4ba380e081e6",
             "kind": "call",
             "resolved_target": "lib/assetLayout.ts",
             "target_symbol": "getAssetLayoutBounds"
@@ -17392,7 +17462,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2156c5bac3f4195d2b08cb10846b2a1d12f8c350a019da8ae3b46120949001e3",
+            "source_digest": "65afd073f477ca98768b2a0a35ab93fae59c1a3ff9fdf82c62fd4ba380e081e6",
             "kind": "import",
             "resolved_target": "lib/assetLayout.ts"
           }
@@ -17415,7 +17485,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2156c5bac3f4195d2b08cb10846b2a1d12f8c350a019da8ae3b46120949001e3",
+            "source_digest": "65afd073f477ca98768b2a0a35ab93fae59c1a3ff9fdf82c62fd4ba380e081e6",
             "kind": "import",
             "resolved_target": "types.ts"
           }
@@ -18636,7 +18706,7 @@
     }
   ],
   "triggers": [],
-  "source_digest": "859d5e5ac9a3e7d88a367eb723d475db5731e5c65e400445e383f4de4f6092a8",
+  "source_digest": "e9484f84694a33ee777f234dd97c86604200e58849c7fe739cdb4d59363d6bfa",
   "changes": {
     "added_nodes": [],
     "removed_nodes": [],
@@ -18647,5 +18717,5 @@
     "changed": false,
     "changed_node_ids": []
   },
-  "generation_id": "7a2a68d12a11c08c8662f75696cf1be6dc15fb279fa0017d99c2b9982fbee54d"
+  "generation_id": "8f724bc24c76e372dd92cbcb4362065a473088a97d43fabf2331a47cc5c7f323"
 }

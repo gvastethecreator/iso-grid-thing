@@ -30,6 +30,8 @@ import { renderSvgToPngDataUrl, serializeSvgElement, triggerDownload } from "./l
 import { zoomIn, zoomOut } from "./lib/viewZoom";
 import { parseWorkspaceJson, serializePortableWorkspace } from "./lib/workspaceFile";
 
+const OVERLAY_GAP = 12;
+
 const App: React.FC = () => {
   // --- State Management ---
   const {
@@ -80,6 +82,32 @@ const App: React.FC = () => {
   // --- Refs ---
   const svgGridRef = useRef<SVGSVGElement>(null);
   const gridContainerRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const [fitInsets, setFitInsets] = useState({ top: 0, bottom: 0 });
+
+  // Fit the grid between the panels that float over the canvas so none of them hides a cell.
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    const overlays = Array.from(main.querySelectorAll("[data-canvas-overlay]"));
+    const measure = () => {
+      const box = main.getBoundingClientRect();
+      const next = { top: 0, bottom: 0 };
+      for (const overlay of overlays) {
+        const rect = overlay.getBoundingClientRect();
+        if (rect.top + rect.height / 2 < box.top + box.height / 2) {
+          next.top = Math.max(next.top, Math.ceil(rect.bottom - box.top + OVERLAY_GAP));
+        } else {
+          next.bottom = Math.max(next.bottom, Math.ceil(box.bottom - rect.top + OVERLAY_GAP));
+        }
+      }
+      setFitInsets((prev) => (prev.top === next.top && prev.bottom === next.bottom ? prev : next));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(main);
+    overlays.forEach((overlay) => observer.observe(overlay));
+    return () => observer.disconnect();
+  }, []);
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const mediaInputRef = useRef<HTMLInputElement>(null);
   const latestParamsRef = useRef(gridParams);
@@ -416,7 +444,7 @@ const App: React.FC = () => {
         </aside>
 
         {/* Central Canvas */}
-        <main className="relative z-0 min-w-0 flex-1">
+        <main ref={mainRef} className="relative z-0 min-w-0 flex-1">
           {/* Background Vignette */}
           <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.8)_100%)]"></div>
 
@@ -432,7 +460,6 @@ const App: React.FC = () => {
                 zoom={currentZoom}
                 onParamsChange={handleParamChangeEphemeral}
                 onParamsChangeComplete={handleParamChange}
-                onInteractionStart={saveSnapshot}
                 selectedAssetIds={selectedIds}
                 onSelectAssets={setSelectedIds}
                 cellSelection={cellSelection}
@@ -440,11 +467,15 @@ const App: React.FC = () => {
                 onDropFiles={importFiles}
                 viewStateRefExternal={viewStateRef}
                 onViewChange={handleViewChange}
+                fitInsets={fitInsets}
               />
             </div>
           </div>
 
-          <div className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-2 rounded-md border border-white/5 bg-zinc-950/90 p-1 shadow-xl backdrop-blur-md">
+          <div
+            data-canvas-overlay
+            className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-2 rounded-md border border-white/5 bg-zinc-950/90 p-1 shadow-xl backdrop-blur-md"
+          >
             <fieldset className="w-44">
               <legend className="sr-only">Projection</legend>
               <SegmentedControl<GridParams["viewMode"]>
@@ -485,7 +516,10 @@ const App: React.FC = () => {
           )}
 
           {/* Zoom Controls */}
-          <div className="absolute bottom-28 left-3 z-20 lg:bottom-auto lg:left-3 lg:top-3">
+          <div
+            data-canvas-overlay
+            className="absolute bottom-28 left-3 z-20 lg:bottom-auto lg:left-3 lg:top-3"
+          >
             <ZoomControls
               zoom={currentZoom}
               onZoomIn={handleZoomIn}
