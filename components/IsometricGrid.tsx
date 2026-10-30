@@ -11,28 +11,34 @@ import {
 } from "../lib/gridPaths";
 import {
   assetLayoutSignature,
+  cellRectFromCorners,
   cellSpanWithGap,
-  clampAssetPosition,
   layoutAssetsFromSignature,
+  moveAssetsBy,
   sortAssetsForPaint,
+  type CellRect,
 } from "../lib/assetLayout";
-import { createGridProjection } from "../lib/projection";
+import { cameraForView, createGridProjection, nearestAngle } from "../lib/projection";
 import { zoomAtPointer } from "../lib/viewZoom";
 
 interface IsometricGridProps extends Omit<GridParams, "viewState"> {
   onParamsChange: (newParams: Partial<GridParams>) => void;
   onParamsChangeComplete?: (newParams: Partial<GridParams>) => void;
   onInteractionStart?: () => void;
-  onAssetSelect: (id: string | null) => void;
-  selectedAssetId?: string | null;
+  selectedAssetIds: string[];
+  onSelectAssets: (ids: string[]) => void;
+  cellSelection: CellRect | null;
+  onCellSelect: (rect: CellRect | null) => void;
+  onDropFiles: (files: File[], cell: { x: number; y: number }) => void;
   onViewChange?: (view: ViewState) => void;
   viewStateRefExternal?: React.MutableRefObject<ViewState>;
   zoom?: number;
-  activeTool?: "paint" | "text" | null;
 }
 
 const ANIM_DURATION = 0.6;
 const ANIM_EASE = "power3.inOut";
+const prefersReducedMotion = () =>
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
 const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref) => {
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
@@ -53,13 +59,14 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
   const panState = useRef({ isPanning: false, start: { x: 0, y: 0 } });
 
   const dragState = useRef<{
-    type: "asset";
     id: string;
-    element: SVGElement;
-    finalGridPos: { x: number; y: number };
+    ids: string[];
+    startAssets: GridParams["assets"];
+    startPointer: { x: number; y: number };
+    movedAssets: GridParams["assets"];
     moved: boolean;
-    dragOffset?: { x: number; y: number };
   } | null>(null);
+  const marqueeState = useRef<{ start: { x: number; y: number }; rect: CellRect } | null>(null);
 
   const groupRef = useRef<SVGGElement>(null);
   const viewGroupRef = useRef<SVGGElement>(null);
@@ -69,26 +76,27 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
   const fillGroupRef = useRef<SVGGElement>(null);
   const selectionHighlightGroupRef = useRef<SVGGElement>(null);
 
-  // Smooth Camera State
-  const [camera, setCamera] = useState({
-    rot: props.gridRotation || 0,
-    proj: props.projectionAngle || 50,
-  });
-  const cameraProxy = useRef({ rot: props.gridRotation || 0, proj: props.projectionAngle || 50 });
+  // One camera serves both projections: 2D is the iso camera tweened to a straight-down view.
+  const cameraTarget = cameraForView(
+    props.viewMode,
+    props.gridRotation || 0,
+    props.projectionAngle || 50,
+  );
+  const [camera, setCamera] = useState(cameraTarget);
+  const cameraProxy = useRef({ ...cameraTarget });
 
   useEffect(() => {
-    if (typeof gsap === "undefined") return;
     const tween = gsap.to(cameraProxy.current, {
-      rot: props.gridRotation || 0,
-      proj: props.projectionAngle || 50,
-      duration: ANIM_DURATION,
+      rot: nearestAngle(cameraProxy.current.rot, cameraTarget.rot),
+      proj: cameraTarget.proj,
+      duration: prefersReducedMotion() ? 0 : ANIM_DURATION,
       ease: ANIM_EASE,
       onUpdate: () => setCamera({ ...cameraProxy.current }),
     });
     return () => {
       tween.kill();
     };
-  }, [props.gridRotation, props.projectionAngle]);
+  }, [cameraTarget.rot, cameraTarget.proj]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -110,7 +118,6 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         width: props.width,
         depth: props.depth,
         padding: props.padding,
-        viewMode: props.viewMode,
         gridGap: props.gridGap || 0,
         assets: layoutAssetsFromSignature(layoutSignature),
         containerSize,
@@ -120,7 +127,6 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       props.width,
       props.depth,
       props.padding,
-      props.viewMode,
       props.gridGap,
       layoutSignature,
       containerSize,
@@ -153,7 +159,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     gsap.set(viewGroupRef.current, {
       attr: { transform: `translate(${offset.x}, ${offset.y}) scale(${zoom})` },
     });
-  }, [props.zoom, props.viewMode, viewStateRef]);
+  }, [props.zoom, viewStateRef]);
 
   useEffect(() => {
     if (!groupRef.current) return;
@@ -263,26 +269,55 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       gsap.set(mainGridLinesGroupRef.current.children[1], { attr: { d: paths.secondary } });
   }, [props.width, props.depth, props.gridGap, projection]);
 
-  useEffect(() => {
-    const selectedAsset = (props.assets || []).find((a) => a.id === props.selectedAssetId);
-    let highlightEl = selectionHighlightGroupRef.current?.children[0];
-
-    let pathD = "";
-    if (selectedAsset) {
+  const cellRectPath = useCallback(
+    (rect: CellRect) => {
       const gap = props.gridGap || 0;
-      const sizeX = cellSpanWithGap(selectedAsset.width, gap);
-      const sizeY = cellSpanWithGap(selectedAsset.depth, gap);
-      const pts = projection.getCellPoints(selectedAsset.x, selectedAsset.y, sizeX, sizeY);
-      pathD = polygonPath(pts);
-    }
+      return polygonPath(
+        projection.getCellPoints(
+          rect.x,
+          rect.y,
+          cellSpanWithGap(rect.width, gap),
+          cellSpanWithGap(rect.depth, gap),
+        ),
+      );
+    },
+    [projection, props.gridGap],
+  );
 
-    if (selectedAsset && highlightEl) {
+  useEffect(() => {
+    const highlightEl = selectionHighlightGroupRef.current?.children[0];
+    if (!highlightEl) return;
+    const selected = new Set(props.selectedAssetIds);
+    const pathD = (props.assets || [])
+      .filter((asset) => selected.has(asset.id))
+      .map((asset) => cellRectPath(asset))
+      .join(" ");
+
+    if (pathD) {
       gsap.to(highlightEl, { autoAlpha: 1, duration: ANIM_DURATION, ease: ANIM_EASE });
       gsap.set(highlightEl, { attr: { d: pathD } });
-    } else if (highlightEl) {
+    } else {
       gsap.to(highlightEl, { autoAlpha: 0, duration: 0.1 });
     }
-  }, [props.assets, props.selectedAssetId, props.gridGap, projection]);
+  }, [props.assets, props.selectedAssetIds, cellRectPath]);
+
+  const drawCellSelection = useCallback(
+    (rect: CellRect | null) => {
+      const cellEl = selectionHighlightGroupRef.current?.children[1];
+      if (!cellEl) return;
+      gsap.set(
+        cellEl,
+        rect
+          ? { visibility: "visible", attr: { d: cellRectPath(rect) } }
+          : { visibility: "hidden" },
+      );
+    },
+    [cellRectPath],
+  );
+
+  useEffect(() => {
+    if (!marqueeState.current) drawCellSelection(props.cellSelection);
+  }, [props.cellSelection, drawCellSelection]);
 
   useEffect(() => {
     if (dragState.current) return;
@@ -306,80 +341,115 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     });
   }, [props.assets, props.gridGap, projection]);
 
-  const handleDragPointerDown = (type: "asset", id: string, e: React.PointerEvent) => {
-    const element = e.currentTarget as SVGElement;
-    let initialGridPos = { x: 0, y: 0 };
-    if (type === "asset") {
-      const a = (props.assets || []).find((ass) => ass.id === id);
-      if (a) initialGridPos = { x: a.x, y: a.y };
-      props.onAssetSelect(id);
+  const handleAssetPointerDown = (id: string, e: React.PointerEvent) => {
+    const selected = props.selectedAssetIds;
+    if (e.shiftKey || e.ctrlKey || e.metaKey) {
+      props.onSelectAssets(
+        selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id],
+      );
+      return;
+    }
+    const ids = selected.includes(id) ? selected : [id];
+    if (!selected.includes(id)) {
+      props.onSelectAssets(ids);
+      props.onCellSelect(null);
     }
 
-    // Calculate the initial pointer offset in relative grid coordinates.
-    const startGridPos = fromScreenPoint(e.clientX, e.clientY);
-    const dragOffset = {
-      x: initialGridPos.x - startGridPos.x,
-      y: initialGridPos.y - startGridPos.y,
-    };
-
     props.onInteractionStart?.();
+    const assets = props.assets || [];
     dragState.current = {
-      type,
       id,
-      element,
-      finalGridPos: initialGridPos,
+      ids,
+      startAssets: assets,
+      startPointer: fromScreenPoint(e.clientX, e.clientY),
+      movedAssets: assets,
       moved: false,
-      dragOffset,
     };
     document.body.style.cursor = "grabbing";
   };
 
-  const getCursor = useCallback(() => {
-    return "grab";
-  }, []);
+  const showPreview = useCallback(
+    (rect: CellRect | null) => {
+      const [cellPreview, guidePreview] = Array.from(previewGroupRef.current?.children ?? []);
+      if (!cellPreview || !guidePreview) return;
+      if (!rect) {
+        gsap.set([cellPreview, guidePreview], { visibility: "hidden" });
+        return;
+      }
+      const zoom = viewStateRef.current.zoom;
+      gsap.set(cellPreview, {
+        visibility: "visible",
+        attr: {
+          d: cellRectPath(rect),
+          fill: "none",
+          stroke: "#a1a1aa",
+          "stroke-dasharray": "4",
+          "stroke-width": 1.5 / zoom,
+        },
+      });
+      gsap.set(guidePreview, {
+        visibility: "visible",
+        attr: {
+          d: buildPreviewGuidePath({
+            targetX: rect.x,
+            targetY: rect.y,
+            targetWidth: rect.width,
+            targetDepth: rect.depth,
+            gridWidth: props.width,
+            gridDepth: props.depth,
+            gridGap: props.gridGap || 0,
+            projection,
+          }),
+          stroke: "#ec4899",
+          "stroke-dasharray": "4",
+          "stroke-width": 1 / zoom,
+          fill: "none",
+          opacity: 0.5,
+        },
+      });
+    },
+    [cellRectPath, projection, props.width, props.depth, props.gridGap, viewStateRef],
+  );
 
-  const interactionRef = useRef({ fromScreenPoint, projection, props });
-  interactionRef.current = { fromScreenPoint, projection, props };
+  const interactionRef = useRef({ fromScreenPoint, projection, props, showPreview });
+  interactionRef.current = { fromScreenPoint, projection, props, showPreview };
 
   useEffect(() => {
     let pendingEvent: PointerEvent | null = null;
     let animationFrame: number | null = null;
 
     const applyPointerMove = (e: PointerEvent) => {
-      // 1. Handle Selection Drag
-      if (dragState.current) {
-        dragState.current.moved = true;
-        const { element, type, id, dragOffset } = dragState.current;
-        const {
-          fromScreenPoint: screenToGrid,
-          projection: activeProjection,
-          props: activeProps,
-        } = interactionRef.current;
+      const drag = dragState.current;
+      if (!drag) return;
+      const {
+        fromScreenPoint: screenToGrid,
+        projection: activeProjection,
+        props: activeProps,
+        showPreview: preview,
+      } = interactionRef.current;
 
-        const newGridPos = screenToGrid(e.clientX, e.clientY);
-        let gridX = Math.round(newGridPos.x + (dragOffset?.x || 0));
-        let gridY = Math.round(newGridPos.y + (dragOffset?.y || 0));
+      // Whole-cell snap: the group moves by the rounded pointer delta, clamped to the grid.
+      const pointer = screenToGrid(e.clientX, e.clientY);
+      drag.movedAssets = moveAssetsBy(
+        drag.startAssets,
+        drag.ids,
+        pointer.x - drag.startPointer.x,
+        pointer.y - drag.startPointer.y,
+        activeProps.width,
+        activeProps.depth,
+      );
+      drag.moved = drag.movedAssets.some((asset, index) => asset !== drag.startAssets[index]);
 
-        if (type === "asset") {
-          const a_asset = (activeProps.assets || []).find((ass) => ass.id === id);
-          if (a_asset) {
-            const clamped = clampAssetPosition(
-              gridX,
-              gridY,
-              a_asset.width,
-              a_asset.depth,
-              activeProps.width,
-              activeProps.depth,
-            );
-            gridX = clamped.x;
-            gridY = clamped.y;
-            dragState.current.finalGridPos = { x: gridX, y: gridY };
-
-            const gap = activeProps.gridGap || 0;
-            const startPos = activeProjection.toIso(gridX * (1 + gap), gridY * (1 + gap));
-            gsap.set(element, { attr: { transform: `translate(${startPos.x}, ${startPos.y})` } });
-          }
+      const gap = activeProps.gridGap || 0;
+      const ids = new Set(drag.ids);
+      for (const asset of drag.movedAssets) {
+        if (!ids.has(asset.id)) continue;
+        const element = internalSvgRef.current?.querySelector(`g[data-id="${asset.id}"]`);
+        const startPos = activeProjection.toIso(asset.x * (1 + gap), asset.y * (1 + gap));
+        if (element) {
+          gsap.set(element, { attr: { transform: `translate(${startPos.x}, ${startPos.y})` } });
         }
+        if (asset.id === drag.id) preview(asset);
       }
     };
 
@@ -402,23 +472,17 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       if (pendingEvent) applyPointerMove(pendingEvent);
       pendingEvent = null;
 
-      // 1. Finish Selection Drag
-      if (dragState.current) {
-        const { type, id, finalGridPos, moved } = dragState.current;
-        if (moved) {
-          if (type === "asset") {
-            const activeProps = interactionRef.current.props;
-            const updatedAssets = (activeProps.assets || []).map((a) =>
-              a.id === id ? { ...a, x: finalGridPos.x, y: finalGridPos.y } : a,
-            );
-            if (activeProps.onParamsChangeComplete) {
-              activeProps.onParamsChangeComplete({ assets: updatedAssets });
-            } else {
-              activeProps.onParamsChange({ assets: updatedAssets });
-            }
-          }
+      const drag = dragState.current;
+      if (drag) {
+        const { props: activeProps, showPreview: preview } = interactionRef.current;
+        if (drag.moved) {
+          const commit = activeProps.onParamsChangeComplete ?? activeProps.onParamsChange;
+          commit({ assets: drag.movedAssets });
+        } else if (drag.ids.length > 1) {
+          activeProps.onSelectAssets([drag.id]);
         }
         dragState.current = null;
+        preview(null);
         document.body.style.cursor = "";
       }
     };
@@ -434,110 +498,58 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("pointercancel", handlePointerUp);
     };
-  }, [getCursor]);
+  }, []);
 
   const handleContainerPointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
-      // Panning
-      if (panState.current.isPanning) {
-        viewStateRef.current.offset = {
-          x: e.clientX - panState.current.start.x,
-          y: e.clientY - panState.current.start.y,
-        };
-        gsap.set(viewGroupRef.current, {
-          attr: {
-            transform: `translate(${viewStateRef.current.offset.x}, ${viewStateRef.current.offset.y}) scale(${viewStateRef.current.zoom})`,
-          },
-        });
-        if (props.onViewChange) props.onViewChange({ ...viewStateRef.current });
+      if (marqueeState.current) {
+        marqueeState.current.rect = cellRectFromCorners(
+          marqueeState.current.start,
+          fromScreenPoint(e.clientX, e.clientY),
+          props.width,
+          props.depth,
+        );
+        drawCellSelection(marqueeState.current.rect);
         return;
       }
-
-      const gridPos = fromScreenPoint(e.clientX, e.clientY);
-      const gridX = Math.floor(gridPos.x);
-      const gridY = Math.floor(gridPos.y);
-
-      // Preview cursor
-      if (props.activeTool === "paint" || props.activeTool === "text" || dragState.current) {
-        let targetX = gridX;
-        let targetY = gridY;
-        let targetW = 1;
-        let targetD = 1;
-
-        if (dragState.current) {
-          targetX = dragState.current.finalGridPos.x;
-          targetY = dragState.current.finalGridPos.y;
-          if (dragState.current.type === "asset") {
-            const a = (props.assets || []).find((ass) => ass.id === dragState.current!.id);
-            if (a) {
-              targetW = a.width;
-              targetD = a.depth;
-            }
-          }
-        }
-
-        const top = projection.getCellPoints(targetX, targetY, targetW, targetD);
-        const d = polygonPath(top);
-
-        const attrs = {
-          d,
-          fill: "none",
-          stroke: "#a1a1aa",
-          "stroke-dasharray": "4",
-          "stroke-width": 1.5 / viewStateRef.current.zoom,
-          opacity: 1,
-          visibility: "visible",
-        };
-        const cellPreview = previewGroupRef.current?.children[0];
-        if (cellPreview) gsap.set(cellPreview, { attr: attrs });
-
-        const guidesD = buildPreviewGuidePath({
-          targetX,
-          targetY,
-          targetWidth: targetW,
-          targetDepth: targetD,
-          gridWidth: props.width,
-          gridDepth: props.depth,
-          gridGap: props.gridGap || 0,
-          projection,
-        });
-        const guidePreview = previewGroupRef.current?.children[1];
-        if (guidePreview)
-          gsap.set(guidePreview, {
-            attr: {
-              d: guidesD,
-              stroke: "#ec4899",
-              "stroke-dasharray": "4",
-              "stroke-width": 1 / viewStateRef.current.zoom,
-              fill: "none",
-              opacity: 0.5,
-              visibility: "visible",
-            },
-          });
-      } else {
-        const cellPreview = previewGroupRef.current?.children[0];
-        const guidePreview = previewGroupRef.current?.children[1];
-        if (cellPreview) gsap.set(cellPreview, { attr: { visibility: "hidden" } });
-        if (guidePreview) gsap.set(guidePreview, { attr: { visibility: "hidden" } });
-      }
+      if (!panState.current.isPanning) return;
+      viewStateRef.current.offset = {
+        x: e.clientX - panState.current.start.x,
+        y: e.clientY - panState.current.start.y,
+      };
+      gsap.set(viewGroupRef.current, {
+        attr: {
+          transform: `translate(${viewStateRef.current.offset.x}, ${viewStateRef.current.offset.y}) scale(${viewStateRef.current.zoom})`,
+        },
+      });
+      props.onViewChange?.({ ...viewStateRef.current });
     },
-    [fromScreenPoint, projection, props, viewStateRef],
+    [fromScreenPoint, drawCellSelection, props, viewStateRef],
   );
 
   const handleContainerPointerLeave = useCallback(() => {
     if (panState.current.isPanning) {
       panState.current.isPanning = false;
-      if (containerRef.current) containerRef.current!.style.cursor = getCursor();
+      if (containerRef.current) containerRef.current.style.cursor = "";
     }
-    const cellPreview = previewGroupRef.current?.children[0];
-    if (cellPreview) gsap.set(cellPreview, { attr: { visibility: "hidden" } });
-  }, [getCursor]);
+  }, []);
 
   const handlePanPointerDown = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
       if ((e.target as HTMLElement).closest(".draggable-panel, .interactive-grid-element")) return;
 
-      // Handle Pan
+      // Shift-drag on the canvas selects a block of cells.
+      if (e.shiftKey) {
+        const start = fromScreenPoint(e.clientX, e.clientY);
+        marqueeState.current = {
+          start,
+          rect: cellRectFromCorners(start, start, props.width, props.depth),
+        };
+        drawCellSelection(marqueeState.current.rect);
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        return;
+      }
+
       panState.current = {
         isPanning: true,
         start: {
@@ -546,15 +558,59 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         },
       };
       if (containerRef.current) containerRef.current.style.cursor = "grabbing";
-      if (props.onAssetSelect) props.onAssetSelect(null);
+      props.onSelectAssets([]);
+      props.onCellSelect(null);
     },
-    [props, viewStateRef],
+    [fromScreenPoint, drawCellSelection, props, viewStateRef],
   );
 
   const handlePanPointerUp = useCallback(() => {
+    if (marqueeState.current) {
+      props.onCellSelect(marqueeState.current.rect);
+      marqueeState.current = null;
+      return;
+    }
     panState.current.isPanning = false;
-    if (containerRef.current) containerRef.current.style.cursor = getCursor();
-  }, [getCursor]);
+    if (containerRef.current) containerRef.current.style.cursor = "";
+  }, [props]);
+
+  const dropCell = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      const point = fromScreenPoint(e.clientX, e.clientY);
+      return { x: Math.floor(point.x), y: Math.floor(point.y) };
+    },
+    [fromScreenPoint],
+  );
+
+  const handleDragOver = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      if (!e.dataTransfer.types.includes("Files")) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "copy";
+      const cell = dropCell(e);
+      const selection = props.cellSelection;
+      const insideSelection =
+        selection &&
+        cell.x >= selection.x &&
+        cell.x < selection.x + selection.width &&
+        cell.y >= selection.y &&
+        cell.y < selection.y + selection.depth;
+      showPreview(
+        insideSelection ? selection : cellRectFromCorners(cell, cell, props.width, props.depth),
+      );
+    },
+    [dropCell, props.cellSelection, props.width, props.depth, showPreview],
+  );
+
+  const handleDrop = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      showPreview(null);
+      const files = Array.from(e.dataTransfer.files);
+      if (files.length) props.onDropFiles(files, dropCell(e));
+    },
+    [dropCell, props, showPreview],
+  );
 
   const onViewChange = props.onViewChange;
   const handleWheel = useCallback(
@@ -586,22 +642,19 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     [onViewChange, viewStateRef],
   );
 
-  useEffect(() => {
-    if (containerRef.current && !panState.current.isPanning) {
-      containerRef.current.style.cursor = getCursor();
-    }
-  }, [getCursor]);
-
   return (
     <div
       ref={containerRef}
-      className="relative h-full w-full touch-none overflow-hidden"
+      className="relative h-full w-full cursor-grab touch-none overflow-hidden"
       onPointerDown={handlePanPointerDown}
       onPointerMove={handleContainerPointerMove}
       onPointerUp={handlePanPointerUp}
       onPointerCancel={handlePanPointerUp}
       onPointerLeave={handleContainerPointerLeave}
       onWheel={handleWheel}
+      onDragOver={handleDragOver}
+      onDragLeave={() => showPreview(null)}
+      onDrop={handleDrop}
     >
       <svg
         ref={internalSvgRef}
@@ -650,6 +703,16 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
                 strokeDasharray={`${6 / viewStateRef.current.zoom}`}
                 vectorEffect="non-scaling-stroke"
               />
+              <path
+                data-testid="cell-selection"
+                style={{ visibility: "hidden" }}
+                fill="#6366f1"
+                fillOpacity={0.12}
+                stroke="#818cf8"
+                strokeWidth={1.5}
+                strokeDasharray="5 3"
+                vectorEffect="non-scaling-stroke"
+              />
             </g>
 
             {/* Assets Group */}
@@ -682,9 +745,10 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
                     key={asset.id}
                     data-id={asset.id}
                     className="interactive-grid-element"
+                    data-selected={props.selectedAssetIds.includes(asset.id) || undefined}
                     onPointerDown={(e) => {
                       e.stopPropagation();
-                      handleDragPointerDown("asset", asset.id, e);
+                      handleAssetPointerDown(asset.id, e);
                     }}
                     style={{ cursor: "grab" }}
                   >

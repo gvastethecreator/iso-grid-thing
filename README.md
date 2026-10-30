@@ -28,9 +28,11 @@
 
 ## What it does
 
-- Builds isometric and frontal 2D grids with editable dimensions, projection, rotation, padding, colors, opacity, and line styles.
-- Places local images and videos with drag, scale, fit, rotation, radius, timeline selection, and automatic layout.
-- Supports pan, zoom, undo, redo, keyboard shortcuts, and responsive side panels.
+- Shows one grid in a shared viewer that animates between isometric and frontal 2D. Content, selection, and edits are the same in both projections.
+- Builds grids with editable dimensions, quick size presets, projection, rotation, padding, colors, opacity, and line styles.
+- Places local images and videos by dropping them on a cell, then edits them with drag, scale, fit, rotation, radius, timeline selection, and automatic layout. Moves snap to whole cells.
+- Selects several items at once, edits them together, and fills a block of cells with copies of one item.
+- Supports pan, zoom, undo, redo, a clickable undo history, keyboard shortcuts, and responsive side panels.
 - Exports PNG images and portable JSON workspaces with embedded media.
 - Keeps imported media inside the browser session. The app has no backend service.
 
@@ -67,9 +69,14 @@ VS Code exposes the same common commands in `.vscode/tasks.json`, including `lin
 
 - Undo: `Ctrl+Z` / `Cmd+Z`
 - Redo: `Ctrl+Shift+Z` / `Cmd+Shift+Z` or `Ctrl+Y` / `Cmd+Y`
-- Delete selected asset: `Delete` or `Backspace`
+- Delete the selection: `Delete` or `Backspace`
+- Select all items: `Ctrl+A` / `Cmd+A`
+- Add an item to the selection: `Shift`-click or `Ctrl`-click
+- Select a block of cells: `Shift`-drag on the canvas, then drop a file inside it or use **Fill selection**
+- Nudge the selection one cell: arrow keys (`Shift` for five cells)
+- Switch isometric and 2D: `V`
 - Zoom: `+` / `-` / `0`, or the mouse wheel
-- Close a side panel: `Escape`
+- Close a side panel and clear the selection: `Escape`
 
 ## Documentation
 

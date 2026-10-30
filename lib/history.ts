@@ -11,7 +11,8 @@ export type HistoryAction<T> =
   | { type: "redo" }
   | { type: "set"; value: T }
   | { type: "ephemeral"; value: T }
-  | { type: "snapshot" };
+  | { type: "snapshot" }
+  | { type: "travel"; steps: number };
 
 export interface HistoryOptions<T> {
   limit?: number;
@@ -56,11 +57,22 @@ export function reduceHistory<T>(
     }
     case "set": {
       if (equals(action.value, state.present)) return state;
+      // A snapshot already saved the present when an interaction started.
+      const lastPast = state.past[state.past.length - 1];
+      const saved = lastPast !== undefined && equals(lastPast, state.present);
       return {
-        past: trimPast([...state.past, state.present], limit),
+        past: saved ? state.past : trimPast([...state.past, state.present], limit),
         present: action.value,
         future: [],
       };
+    }
+    case "travel": {
+      const step: HistoryAction<T> = { type: action.steps < 0 ? "undo" : "redo" };
+      let next = state;
+      for (let index = 0; index < Math.abs(action.steps); index++) {
+        next = reduceHistory(next, step, options);
+      }
+      return next;
     }
     case "ephemeral": {
       return { ...state, present: action.value };

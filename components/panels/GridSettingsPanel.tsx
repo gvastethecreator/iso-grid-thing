@@ -9,7 +9,7 @@ import {
   Scaling,
 } from "lucide-react";
 import FloatingPanel from "./FloatingPanel";
-import { CollapsibleSection, ControlSlider, SegmentedControl } from "../Controls";
+import { CollapsibleSection, ControlSlider } from "../Controls";
 import { GRID_DIMENSION_MAX, GRID_DIMENSION_MIN, clampGridDimension } from "../../lib/gridLimits";
 import {
   GRID_ASPECT_RATIO_GROUPS,
@@ -34,7 +34,14 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
   onInteractionStart,
 }) => {
   const [currentRatio, setCurrentRatio] = useState<string>("1:1");
-  const [currentSize, setCurrentSize] = useState<GridSizePresetName>("M");
+  const sizeNames = Object.keys(GRID_SIZE_PRESETS) as GridSizePresetName[];
+  const presetDimensions = (sizeName: GridSizePresetName) =>
+    dimensionsFromRatioAndSize(currentRatio, GRID_SIZE_PRESETS[sizeName]);
+  // Derived from the grid so loads, undo, and slider edits keep the highlight honest.
+  const currentSize = sizeNames.find((sizeName) => {
+    const { width, depth } = presetDimensions(sizeName);
+    return width === params.width && depth === params.depth;
+  });
 
   const applyDimensions = (ratio: string, sizeName: GridSizePresetName) => {
     onParamChange(dimensionsFromRatioAndSize(ratio, GRID_SIZE_PRESETS[sizeName]));
@@ -43,11 +50,10 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
   const handleRatioChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newRatio = e.target.value;
     setCurrentRatio(newRatio);
-    applyDimensions(newRatio, currentSize);
+    applyDimensions(newRatio, currentSize ?? "M");
   };
 
   const handleSizeChange = (sizeName: GridSizePresetName) => {
-    setCurrentSize(sizeName);
     applyDimensions(currentRatio, sizeName);
   };
 
@@ -69,17 +75,6 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
 
   return (
     <FloatingPanel title="Grid Layout" icon={<Grid3x3 size={15} />}>
-      <div className="mb-4">
-        <SegmentedControl<"iso" | "2d">
-          options={[
-            { label: "Isometric 3D", value: "iso" },
-            { label: "Frontal 2D", value: "2d" },
-          ]}
-          value={params.viewMode || "iso"}
-          onChange={(val) => onParamChange({ viewMode: val })}
-        />
-      </div>
-
       <CollapsibleSection
         title="Dimensions"
         icon={<Square size={12} className="text-zinc-500" />}
@@ -89,6 +84,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
           <div className="flex items-center gap-2">
             <Scaling size={12} className="text-zinc-500 flex-shrink-0" />
             <select
+              aria-label="Grid aspect ratio"
               value={currentRatio}
               onChange={handleRatioChange}
               className="bg-zinc-950/50 border border-white/5 text-zinc-300 text-[10px] uppercase font-bold py-1 px-2 rounded-sm w-full outline-none focus:ring-1 focus:ring-indigo-500/50"
@@ -109,10 +105,12 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
             </select>
           </div>
           <div className="grid grid-cols-6 gap-1 mt-1">
-            {(Object.keys(GRID_SIZE_PRESETS) as GridSizePresetName[]).map((sizeName) => (
+            {sizeNames.map((sizeName) => (
               <button
                 key={sizeName}
                 type="button"
+                aria-pressed={currentSize === sizeName}
+                title={`${presetDimensions(sizeName).width} × ${presetDimensions(sizeName).depth} cells`}
                 onClick={() => handleSizeChange(sizeName)}
                 className={`${baseButtonClass} ${currentSize === sizeName ? toolButtonActive : ""}`}
               >
@@ -162,6 +160,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
               <button
                 key={name}
                 type="button"
+                aria-pressed={params.projectionAngle === value}
                 onClick={() => handlePresetClick({ projectionAngle: value })}
                 className={`${baseButtonClass} ${params.projectionAngle === value ? toolButtonActive : ""}`}
               >

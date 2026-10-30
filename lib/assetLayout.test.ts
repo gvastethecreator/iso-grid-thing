@@ -2,16 +2,20 @@ import { describe, expect, it } from "vitest";
 import type { PlayableAsset } from "../types";
 import {
   applyAssetProperty,
+  assetIdsInCellRect,
   assetLayoutSignature,
+  cellRectFromCorners,
   cellSpanWithGap,
   clampAssetPosition,
   createAssetId,
   createPlayableAsset,
+  fillCellRect,
   findFreeAssetSpace,
   getAssetGridSize,
   getAssetLayoutBounds,
   layoutAssetsByArea,
   layoutAssetsFromSignature,
+  moveAssetsBy,
   sortAssetsForPaint,
 } from "./assetLayout";
 
@@ -131,5 +135,45 @@ describe("assetLayout", () => {
       { x: 2, y: 3, width: 4, depth: 1 },
     ]);
     expect(layoutAssetsFromSignature("")).toEqual([]);
+  });
+});
+
+describe("multi-cell editing", () => {
+  it("builds a clamped rect from corners in any order and finds the assets inside", () => {
+    const rect = cellRectFromCorners({ x: 6.4, y: 3.2 }, { x: 1.7, y: -2 }, 5, 5);
+    expect(rect).toEqual({ x: 1, y: 0, width: 4, depth: 4 });
+    const assets = [asset({ id: "in", x: 3, y: 3 }), asset({ id: "out", x: 0, y: 0 })];
+    expect(assetIdsInCellRect(assets, rect)).toEqual(["in"]);
+  });
+
+  it("moves a group together and stops it at the grid edge", () => {
+    const assets = [
+      asset({ id: "a", x: 0, y: 0 }),
+      asset({ id: "b", x: 2, y: 0 }),
+      asset({ id: "c", x: 0, y: 4 }),
+    ];
+    const moved = moveAssetsBy(assets, ["a", "b"], 5, 1, 4, 4);
+    expect(moved.map(({ x, y }) => [x, y])).toEqual([
+      [1, 1],
+      [3, 1],
+      [0, 4],
+    ]);
+  });
+
+  it("fills only the free slots of a rect with copies of the template", () => {
+    const blocker = asset({ id: "blocker", x: 1, y: 0 });
+    const created = fillCellRect([blocker], asset({ id: "tpl" }), {
+      x: 0,
+      y: 0,
+      width: 2,
+      depth: 2,
+    });
+    expect(created.map(({ x, y }) => [x, y])).toEqual([
+      [0, 0],
+      [0, 1],
+      [1, 1],
+    ]);
+    expect(new Set(created.map((item) => item.id)).size).toBe(3);
+    expect(created.some((item) => item.id === "blocker")).toBe(false);
   });
 });

@@ -10,10 +10,22 @@ import GridSettingsPanel from "./components/panels/GridSettingsPanel";
 import StylingPanel from "./components/panels/StylingPanel";
 import AssetsPanel from "./components/panels/AssetsPanel";
 import AssetTimeline from "./components/panels/AssetTimeline";
+import HistoryPanel from "./components/panels/HistoryPanel";
+import { SegmentedControl } from "./components/Controls";
+import {
+  assetIdsInCellRect,
+  clampAssetPosition,
+  createPlayableAsset,
+  fillCellRect,
+  findFreeAssetSpace,
+  moveAssetsBy,
+  type CellRect,
+} from "./lib/assetLayout";
 import { revokeAssetObjectUrls } from "./lib/assetUrls";
 import { applyGridParamPatch, DEFAULT_GRID_PARAMS, mergeGridParams } from "./lib/gridDefaults";
 import { gridParamsEqual } from "./lib/gridParamsEqual";
 import { shortcutFromKeyEvent } from "./lib/keyboardShortcuts";
+import { readMediaFile } from "./lib/mediaImport";
 import { renderSvgToPngDataUrl, serializeSvgElement, triggerDownload } from "./lib/svgExport";
 import { zoomIn, zoomOut } from "./lib/viewZoom";
 import { parseWorkspaceJson, serializePortableWorkspace } from "./lib/workspaceFile";
@@ -27,8 +39,10 @@ const App: React.FC = () => {
     saveSnapshot,
     undo,
     redo,
+    travel,
     canUndo,
     canRedo,
+    historyState,
   } = useHistory<GridParams>(DEFAULT_GRID_PARAMS, gridParamsEqual);
 
   const gridParams = useMemo(() => mergeGridParams(rawGridParams), [rawGridParams]);
@@ -51,7 +65,11 @@ const App: React.FC = () => {
     [setGridParamsEphemeral],
   );
 
-  const [selectedAssetId, setSelectedAssetId] = useState<string | null>(null);
+  // The last id is the primary selection shown in Asset Properties.
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [cellSelection, setCellSelection] = useState<CellRect | null>(null);
+  const selectedIdsRef = useRef(selectedIds);
+  selectedIdsRef.current = selectedIds;
   const [openSidebar, setOpenSidebar] = useState<"settings" | "assets" | null>(null);
   const [notice, setNotice] = useState<{ tone: "success" | "error"; message: string } | null>(null);
 
@@ -63,15 +81,117 @@ const App: React.FC = () => {
   const svgGridRef = useRef<SVGSVGElement>(null);
   const gridContainerRef = useRef<HTMLDivElement>(null);
   const jsonInputRef = useRef<HTMLInputElement>(null);
+  const mediaInputRef = useRef<HTMLInputElement>(null);
+  const latestParamsRef = useRef(gridParams);
+  latestParamsRef.current = gridParams;
   const latestAssetsRef = useRef(gridParams.assets);
 
   useEffect(() => {
     latestAssetsRef.current = gridParams.assets;
   }, [gridParams.assets]);
 
+  // ponytail: blob URLs live until unmount because undo can bring deleted media back;
+  // revoke when history drops the last reference if memory ever matters.
   useEffect(() => {
     return () => revokeAssetObjectUrls(latestAssetsRef.current);
   }, []);
+
+  // Drop ids that undo, redo, or a load removed.
+  useEffect(() => {
+    const existing = new Set(gridParams.assets.map((asset) => asset.id));
+    setSelectedIds((ids) =>
+      ids.every((id) => existing.has(id)) ? ids : ids.filter((id) => existing.has(id)),
+    );
+  }, [gridParams.assets]);
+
+  const selectCells = useCallback((rect: CellRect | null) => {
+    setCellSelection(rect);
+    if (rect) setSelectedIds(assetIdsInCellRect(latestAssetsRef.current, rect));
+  }, []);
+
+  const importFiles = useCallback(
+    async (files: File[], cell?: { x: number; y: number }) => {
+      const results = await Promise.allSettled(files.map(readMediaFile));
+      const failed = results.find((result) => result.status === "rejected");
+      if (failed) {
+        setNotice({
+          tone: "error",
+          message: failed.reason instanceof Error ? failed.reason.message : "Import failed.",
+        });
+      }
+      const media = results.flatMap((result) =>
+        result.status === "fulfilled" ? [result.value] : [],
+      );
+      if (media.length === 0) return;
+
+      const fillRect =
+        cell &&
+        cellSelection &&
+        cell.x >= cellSelection.x &&
+        cell.x < cellSelection.x + cellSelection.width &&
+        cell.y >= cellSelection.y &&
+        cell.y < cellSelection.y + cellSelection.depth
+          ? cellSelection
+          : null;
+
+      // Built from the latest committed grid so the state update stays a pure value.
+      const prev = latestParamsRef.current;
+      const addedIds: string[] = [];
+      let assets = prev.assets;
+      media.forEach((item, index) => {
+        const created = createPlayableAsset({
+          existingIds: assets.map((asset) => asset.id),
+          type: item.type,
+          src: item.src,
+          mediaWidth: item.width,
+          mediaHeight: item.height,
+        });
+        if (index === 0 && fillRect) {
+          const copies = fillCellRect(assets, created, fillRect);
+          assets = [...assets, ...copies];
+          addedIds.push(...copies.map((asset) => asset.id));
+          return;
+        }
+        const position =
+          index === 0 && cell
+            ? clampAssetPosition(
+                cell.x,
+                cell.y,
+                created.width,
+                created.depth,
+                prev.width,
+                prev.depth,
+              )
+            : findFreeAssetSpace(prev.width, assets, created.width, created.depth);
+        assets = [...assets, { ...created, ...position }];
+        addedIds.push(created.id);
+      });
+      handleParamChange({ assets });
+      setSelectedIds(addedIds);
+    },
+    [cellSelection, handleParamChange],
+  );
+
+  const deleteSelected = useCallback(() => {
+    const ids = new Set(selectedIdsRef.current);
+    if (ids.size === 0) return;
+    handleParamChange((prev) => ({ assets: prev.assets.filter((asset) => !ids.has(asset.id)) }));
+    setSelectedIds([]);
+  }, [handleParamChange]);
+
+  const fillSelection = useCallback(() => {
+    const primaryId = selectedIdsRef.current.at(-1);
+    handleParamChange((prev) => {
+      const template = prev.assets.find((asset) => asset.id === primaryId);
+      if (!template) return {};
+      const rect = cellSelection ?? { x: 0, y: 0, width: prev.width, depth: prev.depth };
+      return { assets: [...prev.assets, ...fillCellRect(prev.assets, template, rect)] };
+    });
+  }, [cellSelection, handleParamChange]);
+
+  const toggleViewMode = useCallback(() => {
+    handleParamChange((prev) => ({ viewMode: prev.viewMode === "2d" ? "iso" : "2d" }));
+  }, [handleParamChange]);
 
   useEffect(() => {
     if (!notice) return;
@@ -98,16 +218,6 @@ const App: React.FC = () => {
     handleViewChange({ ...viewStateRef.current });
   }, [handleViewChange]);
 
-  const previousViewModeRef = useRef(gridParams.viewMode);
-  useEffect(() => {
-    if (previousViewModeRef.current === gridParams.viewMode) return;
-    previousViewModeRef.current = gridParams.viewMode;
-    handleZoomReset();
-  }, [gridParams.viewMode, handleZoomReset]);
-
-  const selectedAssetIdRef = useRef(selectedAssetId);
-  selectedAssetIdRef.current = selectedAssetId;
-
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const action = shortcutFromKeyEvent(event);
@@ -115,6 +225,21 @@ const App: React.FC = () => {
 
       if (action === "close-overlay") {
         setOpenSidebar(null);
+        setSelectedIds([]);
+        setCellSelection(null);
+        return;
+      }
+
+      if (action.startsWith("nudge-")) {
+        const ids = selectedIdsRef.current;
+        if (ids.length === 0) return;
+        event.preventDefault();
+        const step = event.shiftKey ? 5 : 1;
+        const dx = action === "nudge-left" ? -step : action === "nudge-right" ? step : 0;
+        const dy = action === "nudge-up" ? -step : action === "nudge-down" ? step : 0;
+        handleParamChange((prev) => ({
+          assets: moveAssetsBy(prev.assets, ids, dx, dy, prev.width, prev.depth),
+        }));
         return;
       }
 
@@ -124,21 +249,23 @@ const App: React.FC = () => {
       if (action === "zoom-in") handleZoomIn();
       if (action === "zoom-out") handleZoomOut();
       if (action === "zoom-reset") handleZoomReset();
-      if (action === "delete-asset") {
-        const assetId = selectedAssetIdRef.current;
-        if (!assetId) return;
-        const removed = latestAssetsRef.current.find((asset) => asset.id === assetId);
-        if (removed) revokeAssetObjectUrls([removed]);
-        handleParamChange((prev) => ({
-          assets: prev.assets.filter((asset) => asset.id !== assetId),
-        }));
-        setSelectedAssetId(null);
-      }
+      if (action === "toggle-view") toggleViewMode();
+      if (action === "select-all") setSelectedIds(latestAssetsRef.current.map((asset) => asset.id));
+      if (action === "delete-asset") deleteSelected();
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [undo, redo, handleZoomIn, handleZoomOut, handleZoomReset, handleParamChange]);
+  }, [
+    undo,
+    redo,
+    handleZoomIn,
+    handleZoomOut,
+    handleZoomReset,
+    handleParamChange,
+    toggleViewMode,
+    deleteSelected,
+  ]);
 
   // --- Export/Import Logic ---
   const handleExport = useCallback(
@@ -205,9 +332,9 @@ const App: React.FC = () => {
           DEFAULT_GRID_PARAMS,
         );
         if (parsed.ok && parsed.value) {
-          revokeAssetObjectUrls(gridParams.assets);
           setGridParams(parsed.value);
-          setSelectedAssetId(null);
+          setSelectedIds([]);
+          setCellSelection(null);
           setOpenSidebar(null);
           setNotice({ tone: "success", message: "Workspace loaded." });
         } else {
@@ -219,7 +346,7 @@ const App: React.FC = () => {
         setNotice({ tone: "error", message: "The workspace file could not be read." });
       reader.readAsText(file);
     },
-    [gridParams.assets, setGridParams],
+    [setGridParams],
   );
 
   const handleResetWorkspace = useCallback(() => {
@@ -228,14 +355,14 @@ const App: React.FC = () => {
         "Reset the workspace? This removes the current grid, assets, and settings. You can undo after reset.",
       )
     ) {
-      revokeAssetObjectUrls(gridParams.assets);
       setGridParams(DEFAULT_GRID_PARAMS);
-      setSelectedAssetId(null);
+      setSelectedIds([]);
+      setCellSelection(null);
       setOpenSidebar(null);
       handleZoomReset();
       setNotice({ tone: "success", message: "Workspace reset." });
     }
-  }, [gridParams.assets, setGridParams, handleZoomReset]);
+  }, [setGridParams, handleZoomReset]);
 
   return (
     <div className="flex h-dvh w-screen bg-black text-zinc-300 font-sans overflow-hidden selection:bg-indigo-500/30 selection:text-indigo-200 relative flex-col">
@@ -306,18 +433,59 @@ const App: React.FC = () => {
                 onParamsChange={handleParamChangeEphemeral}
                 onParamsChangeComplete={handleParamChange}
                 onInteractionStart={saveSnapshot}
-                selectedAssetId={selectedAssetId}
-                onAssetSelect={setSelectedAssetId}
+                selectedAssetIds={selectedIds}
+                onSelectAssets={setSelectedIds}
+                cellSelection={cellSelection}
+                onCellSelect={selectCells}
+                onDropFiles={importFiles}
                 viewStateRefExternal={viewStateRef}
                 onViewChange={handleViewChange}
               />
             </div>
           </div>
 
-          {/* Top Center Controls (Undo/Redo) */}
+          <div className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-2 rounded-md border border-white/5 bg-zinc-950/90 p-1 shadow-xl backdrop-blur-md">
+            <fieldset className="w-44">
+              <legend className="sr-only">Projection</legend>
+              <SegmentedControl<GridParams["viewMode"]>
+                options={[
+                  { label: "Isometric", value: "iso" },
+                  { label: "2D", value: "2d" },
+                ]}
+                value={gridParams.viewMode}
+                onChange={(viewMode) => handleParamChange({ viewMode })}
+              />
+            </fieldset>
+            <kbd className="pr-1 font-mono text-[10px] text-zinc-500" title="Press V to switch">
+              V
+            </kbd>
+          </div>
+
+          {gridParams.assets.length === 0 && (
+            <div className="pointer-events-none absolute inset-x-0 top-16 z-10 flex justify-center px-4">
+              <section
+                aria-label="Getting started"
+                className="max-w-sm rounded-md border border-white/10 bg-zinc-950/90 p-4 text-xs text-zinc-400 shadow-2xl backdrop-blur-md"
+              >
+                <h2 className="mb-2 text-sm font-semibold text-zinc-100">Start your grid</h2>
+                <ol className="mb-3 list-decimal space-y-1 pl-4">
+                  <li>Drop images or videos straight onto any cell.</li>
+                  <li>Shift-drag across cells, then drop one file to fill them all.</li>
+                  <li>Arrow keys nudge the selection; press V to switch 2D and isometric.</li>
+                </ol>
+                <button
+                  type="button"
+                  onClick={() => mediaInputRef.current?.click()}
+                  className="pointer-events-auto rounded border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 font-semibold text-indigo-300 hover:bg-indigo-500/20"
+                >
+                  Add media
+                </button>
+              </section>
+            </div>
+          )}
 
           {/* Zoom Controls */}
-          <div className="absolute bottom-28 left-3 z-20 lg:bottom-10 lg:left-6">
+          <div className="absolute bottom-28 left-3 z-20 lg:bottom-auto lg:left-3 lg:top-3">
             <ZoomControls
               zoom={currentZoom}
               onZoomIn={handleZoomIn}
@@ -328,18 +496,29 @@ const App: React.FC = () => {
               canUndo={canUndo}
               canRedo={canRedo}
               cameraRotation={gridParams.gridRotation || 0}
-              onRotateCamera={(angle) => handleParamChangeEphemeral({ gridRotation: angle })}
+              onRotateCamera={(angle) => handleParamChange({ gridRotation: angle })}
               is2D={gridParams.viewMode === "2d"}
             />
           </div>
 
           {/* Asset Timeline Carousel */}
+          <input
+            type="file"
+            ref={mediaInputRef}
+            className="hidden"
+            accept="image/*,video/*"
+            multiple
+            onChange={(event) => {
+              void importFiles(Array.from(event.target.files ?? []));
+              event.target.value = "";
+            }}
+            aria-label="Import images or videos"
+          />
           <AssetTimeline
-            params={gridParams}
-            onParamsChange={handleParamChange}
-            selectedAssetId={selectedAssetId}
-            onAssetSelect={setSelectedAssetId}
-            onNotice={setNotice}
+            assets={gridParams.assets}
+            selectedIds={selectedIds}
+            onSelectAssets={setSelectedIds}
+            onAddMedia={() => mediaInputRef.current?.click()}
           />
         </main>
 
@@ -361,9 +540,12 @@ const App: React.FC = () => {
             onParamsChange={handleParamChange}
             onParamsChangeEphemeral={handleParamChangeEphemeral}
             onInteractionStart={saveSnapshot}
-            selectedAssetId={selectedAssetId}
-            onAssetSelect={setSelectedAssetId}
+            selectedIds={selectedIds}
+            cellSelection={cellSelection}
+            onDelete={deleteSelected}
+            onFill={fillSelection}
           />
+          <HistoryPanel history={historyState} onTravel={travel} />
         </aside>
       </div>
       {notice && (

@@ -217,3 +217,100 @@ export function layoutAssetsByArea(gridWidth: number, assets: readonly PlayableA
       return placedAsset;
     });
 }
+
+export interface CellRect {
+  x: number;
+  y: number;
+  width: number;
+  depth: number;
+}
+
+/** Normalizes two corner cells into a rect clamped to the grid. */
+export function cellRectFromCorners(
+  from: GridCellPosition,
+  to: GridCellPosition,
+  gridWidth: number,
+  gridDepth: number,
+): CellRect {
+  const clampX = (value: number) => Math.max(0, Math.min(gridWidth - 1, Math.floor(value)));
+  const clampY = (value: number) => Math.max(0, Math.min(gridDepth - 1, Math.floor(value)));
+  const x0 = clampX(Math.min(from.x, to.x));
+  const y0 = clampY(Math.min(from.y, to.y));
+  const x1 = clampX(Math.max(from.x, to.x));
+  const y1 = clampY(Math.max(from.y, to.y));
+  return { x: x0, y: y0, width: x1 - x0 + 1, depth: y1 - y0 + 1 };
+}
+
+export function assetIdsInCellRect(assets: readonly PlayableAsset[], rect: CellRect): string[] {
+  return assets
+    .filter(
+      (asset) =>
+        asset.x < rect.x + rect.width &&
+        asset.x + Math.ceil(asset.width) > rect.x &&
+        asset.y < rect.y + rect.depth &&
+        asset.y + Math.ceil(asset.depth) > rect.y,
+    )
+    .map((asset) => asset.id);
+}
+
+/** Moves the chosen assets together, shrinking the step so none leaves the grid. */
+export function moveAssetsBy(
+  assets: readonly PlayableAsset[],
+  ids: readonly string[],
+  dx: number,
+  dy: number,
+  gridWidth: number,
+  gridDepth: number,
+): PlayableAsset[] {
+  const chosen = new Set(ids);
+  let stepX = Math.round(dx);
+  let stepY = Math.round(dy);
+  for (const asset of assets) {
+    if (!chosen.has(asset.id)) continue;
+    // An asset already past an edge may move back in, never further out.
+    const roomRight = Math.max(0, gridWidth - Math.ceil(asset.width) - asset.x);
+    const roomDown = Math.max(0, gridDepth - Math.ceil(asset.depth) - asset.y);
+    stepX = Math.max(Math.min(stepX, roomRight), Math.min(0, -asset.x));
+    stepY = Math.max(Math.min(stepY, roomDown), Math.min(0, -asset.y));
+  }
+  if (stepX === 0 && stepY === 0) return [...assets];
+  return assets.map((asset) =>
+    chosen.has(asset.id) ? { ...asset, x: asset.x + stepX, y: asset.y + stepY } : asset,
+  );
+}
+
+/** Tiles copies of `template` into every free slot of `rect`. */
+export function fillCellRect(
+  assets: readonly PlayableAsset[],
+  template: PlayableAsset,
+  rect: CellRect,
+): PlayableAsset[] {
+  const width = Math.max(1, Math.ceil(template.width));
+  const depth = Math.max(1, Math.ceil(template.depth));
+  const occupied = new Set<string>();
+  const mark = (x: number, y: number, markWidth: number, markDepth: number) => {
+    for (let i = x; i < x + markWidth; i++) {
+      for (let j = y; j < y + markDepth; j++) occupied.add(`${i},${j}`);
+    }
+  };
+  const isFree = (x: number, y: number) => {
+    for (let i = x; i < x + width; i++) {
+      for (let j = y; j < y + depth; j++) if (occupied.has(`${i},${j}`)) return false;
+    }
+    return true;
+  };
+  assets.forEach((asset) => mark(asset.x, asset.y, Math.ceil(asset.width), Math.ceil(asset.depth)));
+
+  const ids = assets.map((asset) => asset.id);
+  const created: PlayableAsset[] = [];
+  for (let y = rect.y; y + depth <= rect.y + rect.depth; y++) {
+    for (let x = rect.x; x + width <= rect.x + rect.width; x++) {
+      if (!isFree(x, y)) continue;
+      const id = createAssetId(ids);
+      ids.push(id);
+      created.push({ ...template, id, x, y });
+      mark(x, y, width, depth);
+    }
+  }
+  return created;
+}

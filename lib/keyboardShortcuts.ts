@@ -5,7 +5,13 @@ export type ShortcutAction =
   | "zoom-in"
   | "zoom-out"
   | "zoom-reset"
-  | "close-overlay";
+  | "close-overlay"
+  | "toggle-view"
+  | "select-all"
+  | "nudge-left"
+  | "nudge-right"
+  | "nudge-up"
+  | "nudge-down";
 
 export interface ShortcutTarget {
   tagName?: string;
@@ -42,6 +48,12 @@ export function shortcutFromKeyEvent(event: ShortcutKeyEvent): ShortcutAction | 
     return event.shiftKey ? "redo" : "undo";
   }
   if (isMeta && key.toLowerCase() === "y") return "redo";
+  if (isMeta && key.toLowerCase() === "a") return "select-all";
+  if (!isMeta && key.toLowerCase() === "v") return "toggle-view";
+  if (key === "ArrowLeft") return "nudge-left";
+  if (key === "ArrowRight") return "nudge-right";
+  if (key === "ArrowUp") return "nudge-up";
+  if (key === "ArrowDown") return "nudge-down";
   if (key === "Escape") return "close-overlay";
   if (key === "Delete" || key === "Backspace") return "delete-asset";
   if (key === "+" || key === "=") return "zoom-in";

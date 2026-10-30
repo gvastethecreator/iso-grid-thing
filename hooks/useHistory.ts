@@ -27,6 +27,13 @@ export function useHistory<T>(initialPresent: T, equals?: (left: T, right: T) =>
     dispatch({ type: "redo" });
   }, [dispatch]);
 
+  const travel = useCallback(
+    (steps: number) => {
+      dispatch({ type: "travel", steps });
+    },
+    [dispatch],
+  );
+
   const set = useCallback(
     (newPresent: T | ((curr: T) => T)) => {
       setState((currentState) => {
@@ -64,6 +71,7 @@ export function useHistory<T>(initialPresent: T, equals?: (left: T, right: T) =>
     saveSnapshot,
     undo,
     redo,
+    travel,
     canUndo,
     canRedo,
     historyState: state,

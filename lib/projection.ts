@@ -1,4 +1,4 @@
-import type { PlayableAsset } from "../types";
+import type { GridParams, PlayableAsset } from "../types";
 import { getAssetLayoutBounds } from "./assetLayout";
 
 export interface Point {
@@ -10,7 +10,6 @@ export interface GridProjectionInput {
   width: number;
   depth: number;
   padding: number;
-  viewMode: "iso" | "2d";
   gridGap: number;
   assets: readonly Pick<PlayableAsset, "x" | "y" | "width" | "depth">[];
   containerSize: { width: number; height: number };
@@ -39,10 +38,25 @@ export interface GridProjection {
 const BASE_TILE_WIDTH = 100;
 const PIXEL_SCALE = 1000;
 
+/** Frontal 2D is the same camera looking straight down: grid turned -45° at a 100% projection. */
+export const FRONT_CAMERA = { rot: -45, proj: 100 } as const;
+
+export function cameraForView(
+  viewMode: GridParams["viewMode"],
+  gridRotation: number,
+  projectionAngle: number,
+): { rot: number; proj: number } {
+  return viewMode === "2d" ? FRONT_CAMERA : { rot: gridRotation, proj: projectionAngle };
+}
+
+/** Returns the angle equal to `to` (mod 360) that is closest to `from`, so tweens take the short way. */
+export function nearestAngle(from: number, to: number): number {
+  return from + ((((to - from) % 360) + 540) % 360) - 180;
+}
+
 export function createGridProjection(input: GridProjectionInput): GridProjection {
-  const { width, depth, padding, viewMode, containerSize, camera } = input;
-  const is2D = viewMode === "2d";
-  const baseTileHeight = BASE_TILE_WIDTH * (is2D ? 1 : camera.proj / 100);
+  const { width, depth, padding, containerSize, camera } = input;
+  const baseTileHeight = BASE_TILE_WIDTH * (camera.proj / 100);
 
   const toIsoUnscaled = createToIso({
     tileWidth: BASE_TILE_WIDTH,
@@ -50,7 +64,6 @@ export function createGridProjection(input: GridProjectionInput): GridProjection
     width,
     depth,
     gridGap: input.gridGap,
-    is2D,
     rotation: camera.rot,
   });
 
@@ -95,20 +108,11 @@ export function createGridProjection(input: GridProjectionInput): GridProjection
     width,
     depth,
     gridGap: input.gridGap,
-    is2D,
     rotation: camera.rot,
   });
 
   const fromIsoPoint = (x: number, y: number): Point => {
     const currentGap = input.gridGap || 0;
-
-    if (is2D) {
-      return {
-        x: x / tileWidth / (1 + currentGap),
-        y: y / tileHeight / (1 + currentGap),
-      };
-    }
-
     const a = tileWidth / 2;
     const b = tileHeight / 2;
     if (a === 0 || b === 0) return { x: 0, y: 0 };
@@ -146,15 +150,6 @@ export function createGridProjection(input: GridProjectionInput): GridProjection
   };
 
   const getAssetMatrix = (): AssetProjectionMatrix => {
-    if (is2D) {
-      return {
-        a: tileWidth / PIXEL_SCALE,
-        b: 0,
-        c: 0,
-        d: tileHeight / PIXEL_SCALE,
-      };
-    }
-
     const rotationRadians = camera.rot * (Math.PI / 180);
     const dxX = Math.cos(rotationRadians);
     const dyX = Math.sin(rotationRadians);
@@ -190,17 +185,9 @@ function createToIso(options: {
   width: number;
   depth: number;
   gridGap: number;
-  is2D: boolean;
   rotation: number;
 }) {
   return (x: number, y: number): Point => {
-    if (options.is2D) {
-      return {
-        x: x * options.tileWidth,
-        y: y * options.tileHeight,
-      };
-    }
-
     const gap = options.gridGap || 0;
     const layoutWidth = options.width * (1 + gap) - gap;
     const layoutDepth = options.depth * (1 + gap) - gap;

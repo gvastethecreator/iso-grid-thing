@@ -110,3 +110,68 @@ test("renders the supported 128 by 128 grid without page errors", async ({ page 
   await expect(page.locator("#grid-aspect-container svg")).toBeVisible();
   expect(pageErrors).toEqual([]);
 });
+
+test("builds on cells and keeps one selection across both projections", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("region", { name: "Getting started" })).toBeVisible();
+
+  // Drop a file onto grid cell (2, 3), located from the isometric fill diamond.
+  await page.evaluate(
+    async ({ base64, cell }) => {
+      const fill = document.querySelector('#grid-aspect-container g[stroke-width="0.5"] path')!;
+      const r = fill.getBoundingClientRect();
+      const top = { x: r.left + r.width / 2, y: r.top };
+      const step = { x: r.width / 2 / 10, y: r.height / 2 / 10 };
+      const x = top.x + (cell.x - cell.y) * step.x;
+      const y = top.y + (cell.x + cell.y + 1) * step.y;
+      const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+      const data = new DataTransfer();
+      data.items.add(new File([bytes], "tile.png", { type: "image/png" }));
+      const target = document.elementFromPoint(x, y)!;
+      for (const type of ["dragover", "drop"]) {
+        target.dispatchEvent(
+          new DragEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            clientX: x,
+            clientY: y,
+            dataTransfer: data,
+          }),
+        );
+      }
+    },
+    { base64: tinyPng.toString("base64"), cell: { x: 2, y: 3 } },
+  );
+
+  const asset = page.locator("#assets-group g[data-id]");
+  await expect(asset).toHaveCount(1);
+  await expect(asset).toHaveAttribute("data-selected", "true");
+  await expect(page.getByRole("region", { name: "Getting started" })).toHaveCount(0);
+
+  const before = await asset.getAttribute("transform");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => asset.getAttribute("transform")).not.toBe(before);
+
+  const projection = page.getByRole("group", { name: "Projection" });
+  await page.keyboard.press("v");
+  await expect(projection.getByRole("button", { name: "2D" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(asset).toHaveAttribute("data-selected", "true");
+  await expect(page.locator("#assets-group g[data-id]")).toHaveCount(1);
+
+  const history = page.getByRole("list", { name: "Undo history" });
+  await expect(history.getByRole("button")).toHaveText([
+    "Start",
+    "Add 1 item",
+    "Move 1 item",
+    "Switch to 2D",
+  ]);
+  await history.getByRole("button", { name: "Start" }).click();
+  await expect(asset).toHaveCount(0);
+  await expect(projection.getByRole("button", { name: "Isometric" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});

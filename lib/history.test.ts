@@ -66,6 +66,23 @@ describe("reduceHistory", () => {
     expect(state.past).toEqual([1]);
   });
 
+  it("records a snapshot followed by a commit as one undo step", () => {
+    const state = walk(createHistoryState(1), [{ type: "snapshot" }, { type: "set", value: 2 }]);
+    expect(state.past).toEqual([1]);
+    expect(reduceHistory(state, { type: "undo" }).present).toBe(1);
+  });
+
+  it("travels several steps back and forward", () => {
+    const state = walk(createHistoryState("a"), [
+      { type: "set", value: "b" },
+      { type: "set", value: "c" },
+      { type: "set", value: "d" },
+      { type: "travel", steps: -3 },
+    ]);
+    expect(state.present).toBe("a");
+    expect(reduceHistory(state, { type: "travel", steps: 2 }).present).toBe("c");
+  });
+
   it("caps past at HISTORY_LIMIT and still undoes the latest value", () => {
     let state = createHistoryState(0);
     for (let value = 1; value <= HISTORY_LIMIT + 5; value++) {
