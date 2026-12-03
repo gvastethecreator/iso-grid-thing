@@ -9,7 +9,12 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     host: "127.0.0.1",
-    port: 5173,
+    port: 40333,
+    strictPort: true,
+  },
+  preview: {
+    port: 40334,
+    strictPort: true,
   },
   resolve: {
     alias: {

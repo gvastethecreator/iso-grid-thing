@@ -6,7 +6,7 @@ Install Node.js 24 or newer and pnpm 12.0.0 or newer. `package.json` pins `pnpm@
 
 1. Run `pnpm install`.
 2. Run `pnpm run dev`.
-3. Open `http://127.0.0.1:5173`.
+3. Open `http://127.0.0.1:40333`.
 
 The app does not need environment variables or a backend. Imported images and videos stay in the browser session.
 
